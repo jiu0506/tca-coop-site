@@ -55,12 +55,17 @@ ul{padding:0;list-style:none}
 .lang button[aria-selected="true"]{background:var(--ink);color:#fff}
 .actions{display:flex;gap:6px;flex:0 0 auto}
 .btn{border:1px solid var(--line2);background:#fff;color:var(--ink);font-size:12.5px;font-weight:600;
-  padding:7px 12px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em;border-radius:0}
+  padding:7px 12px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em;border-radius:0;position:relative}
 .btn:hover{border-color:var(--ink)}
 .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink);position:relative;padding-left:17px}
 .btn.primary::before{content:"";position:absolute;left:8px;top:50%;transform:translateY(-50%);width:4px;height:14px;background:var(--yellow)}
 .btn.sm{padding:5px 9px;font-size:11.5px}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn:disabled{opacity:.42;cursor:default}
+.btn:disabled:hover{border-color:var(--line2)}
+#btnSettings .gi{margin-right:5px;font-size:12px;opacity:.8}
+.btn.setdue::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;
+  background:var(--yellow);box-shadow:0 0 0 1px var(--ink)}
 
 /* ── 탭 ─────────────────────────────────── */
 .tabs{position:sticky;top:60px;z-index:55;display:flex;gap:0;padding:0 10px;background:var(--ivory);
@@ -165,6 +170,41 @@ main{padding:24px 18px 140px}
 .ck[aria-checked="true"] .bx{background:var(--yellow);border-color:var(--ink)}
 .ck[aria-checked="true"] .bx::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:9px;
   border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(40deg)}
+.ck.optin{border-bottom:0;border-top:1px dashed var(--line2);margin-top:4px;padding-top:11px;color:#4A4740}
+.ck.optin .bx{border-style:dashed}
+.ck.optin[aria-checked="true"] .bx{border-style:solid}
+/* ── 보관함 탭 · 고객관리 대장 ────────────── */
+.libtabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:-2px 0 12px}
+.libtabs button{border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;padding:8px 2px 7px;
+  margin-right:18px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--muted)}
+.libtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--yellow)}
+.crmtools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 9px}
+.crmtools .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#crmCsv{margin-left:auto}
+.crmwrap{border:1px solid var(--line);overflow:auto;max-height:48dvh;background:#fff}
+.crmtbl{border-collapse:collapse;width:100%;min-width:940px;font-size:11.5px}
+.crmtbl th,.crmtbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;white-space:nowrap}
+.crmtbl thead th{position:sticky;top:0;z-index:1;background:var(--ivory);border-bottom:1px solid var(--ink);
+  font-size:10px;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.crmtbl tbody tr:hover{background:#FCFBF7}
+.crmtbl td.w{max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.crmtbl td.cake{color:var(--ink)}
+.crmtbl .bd{display:inline-block;margin-left:4px;font-size:9.5px;color:var(--muted);border:1px solid var(--line2);padding:0 3px}
+.crmtbl .yes{font-weight:700;color:var(--ink)}
+.crmtbl .no{color:var(--faint)}
+.crmmeta{display:flex;align-items:baseline;gap:8px;font-size:10.5px;color:var(--muted);margin:8px 0 0}
+.crmmeta b{color:var(--ink)}
+.crmswipe{display:none;margin-left:auto;font-size:10px;color:var(--faint)}
+/* ── 암호(PIN) ─────────────────────────── */
+.pinbox{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.pinbox .badge{border:1px solid var(--line2);background:var(--ivory);padding:3px 8px;font-size:10.5px;
+  font-weight:700;color:var(--muted);letter-spacing:.02em}
+.pininput{width:180px;border:1px solid var(--line2);background:#fff;text-align:center;font-size:24px;font-weight:700;
+  letter-spacing:.42em;padding:10px 6px 10px 16px;border-radius:0;appearance:none;color:var(--ink);font-family:inherit}
+.pininput:focus{outline:0;border-color:var(--ink)}
+.pininput::placeholder{letter-spacing:.06em;font-size:13px;font-weight:600;color:var(--faint)}
+.pinerr{font-size:11.5px;color:var(--red);font-weight:600;min-height:16px}
+.pinok{font-size:11px;color:var(--muted);text-align:center;line-height:1.6}
 
 /* ── 서명 ───────────────────────────────── */
 .sigblock{margin-top:22px;padding-top:14px;border-top:1px solid var(--ink)}
@@ -270,6 +310,32 @@ main{padding:24px 18px 140px}
 .libdates .btn{flex:0 0 auto}
 .libmeta{display:flex;align-items:baseline;gap:8px;margin:0 0 7px;font-size:10.5px;color:var(--muted)}
 .libmeta b{font-weight:700;color:var(--ink)}
+/* ── 설정 패널 ─────────────────────────── */
+.setgroup{padding:14px 0;border-top:1px solid var(--line)}
+.setgroup:first-child{border-top:0;padding-top:0}
+.setgroup h4{font-size:12px;font-weight:700;letter-spacing:-.01em;margin:0 0 3px}
+.sethint{font-size:10.5px;color:var(--muted);line-height:1.6;margin:0 0 9px}
+.setopts{display:grid;gap:6px}
+.setopt{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);padding:9px 11px;
+  cursor:pointer;font-size:12.5px;line-height:1.45;color:var(--ink)}
+.setopt:hover{border-color:var(--line2)}
+.setopt input{margin:1px 0 0;width:14px;height:14px;flex:0 0 auto;accent-color:var(--ink)}
+.setopt:has(input:checked){border-color:var(--ink);background:var(--ivory)}
+.setlabel{display:block;font-size:11px;color:var(--muted);font-weight:600;margin:0 0 5px}
+.toggle{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:12.5px;line-height:1.45;cursor:pointer}
+.toggle input{margin:2px 0 0;width:15px;height:15px;flex:0 0 auto;accent-color:var(--ink)}
+.setbackup{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.setbackup .bk{font-size:11.5px;color:var(--muted);line-height:1.5}
+.setbackup .bk b{color:var(--ink);font-weight:700}
+.setbtns{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.setmk{flex:1 1 100%}
+#setArtist{flex:1 1 150px;max-width:100%;min-width:0;border:1px solid var(--line2);background:#fff;color:var(--ink);
+  font-size:12.5px;font-weight:600;padding:7px 26px 7px 9px;border-radius:0;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 13px) 14px,calc(100% - 9px) 14px;background-size:4px 4px;background-repeat:no-repeat}
+#setArtist:focus{outline:0;border-color:var(--ink)}
+.setnote{font-size:10.5px;line-height:1.7;color:#4A4740;background:var(--ivory);border-left:3px solid var(--yellow);
+  padding:10px 12px;margin:14px 0 0}
 .empty{font-size:12px;color:var(--faint);padding:18px 0;text-align:center}
 .prtopt{display:grid;gap:7px;margin-top:4px}
 .prtopt button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line2);background:#fff;
@@ -294,10 +360,11 @@ main{padding:24px 18px 140px}
 }
 @media(max-width:760px){
   .appbar{height:auto;flex-wrap:wrap;padding:9px 13px;gap:9px 12px;position:static}
+  .crmswipe{display:inline}
   .tabs{top:0}
   .bmark{order:1}
   .lang{order:2;margin-left:auto}
-  .actions{order:3;width:100%;justify-content:flex-start}
+  .actions{order:3;width:100%;justify-content:flex-start;flex-wrap:wrap}
   .btn.primary{margin-left:auto}
   .pbar-head{padding:9px 13px}
   .psum{display:none}
@@ -326,6 +393,8 @@ main{padding:24px 18px 140px}
 }
 @media(max-width:420px){
   .f input,.f select{font-size:15px}
+  .actions .btn{padding:6px 9px;font-size:11.5px}
+  #btnSettings .gi{display:none}
 }
 
 /* ── 인쇄 (A4) ──────────────────────────── */
@@ -384,7 +453,7 @@ main{padding:24px 18px 140px}
   .disp{font-size:7.6pt;min-height:3.6mm}
   .grid2{grid-template-columns:1fr 1fr;gap:0 6mm}
   .grid3{grid-template-columns:repeat(3,1fr);gap:0 5mm}
-  .f3{grid-template-columns:1fr 1fr 1fr;gap:0 5mm}
+  .f3{grid-template-columns:repeat(4,1fr);gap:0 4mm}
   .f3 .f.full{grid-column:span 2}
   .rec-health textarea{resize:none}
   .privacy-cols{display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:0 6mm}
@@ -492,6 +561,7 @@ main{padding:24px 18px 140px}
     <button class="btn" id="btnPatient">고객 정보</button>
     <button class="btn" id="btnSave">저장</button>
     <button class="btn" id="btnLib">보관함</button>
+    <button class="btn" id="btnSettings"><span class="gi" aria-hidden="true">⚙</span>설정</button>
     <button class="btn primary" id="btnPrint">인쇄 · PDF</button>
   </div>
 </header>
@@ -559,6 +629,10 @@ main{padding:24px 18px 140px}
   <div class="sheet" style="width:min(600px,100%)">
     <div class="sheet-h"><h3 id="libTitle">보관함</h3><span class="sub2" id="libSub"></span><button class="x" data-close="lib">×</button></div>
     <div class="sheet-b">
+      <div class="libtabs" id="libTabs" role="tablist">
+        <button type="button" role="tab" data-libt="charts" aria-selected="true">차트 목록</button>
+        <button type="button" role="tab" data-libt="crm" aria-selected="false">고객관리 대장</button>
+      </div>
       <div class="libtools">
         <input type="search" class="libsearch" id="libSearch" autocomplete="off" spellcheck="false">
         <div class="libchips" id="libChips" role="group"></div>
@@ -568,8 +642,20 @@ main{padding:24px 18px 140px}
           <button type="button" class="btn sm ghost" id="libDateClear"></button>
         </div>
       </div>
-      <div class="libmeta"><span id="libCount"></span></div>
-      <div class="liblist" id="libList"></div>
+      <div id="libPaneCharts">
+        <div class="libmeta"><span id="libCount"></span></div>
+        <div class="liblist" id="libList"></div>
+      </div>
+      <div id="libPaneCrm" hidden>
+        <div class="crmtools">
+          <button type="button" class="chip" id="crmBirth" aria-pressed="false">🎂 <span id="crmBirthL"></span></button>
+          <button class="btn sm" id="crmCsv"></button>
+          <button class="btn sm ghost" id="crmCsvAll"></button>
+        </div>
+        <p class="sethint" id="crmNote"></p>
+        <div class="crmwrap"><table class="crmtbl" id="crmTable"></table></div>
+        <div class="crmmeta"><span id="crmCount"></span><span class="crmswipe" id="crmSwipe"></span></div>
+      </div>
       <input type="file" id="importFile" accept="application/json,.json" hidden>
     </div>
     <div class="sheet-f">
@@ -582,7 +668,81 @@ main{padding:24px 18px 140px}
   </div>
 </div>
 
+<!-- 설정 모달 -->
+<div class="modal" id="setModal">
+  <div class="sheet" style="width:min(620px,100%)">
+    <div class="sheet-h"><h3 id="setTitle">설정</h3><span class="sub2" id="setSub"></span><button class="x" data-close="set">×</button></div>
+    <div class="sheet-b">
+      <div class="setgroup">
+        <h4 id="setCloudH"></h4>
+        <p class="sethint" id="setCloudHint"></p>
+        <div class="setopts" id="setCloudOpts" role="radiogroup"></div>
+      </div>
+      <div class="setgroup">
+        <label class="setlabel" id="setFolderL" for="setFolder"></label>
+        <input class="libsearch" id="setFolder" type="text" autocomplete="off" spellcheck="false">
+        <p class="sethint" id="setFolderHint" style="margin:6px 0 0"></p>
+      </div>
+      <div class="setgroup">
+        <h4 id="setRemH"></h4>
+        <label class="toggle"><input type="checkbox" id="setWeekly"><span id="setWeeklyL"></span></label>
+        <label class="toggle"><input type="checkbox" id="setOnSave"><span id="setOnSaveL"></span></label>
+      </div>
+      <div class="setgroup">
+        <div class="setbackup">
+          <div class="bk"><b id="setLastBackupL"></b> <span id="setLastBackup"></span></div>
+          <div class="bk setmk"><b id="setArtistL"></b></div>
+          <select id="setArtist" aria-label="artist"></select>
+          <div class="setbtns">
+            <button class="btn sm" id="setBackupAll"></button>
+            <button class="btn sm" id="setBackupArtist"></button>
+          </div>
+        </div>
+      </div>
+      <div class="setgroup">
+        <h4 id="setPinH"></h4>
+        <p class="sethint" id="setPinHint"></p>
+        <label class="setlabel" id="setPinKeepL" for="setPinKeep"></label>
+        <div class="libdates">
+          <select id="setPinKeep"></select>
+          <button class="btn sm ghost" id="setPinLock"></button>
+        </div>
+        <div class="libdates" style="margin-top:8px">
+          <input class="libsearch" id="setPinNew" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+          <button class="btn sm" id="setPinChange"></button>
+        </div>
+        <p class="sethint" id="setPinNote" style="margin:9px 0 0"></p>
+      </div>
+      <p class="setnote" id="setNote"></p>
+    </div>
+    <div class="sheet-f">
+      <button class="btn ghost" id="setReset" style="margin-right:auto"></button>
+      <button class="btn primary" data-close="set">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
+
+<!-- 열람 암호(PIN) 모달 -->
+<div class="modal" id="pinModal">
+  <div class="sheet" style="width:min(430px,100%)">
+    <div class="sheet-h"><h3 id="pinTitle">열람 암호</h3><span class="sub2" id="pinSub"></span><button class="x" data-close="pin">×</button></div>
+    <div class="sheet-b">
+      <div class="pinbox">
+        <span class="badge" id="pinBadge">초기 암호 0000</span>
+        <input class="pininput" id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN">
+        <div class="pinerr" id="pinErr"></div>
+      </div>
+      <p class="sethint" id="pinHint" style="margin-top:4px"></p>
+      <p class="setnote" id="pinNote"></p>
+    </div>
+    <div class="sheet-f">
+      <button class="btn" id="pinCancel">취소</button>
+      <button class="btn primary" id="pinOk">열기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -656,6 +816,58 @@ const UI = {
   libEmpty:{ko:'저장된 차트가 없습니다.',en:'No saved charts yet.',zh:'暂无已保存的档案。'},
   libLoad:{ko:'불러오기',en:'Open',zh:'打开'},
   libExport:{ko:'JSON 내보내기',en:'Export JSON',zh:'导出 JSON'},
+  libExportNote:{ko:'보관함 전체를 JSON 파일 하나로 저장합니다.',en:'Saves the whole library as a single JSON file.',zh:'将整个档案库保存为一个 JSON 文件。'},
+  libTabCharts:{ko:'차트 목록',en:'Charts',zh:'档案列表'},
+  libTabCrm:{ko:'고객관리 대장',en:'Client ledger',zh:'客户管理台账'},
+  insta:{ko:'인스타그램',en:'Instagram',zh:'Instagram'},
+  email:{ko:'이메일',en:'Email',zh:'电子邮箱'},
+  marketingOpt:{ko:'[선택] 생일·이벤트 등 스튜디오 안내 수신에 동의합니다 (인스타 DM / 문자 / 이메일)',en:'[Optional] I agree to receive studio news such as birthday and event offers (Instagram DM / SMS / email)',zh:'[可选] 本人同意接收生日、活动等工作室通知（Instagram 私信 / 短信 / 电子邮件）'},
+  crmNote:{ko:'저장한 차트가 자동으로 쌓입니다. 엑셀에서 바로 열 수 있는 CSV로 내려받으세요.',en:'Every saved chart lands here automatically. Download it as a CSV that opens in Excel.',zh:'已保存的档案会自动累计在这里，可下载为 Excel 可直接打开的 CSV。'},
+  crmCols:[
+    {ko:'작업일자',en:'Date',zh:'施术日期'},
+    {ko:'고객명',en:'Client',zh:'客户姓名'},
+    {ko:'생년월일',en:'Birth date',zh:'出生日期'},
+    {ko:'받은 작업',en:'Work done',zh:'施术内容'},
+    {ko:'작업자',en:'Artist',zh:'施术者'},
+    {ko:'인스타그램',en:'Instagram',zh:'Instagram'},
+    {ko:'이메일',en:'Email',zh:'电子邮箱'},
+    {ko:'전화번호',en:'Phone',zh:'电话'},
+    {ko:'주소',en:'Address',zh:'地址'},
+    {ko:'마케팅 동의',en:'Marketing',zh:'营销同意'}
+  ],
+  crmBirth:{ko:'이달의 생일',en:'Birthdays this month',zh:'本月生日'},
+  crmBirthOnly:{ko:'이달의 생일 고객만',en:'Only birthdays this month',zh:'仅本月生日客户'},
+  crmCsv:{ko:'엑셀(CSV) 다운로드',en:'Download Excel (CSV)',zh:'下载 Excel（CSV）'},
+  crmCsvAll:{ko:'전체',en:'All',zh:'全部'},
+  crmCsvDone:{ko:'CSV 파일을 저장했습니다 ({a}명).',en:'CSV saved ({a} clients).',zh:'已保存 CSV（{a} 位客户）。'},
+  crmEmpty:{ko:'조건에 맞는 고객이 없습니다.',en:'No clients match these filters.',zh:'没有符合条件的客户。'},
+  crmCount:{ko:'{a}명 / 전체 {b}명',en:'{a} of {b} clients',zh:'{a} / 共 {b} 位'},
+  crmSwipe:{ko:'← 옆으로 밀면 전체 항목이 보입니다',en:'← swipe sideways for every column',zh:'← 左右滑动可查看全部列'},
+  crmYes:{ko:'O',en:'Y',zh:'是'},
+  crmNo:{ko:'–',en:'–',zh:'–'},
+  pinTitle:{ko:'열람 암호',en:'Access PIN',zh:'查看密码'},
+  pinSub:{ko:'대표 · 매니저 전용',en:'Owner · manager only',zh:'仅限代表 · 经理'},
+  pinHint:{ko:'보관함과 설정은 암호를 넣어야 열립니다. 01~04 문서 작성은 암호 없이 바로 하실 수 있습니다.',en:'The records and settings open with a PIN. Writing documents 01–04 needs no PIN.',zh:'档案库和设置需输入密码才能打开，01~04 文档填写无需密码。'},
+  pinInitial:{ko:'초기 암호 0000',en:'Initial PIN 0000',zh:'初始密码 0000'},
+  pinPlaceholder:{ko:'4자리',en:'4 digits',zh:'4 位'},
+  pinOpen:{ko:'열기',en:'Open',zh:'打开'},
+  pinWrong:{ko:'암호가 맞지 않습니다.',en:'That PIN is not correct.',zh:'密码不正确。'},
+  pinNote:{ko:'※ 브라우저 시안의 화면 잠금입니다(암호화 아님). 암호를 잊으면 복구할 수 없습니다. 정식 서비스에서는 계정 권한 분리(대표 · 매니저 · 아티스트)로 적용됩니다.',en:'※ This is a screen lock in the browser draft (not encryption). A forgotten PIN cannot be recovered. The live service will separate permissions by account (owner · manager · artist).',zh:'※ 这是浏览器演示版的屏幕锁（非加密）。密码遗忘将无法找回。正式服务将按账号区分权限（代表 · 经理 · 施术者）。'},
+  pinLockedToast:{ko:'보관함 · 설정을 잠갔습니다.',en:'Records and settings are locked.',zh:'档案库 · 设置已锁定。'},
+  setPinH:{ko:'열람 암호 · 권한',en:'Access PIN · permissions',zh:'查看密码 · 权限'},
+  setPinHint:{ko:'손님 문서 작성은 그대로 열려 있고, 보관함과 설정만 이 암호로 열립니다.',en:'Clients can still fill in documents; only the records and settings need this PIN.',zh:'客户仍可直接填写文档，仅档案库与设置需此密码。'},
+  setPinKeep:{ko:'잠금 해제 유지',en:'Stay unlocked',zh:'解锁保持'},
+  pinKeepOpt:{
+    '0':{ko:'매번 입력',en:'Every time',zh:'每次都输入'},
+    '5':{ko:'5분',en:'5 minutes',zh:'5 分钟'},
+    '30':{ko:'30분',en:'30 minutes',zh:'30 分钟'},
+    '-1':{ko:'이 세션 동안',en:'This session',zh:'本次会话'}
+  },
+  setPinNew:{ko:'새 암호(4자리)',en:'New PIN (4 digits)',zh:'新密码（4 位）'},
+  setPinChange:{ko:'변경',en:'Change',zh:'修改'},
+  setPinChanged:{ko:'암호를 바꿨습니다.',en:'PIN changed.',zh:'密码已修改。'},
+  setPinInvalid:{ko:'숫자 4자리를 넣어 주세요.',en:'Enter exactly 4 digits.',zh:'请输入 4 位数字。'},
+  setPinLockNow:{ko:'지금 잠그기',en:'Lock now',zh:'立即锁定'},
   libImport:{ko:'JSON 가져오기',en:'Import JSON',zh:'导入 JSON'},
   libSearchPh:{ko:'고객 이름 · 연락처 뒤 4자리',en:'Client name · last 4 digits of phone',zh:'客户姓名 · 电话后4位'},
   libArtistAll:{ko:'전체 작업자',en:'All artists',zh:'全部施术者'},
@@ -670,6 +882,34 @@ const UI = {
   libExportArtistNote:{ko:'지금 고른 작업자의 차트를 JSON 파일 하나로 저장합니다.',en:'Saves the chosen artist’s charts as one JSON file.',zh:'将所选施术者的档案保存为一个 JSON 文件。'},
   libPickArtist:{ko:'먼저 작업자를 골라 주세요.',en:'Choose an artist first.',zh:'请先选择施术者。'},
   libExported:{ko:'{a} 차트 {b}건을 내보냈습니다.',en:'Exported {b} charts for {a}.',zh:'已导出 {a} 的 {b} 件档案。'},
+  settings:{ko:'설정',en:'Settings',zh:'设置'},
+  setSub:{ko:'이 기기에 저장됩니다',en:'Saved on this device',zh:'保存在本设备'},
+  setCloudH:{ko:'클라우드 · 백업 저장 방식',en:'Cloud · where backups go',zh:'云端 · 备份存放方式'},
+  setCloudHint:{ko:'내보낸 JSON 파일을 어느 클라우드에 모아 둘지 정해 둡니다. 이 앱은 서버로 고객 정보를 보내지 않습니다.',en:'Choose which cloud the exported JSON files are collected in. This app never sends client data to a server.',zh:'选择将导出的 JSON 文件集中保存在哪个云端。本应用不会将客户资料传至服务器。'},
+  cloudOpt:{
+    icloud:{ko:'iCloud Drive (아이패드 파일 앱)',en:'iCloud Drive (iPad Files app)',zh:'iCloud 云盘（iPad 文件 App）'},
+    gdrive:{ko:'Google Drive (파일 앱 또는 추후 자동 연동)',en:'Google Drive (Files app, automatic sync later)',zh:'Google 云端硬盘（文件 App，日后自动同步）'},
+    mybox:{ko:'네이버 MYBOX',en:'NAVER MYBOX',zh:'NAVER MYBOX'},
+    local:{ko:'로컬 (기기만)',en:'On this device only',zh:'仅本设备'}
+  },
+  setFolderL:{ko:'저장 폴더명',en:'Backup folder name',zh:'备份文件夹名称'},
+  setFolderHint:{ko:'파일 앱에서 이 이름의 폴더를 만들어 두고 내보낸 JSON을 모으면 5년 보관이 쉽습니다.',en:'Create a folder with this name in the Files app and keep the exported JSON there — simple to hold for five years.',zh:'在「文件」App 中建一个同名文件夹，将导出的 JSON 集中放进去，便于保存五年。'},
+  setRemH:{ko:'백업 알림',en:'Backup reminders',zh:'备份提醒'},
+  setWeekly:{ko:'매주(7일)마다 백업 알림 배지 표시',en:'Show a badge when the last backup is over 7 days old',zh:'上次备份超过 7 天时显示提醒标记'},
+  setOnSave:{ko:'차트 저장 시 백업 안내',en:'Remind me when saving a chart',zh:'保存档案时提醒备份'},
+  setLastBackup:{ko:'마지막 백업',en:'Last backup',zh:'上次备份'},
+  setNever:{ko:'아직 없음',en:'Never',zh:'尚无'},
+  setDueNow:{ko:' · 백업할 때가 되었습니다',en:' · a backup is due',zh:' · 该备份了'},
+  setArtistL:{ko:'백업할 작업자',en:'Artist to back up',zh:'要备份的施术者'},
+  setBackupAll:{ko:'지금 전체 백업 파일 저장',en:'Save full backup now',zh:'立即保存全部备份'},
+  setBackupArtist:{ko:'작업자별 백업 파일 저장',en:'Save artist backup',zh:'按施术者保存备份'},
+  backupSaved:{ko:'백업 파일을 저장했습니다.',en:'Backup file saved.',zh:'已保存备份文件。'},
+  backupDueToast:{ko:'백업할 때가 되었습니다.',en:'A backup is due.',zh:'该备份了。'},
+  saveBackupHint:{ko:'백업할 때가 되었습니다 (설정 → 지금 전체 백업)',en:'A backup is due (Settings → Save full backup now)',zh:'该备份了（设置 → 立即保存全部备份）'},
+  setNote:{ko:'※ 현재 시안은 조합 서버에 고객 정보를 저장하지 않으며, 아이패드 파일 앱(iCloud·구글드라이브)으로 내보내 스튜디오 계정에 5년 보관합니다. 정식 배포 시 Google Drive 자동 동기화 API 연결을 지원할 예정입니다.',en:'※ This draft does not store client information on a cooperative server. Charts are exported to the iPad Files app (iCloud Drive, Google Drive) and kept for five years in the studio’s own account. The public release will add automatic Google Drive sync through its API.',zh:'※ 当前版本不会将客户资料保存在合作社服务器上，而是导出至 iPad「文件」App（iCloud、Google 云端硬盘），在工作室账户中保存五年。正式发布时将支持 Google Drive 自动同步 API。'},
+  setReset:{ko:'기본값으로',en:'Reset to defaults',zh:'恢复默认'},
+  setResetConfirm:{ko:'설정을 기본값으로 되돌릴까요? 마지막 백업 기록도 지워집니다.',en:'Reset settings to defaults? The last-backup record will be cleared too.',zh:'要将设置恢复为默认值吗？上次备份记录也会被清除。'},
+  settingsNote:{ko:'이 설정은 이 기기에만 저장됩니다.',en:'These settings stay on this device.',zh:'这些设置仅保存在本设备。'},
   saved:{ko:'기기에 저장했습니다.',en:'Saved on this device.',zh:'已保存到本设备。'},
   loaded:{ko:'차트를 불러왔습니다.',en:'Chart loaded.',zh:'已载入档案。'},
   deleted:{ko:'삭제했습니다.',en:'Deleted.',zh:'已删除。'},
@@ -795,7 +1035,7 @@ const DOC2 = {
         {ko:'「문신사법」 등 관련 법령에 따른 시술기록 및 동의서 보관',en:'Retention of procedure records and consents under the Tattoo Artist Act and related laws',zh:'依据《纹身师法》等相关法令保存施术记录及同意书'}]},
     {h:{ko:'2. 수집하는 개인정보의 항목',en:'2. Items collected',zh:'2. 收集的个人信息项目'},
      b:[{ko:'필수항목: 성명, 생년월일, 연락처, 건강 관련 정보, 서명',en:'Required: name, date of birth, contact number, health information, signature',zh:'必填项目：姓名、出生日期、联系电话、健康相关信息、签名'},
-        {ko:'선택항목: 주소',en:'Optional: address',zh:'可选项目：地址'}]},
+        {ko:'선택항목: 주소, 인스타그램 계정, 이메일',en:'Optional: address, Instagram handle, email',zh:'可选项目：地址、Instagram 账号、电子邮箱'}]},
     {h:{ko:'3. 개인정보의 보유 및 이용 기간',en:'3. Retention period',zh:'3. 个人信息的保存及使用期限'},
      b:[{ko:'보유기간: 관련 법령(「문신사법」 등)에서 정한 시술기록 및 동의서 보관기간 동안 안전하게 보관됩니다.',en:'Retention: kept safely for the period set by related laws (the Tattoo Artist Act etc.) for procedure records and consents.',zh:'保存期限：在相关法令（《纹身师法》等）规定的施术记录及同意书保存期间内安全保管。'},
         {ko:'파기절차: 보유기간이 경과하거나 수집·이용 목적이 달성된 후에는 복구할 수 없는 방법으로 즉시 파기합니다.',en:'Disposal: once the period ends or the purpose is met, the information is destroyed immediately in a way that cannot be recovered.',zh:'销毁程序：保存期限届满或收集·使用目的达成后，以无法恢复的方法立即销毁。'}]},
@@ -927,11 +1167,12 @@ const blankAnswers = () => { const o={}; HEALTH_Q.forEach(q=>{o[q.n]={yn:'',note
 const App = { lang:'ko', tab:'health', currentId:null, penMode:'scroll' };
 
 let state = {
-  patient:{name:'',sex:'',dob:'',phone:'',addr:'',design:'',site:'',date:'',time:'',emName:'',emPhone:'',emRel:''},
+  patient:{name:'',sex:'',dob:'',phone:'',addr:'',design:'',site:'',date:'',time:'',emName:'',emPhone:'',emRel:'',insta:'',email:''},
   studio:{name:'',director:'',artist:'',license:''},
   answers:blankAnswers(),
   diseases:[],
   consents:[false,false,false,false,false,false],
+  marketing:false,
   needles:[blankNeedle(),blankNeedle()],
   inks:[blankInk(),blankInk(),blankInk()],
   record:{health:'',w:'',h:''},
@@ -1005,6 +1246,8 @@ function renderPatientBar(){
     <div class="f"><label>${esc(T(UI.sex))}</label><select class="f-sel" data-bind="patient.sex">${sexOpts}</select></div>
     ${fld(UI.dob,'patient.dob',{type:'date'})}
     ${fld(UI.phone,'patient.phone',{type:'tel',im:'tel'})}
+    ${fld(UI.insta,'patient.insta',{ph:{ko:'@계정 (선택)',en:'@handle (optional)',zh:'@账号（可选）'}})}
+    ${fld(UI.email,'patient.email',{type:'email',im:'email',ph:{ko:'이메일 (선택)',en:'Email (optional)',zh:'电子邮箱（可选）'}})}
     ${fld(UI.addr,'patient.addr',{cls:'wide'})}
     ${fld(UI.design,'patient.design')}
     ${fld(UI.site,'patient.site')}
@@ -1077,6 +1320,8 @@ function renderConsent(){
     ${sexField()}
     ${fld(UI.dob,'patient.dob',{type:'date'})}
     ${fld(UI.phone,'patient.phone',{type:'tel',im:'tel'})}
+    ${fld(UI.insta,'patient.insta',{ph:{ko:'@계정 (선택)',en:'@handle (optional)',zh:'@账号（可选）'}})}
+    ${fld(UI.email,'patient.email',{type:'email',im:'email',ph:{ko:'이메일 (선택)',en:'Email (optional)',zh:'电子邮箱（可选）'}})}
     ${fld(UI.addr,'patient.addr',{cls:'full'})}
     ${fld(UI.design,'patient.design')}
     ${fld(UI.site,'patient.site')}
@@ -1098,6 +1343,7 @@ function renderConsent(){
   <p class="body" style="margin-top:16px;color:#4A4740;font-size:12px">※ ${esc(T(DOC2.checksLead))}</p>
   <div style="margin-top:2px">
     ${DOC2.checks.map((c,i)=>`<button class="ck" data-consent="${i}" aria-checked="${!!state.consents[i]}"><span class="bx"></span><span>${esc(T(c))}</span></button>`).join('')}
+    <button class="ck optin" data-mkt="1" aria-checked="${!!state.marketing}"><span class="bx"></span><span>${esc(T(UI.marketingOpt))}</span></button>
   </div>
   <p class="body" style="margin-top:10px;font-size:11px;color:var(--muted)">※ ${esc(T(DOC2.copyNote))}</p>
   <p class="body" style="margin-top:12px;font-size:12px;color:#3C3930">${esc(T(DOC2.conclusion))}</p>
@@ -1252,6 +1498,8 @@ function renderAll(){
   $('#btnPatient').textContent = T(UI.client);
   $('#btnSave').textContent = T(UI.save);
   $('#btnLib').textContent = T(UI.library);
+  $('#btnSettings').innerHTML = `<span class="gi" aria-hidden="true">⚙</span>${esc(T(UI.settings))}`;
+  updateBackupBadge();
   $('#btnPrint').textContent = T(UI.print);
   $$('.lang button').forEach(b=>b.setAttribute('aria-selected', b.dataset.lang===App.lang));
   renderTabs();
@@ -1342,6 +1590,12 @@ document.addEventListener('click', e=>{
     state.consents[i]=!state.consents[i];
     ck.setAttribute('aria-checked', String(state.consents[i]));
     updateStats(); scheduleDraft(); return;
+  }
+  const mk=t.closest('[data-mkt]');
+  if(mk){
+    state.marketing=!state.marketing;
+    mk.setAttribute('aria-checked', String(state.marketing));
+    scheduleDraft(); return;
   }
   const sig=t.closest('[data-sig]');
   if(sig){ openSig(sig.dataset.sig); return; }
@@ -1581,6 +1835,7 @@ function loadDraft(){
     const base={...state};
     Object.assign(state, base, d);
     state.answers={...blankAnswers(), ...(d.answers||{})};
+    state.marketing=!!d.marketing;
     state.patient={...base.patient,...(d.patient||{})};
     state.studio={...base.studio,...(d.studio||{})};
     state.record={...base.record,...(d.record||{})};
@@ -1607,6 +1862,7 @@ function saveChart(){
     answers: JSON.parse(JSON.stringify(state.answers)),
     diseases: state.diseases.slice(),
     consents: state.consents.slice(),
+    marketing: !!state.marketing,
     needles: JSON.parse(JSON.stringify(state.needles)),
     inks: JSON.parse(JSON.stringify(state.inks)),
     record: JSON.parse(JSON.stringify(state.record)),
@@ -1618,7 +1874,7 @@ function saveChart(){
   saveLibrary(list);
   App.currentId=rec.id;
   saveDraft(true);
-  toast(T(UI.saved));
+  toast(settings.onSave && backupDue() ? T(UI.saved)+' · '+T(UI.saveBackupHint) : T(UI.saved));
 }
 function loadChart(id){
   const rec=library().find(x=>x.id===id); if(!rec) return;
@@ -1630,6 +1886,7 @@ function loadChart(id){
   state.record={...base.record,...(rec.record||{})};
   state.diseases=rec.diseases||[];
   state.consents=rec.consents||[false,false,false,false,false,false];
+  state.marketing=!!rec.marketing;
   state.needles=rec.needles&&rec.needles.length?rec.needles:[blankNeedle(),blankNeedle()];
   state.inks=rec.inks&&rec.inks.length?rec.inks:[blankInk(),blankInk(),blankInk()];
   state.sigs=rec.sigs||{};
@@ -1643,10 +1900,11 @@ function loadChart(id){
 }
 function newChart(){
   if(!confirm(T(UI.confirmNew))) return;
-  state.patient={name:'',sex:'',dob:'',phone:'',addr:'',design:'',site:'',date:'',time:'',emName:'',emPhone:'',emRel:''};
+  state.patient={name:'',sex:'',dob:'',phone:'',addr:'',design:'',site:'',date:'',time:'',emName:'',emPhone:'',emRel:'',insta:'',email:''};
   state.answers=blankAnswers();
   state.diseases=[];
   state.consents=[false,false,false,false,false,false];
+  state.marketing=false;
   state.needles=[blankNeedle(),blankNeedle()];
   state.inks=[blankInk(),blankInk(),blankInk()];
   state.record={health:'',w:'',h:''};
@@ -1738,6 +1996,7 @@ function openLibrary(){
   $('#libTitle').textContent=T(UI.library);
   $('#libSub').textContent=T(UI.libSub);
   $('#libExport').textContent=T(UI.libExport);
+  $('#libExport').title=T(UI.libExportNote);
   $('#libExportArtist').textContent=T(UI.libExportArtist);
   $('#libExportArtist').title=T(UI.libExportArtistNote);
   $('#libNew').textContent=T(UI.newChart);
@@ -1745,10 +2004,20 @@ function openLibrary(){
   $('#libImport').textContent=T(UI.libImport);
   $('#libSearch').placeholder=T(UI.libSearchPh);
   $('#libSearch').value=libFilter.q;
+  $('#libModal .sheet-f [data-close="lib"]').textContent=T(UI.close);
+  $('#libTabs button[data-libt="charts"]').textContent=T(UI.libTabCharts);
+  $('#libTabs button[data-libt="crm"]').textContent=T(UI.libTabCrm);
+  $('#crmBirthL').textContent=T(UI.crmBirth);
+  $('#crmBirth').title=T(UI.crmBirthOnly);
+  $('#crmCsv').textContent=T(UI.crmCsv);
+  $('#crmCsvAll').textContent=T(UI.crmCsvAll);
+  $('#crmCsvAll').title=T(UI.crmCsvAll);
+  $('#crmNote').textContent=T(UI.crmNote);
+  $('#crmSwipe').textContent=T(UI.crmSwipe);
   renderLibTools();
-  renderLibList();
+  setLibTab(libTab);
   $('#libModal').classList.add('on');
-  if(window.matchMedia('(pointer:fine)').matches) setTimeout(()=>{ try{ $('#libSearch').focus(); }catch(_){} },60);
+  if(libTab==='charts' && window.matchMedia('(pointer:fine)').matches) setTimeout(()=>{ try{ $('#libSearch').focus(); }catch(_){} },60);
 }
 function saveBlob(name,payload){
   const blob=new Blob([JSON.stringify(payload,null,1)],{type:'application/json'});
@@ -1762,17 +2031,233 @@ function exportJSON(){
   const d=new Date(), pad=n=>String(n).padStart(2,'0');
   saveBlob(`TCA-chart-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`,
     {app:'tattoo-coop-chart', version:1, exportedAt:new Date().toISOString(), charts:library()});
+  markBackup();
+  toast(T(UI.backupSaved));
 }
-function exportArtistJSON(){
-  if(!libFilter.artist){ toast(T(UI.libPickArtist)); return; }
-  const a = libFilter.artist===ARTIST_NONE ? '' : libFilter.artist;
-  const list=library().filter(r=>recArtist(r)===a);
-  if(!list.length){ toast(T(UI.libNoMatch)); return; }
+function exportArtistBackup(a, quiet){
+  const list=library().filter(r=>recArtist(r)===(a||''));
+  if(!list.length && !quiet){ toast(T(UI.libNoMatch)); return; }
   const d=new Date(), pad=n=>String(n).padStart(2,'0');
   const safe=((a||T(UI.libArtistNone)).replace(/[\\/:*?"<>|\s]+/g,'')||'artist');
   saveBlob(`tca-charts-${safe}-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`,
     {app:'tattoo-coop-chart', version:1, exportedAt:new Date().toISOString(), artist:a||null, charts:list});
+  markBackup();
   toast(T(UI.libExported).replace('{a}',a||T(UI.libArtistNone)).replace('{b}',list.length));
+}
+function exportArtistJSON(){
+  if(!libFilter.artist){ toast(T(UI.libPickArtist)); return; }
+  exportArtistBackup(libFilter.artist===ARTIST_NONE ? '' : libFilter.artist);
+}
+
+/* ══════════════════════════════════════════════
+   10-b. 설정 · 클라우드 백업
+   ══════════════════════════════════════════════ */
+const LS_SET='tca.chart.settings.v1';
+const DEFAULT_FOLDER='조합_전자차트_5년보관';
+const blankSettings = () => ({cloud:'icloud', folder:DEFAULT_FOLDER, weekly:true, onSave:true, lastBackup:null, pin:'0000', pinKeep:30});
+let settings = blankSettings();
+function loadSettings(){
+  try{ const s=JSON.parse(localStorage.getItem(LS_SET)||'null'); if(s) settings={...settings,...s}; }catch(_){}
+  if(!settings.folder) settings.folder=DEFAULT_FOLDER;
+  if(!/^\d{4}$/.test(settings.pin||'')) settings.pin='0000';
+  settings.pinKeep=Number(settings.pinKeep);
+  if(![0,5,30,-1].includes(settings.pinKeep)) settings.pinKeep=30;
+}
+function saveSettings(){ try{ localStorage.setItem(LS_SET, JSON.stringify(settings)); }catch(_){} }
+function backupDue(){
+  if(!settings.weekly) return false;
+  if(!settings.lastBackup) return true;
+  return (Date.now() - new Date(settings.lastBackup).getTime()) > 7*864e5;
+}
+function markBackup(){
+  settings.lastBackup=new Date().toISOString();
+  saveSettings();
+  updateBackupBadge();
+  if($('#setModal').classList.contains('on')) renderSettings();
+}
+function fmtWhen(iso){
+  const d=new Date(iso); if(isNaN(d)) return '';
+  const pad=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}. ${pad(d.getMonth()+1)}. ${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function updateBackupBadge(){
+  const b=$('#btnSettings'); if(!b) return;
+  const due=backupDue();
+  b.classList.toggle('setdue',due);
+  b.title=T(UI.settings)+(due?' · '+T(UI.backupDueToast):'');
+}
+const CLOUDS=['icloud','gdrive','mybox','local'];
+function renderSettings(){
+  $('#setTitle').textContent=T(UI.settings);
+  $('#setSub').textContent=T(UI.setSub);
+  $('#setCloudH').textContent=T(UI.setCloudH);
+  $('#setCloudHint').textContent=T(UI.setCloudHint);
+  $('#setCloudOpts').innerHTML=CLOUDS.map(k=>`<label class="setopt"><input type="radio" name="setCloud" value="${k}"${settings.cloud===k?' checked':''}><span>${esc(T(UI.cloudOpt[k]))}</span></label>`).join('');
+  $('#setFolderL').textContent=T(UI.setFolderL);
+  if(document.activeElement!==$('#setFolder')) $('#setFolder').value=settings.folder;
+  $('#setFolderHint').textContent=T(UI.setFolderHint);
+  $('#setRemH').textContent=T(UI.setRemH);
+  $('#setWeekly').checked=!!settings.weekly;
+  $('#setWeeklyL').textContent=T(UI.setWeekly);
+  $('#setOnSave').checked=!!settings.onSave;
+  $('#setOnSaveL').textContent=T(UI.setOnSave);
+  $('#setLastBackupL').textContent=T(UI.setLastBackup);
+  const due=backupDue();
+  $('#setLastBackup').textContent=(settings.lastBackup?fmtWhen(settings.lastBackup):T(UI.setNever))+(due&&settings.weekly?T(UI.setDueNow):'');
+  $('#setArtistL').textContent=T(UI.setArtistL);
+  const artists=[...new Set(library().map(recArtist).filter(Boolean))];
+  const sel=$('#setArtist');
+  const keep = sel.value || (libFilter.artist&&libFilter.artist!==ARTIST_NONE ? libFilter.artist : '');
+  sel.innerHTML = artists.length
+    ? artists.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('')
+    : `<option value="">${esc(T(UI.libEmpty))}</option>`;
+  sel.value = artists.includes(keep) ? keep : (artists[0]||'');
+  sel.disabled = !artists.length;
+  $('#setBackupAll').textContent=T(UI.setBackupAll);
+  $('#setBackupArtist').textContent=T(UI.setBackupArtist);
+  $('#setBackupArtist').disabled = !artists.length;
+  $('#setNote').textContent=T(UI.setNote);
+  $('#setReset').textContent=T(UI.setReset);
+  $('#setPinH').textContent=T(UI.setPinH);
+  $('#setPinHint').textContent=T(UI.setPinHint);
+  $('#setPinKeepL').textContent=T(UI.setPinKeep);
+  const keepSel=$('#setPinKeep');
+  keepSel.innerHTML=[0,5,30,-1].map(k=>`<option value="${k}">${esc(T(UI.pinKeepOpt[String(k)]))}</option>`).join('');
+  keepSel.value=String(settings.pinKeep);
+  keepSel.setAttribute('aria-label',T(UI.setPinKeep));
+  $('#setPinLock').textContent=T(UI.setPinLockNow);
+  $('#setPinChange').textContent=T(UI.setPinChange);
+  const pn=$('#setPinNew');
+  if(document.activeElement!==pn) pn.value='';
+  pn.placeholder=T(UI.setPinNew);
+  pn.setAttribute('aria-label',T(UI.setPinNew));
+  $('#setPinNote').textContent=T(UI.pinNote);
+  $('#setModal .sheet-f [data-close="set"]').textContent=T(UI.close);
+}
+function openSettings(){
+  renderSettings();
+  $('#setModal').classList.add('on');
+}
+
+/* ══════════════════════════════════════════════
+   10-c. 고객관리 대장 (CRM)
+   ══════════════════════════════════════════════ */
+let libTab='charts';
+const crmMonthKey = () => (libFilter.month || new Date().toISOString().slice(0,7));
+function birthMatch(r){
+  const dob=((r.patient&&r.patient.dob)||'');
+  return dob.length>=7 && dob.slice(5,7)===crmMonthKey().slice(5,7);
+}
+function sortCrm(list){
+  return list.slice().sort((a,b)=>{
+    const da=((a.patient&&a.patient.date)||''), db=((b.patient&&b.patient.date)||'');
+    if(da&&!db) return -1;
+    if(!da&&db) return 1;
+    if(da!==db) return da<db ? 1 : -1;
+    return String(b.savedAt||'').localeCompare(String(a.savedAt||''));
+  });
+}
+function crmList(){ return sortCrm(filteredLibrary().filter(r=>libFilter.birth?birthMatch(r):true)); }
+function crmCells(r){
+  const p=r.patient||{};
+  const work=[p.site,p.design].filter(Boolean).join(' / ');
+  return [p.date||'', p.name||'', p.dob||'', work, recArtist(r), p.insta||'', p.email||'', p.phone||'', p.addr||'', r.marketing?T(UI.crmYes):''];
+}
+function renderCrm(){
+  const list=crmList(), total=library().length;
+  const body = list.length ? list.map(r=>{
+    const p=r.patient||{};
+    const work=[p.site,p.design].filter(Boolean).join(' / ');
+    return `<tr>
+      <td>${esc(p.date||'')}</td>
+      <td>${esc(p.name||'')}${birthMatch(r)?'<span class="bd">🎂</span>':''}</td>
+      <td>${esc(p.dob||'')}</td>
+      <td class="w" title="${esc(work)}">${esc(work)}</td>
+      <td>${esc(recArtist(r))}</td>
+      <td>${esc(p.insta||'')}</td>
+      <td>${esc(p.email||'')}</td>
+      <td>${esc(p.phone||'')}</td>
+      <td class="w" title="${esc(p.addr||'')}">${esc(p.addr||'')}</td>
+      <td class="${r.marketing?'yes':'no'}">${esc(r.marketing?T(UI.crmYes):T(UI.crmNo))}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="10" style="text-align:center;color:var(--faint);padding:18px">${esc(T(UI.crmEmpty))}</td></tr>`;
+  $('#crmTable').innerHTML=`<thead><tr>${UI.crmCols.map(c=>`<th>${esc(T(c))}</th>`).join('')}</tr></thead><tbody>${body}</tbody>`;
+  $('#crmCount').innerHTML=`<b>${T(UI.crmCount).replace('{a}',list.length).replace('{b}',total)}</b>`;
+  $('#crmBirth').setAttribute('aria-pressed', String(!!libFilter.birth));
+  $('#crmBirth').classList.toggle('on', !!libFilter.birth);
+}
+function csvCell(v){ const s=String(v==null?'':v); return /[",\r\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+function downloadCSV(list, all){
+  if(!list.length){ toast(T(UI.crmEmpty)); return; }
+  const head=UI.crmCols.map(c=>T(c));
+  const text='\uFEFF'+[head, ...list.map(crmCells)].map(r=>r.map(csvCell).join(',')).join('\r\n');
+  const blob=new Blob([text],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  const d=new Date(), pad=n=>String(n).padStart(2,'0');
+  a.href=URL.createObjectURL(blob);
+  a.download=`tca-crm-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}${all?'-all':''}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast(T(UI.crmCsvDone).replace('{a}',list.length));
+}
+function setLibTab(t){
+  libTab=t;
+  $$('#libTabs button').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.libt===t)));
+  $('#libPaneCharts').hidden = t!=='charts';
+  $('#libPaneCrm').hidden = t!=='crm';
+  $('#libModal .sheet').style.width = t==='crm' ? 'min(1020px,100%)' : 'min(600px,100%)';
+  if(t==='crm') renderCrm(); else renderLibList();
+}
+function refreshLib(){ if(libTab==='crm') renderCrm(); else renderLibList(); }
+
+/* ══════════════════════════════════════════════
+   10-d. 열람 암호(PIN)
+   ══════════════════════════════════════════════ */
+let pinPending=null, unlockedUntil=0, unlockedSession=false;
+function needsPin(){
+  if(settings.pinKeep===-1) return !unlockedSession;
+  if(!settings.pinKeep) return true;
+  return Date.now()>=unlockedUntil;
+}
+function noteUnlock(){
+  if(settings.pinKeep===-1) unlockedSession=true;
+  else if(settings.pinKeep>0) unlockedUntil=Date.now()+settings.pinKeep*60000;
+}
+function lockNow(){ unlockedSession=false; unlockedUntil=0; }
+function guardOpen(fn){ if(!needsPin()) return fn(); pinPending=fn; openPin(); }
+function renderPin(){
+  $('#pinTitle').textContent=T(UI.pinTitle);
+  $('#pinSub').textContent=T(UI.pinSub);
+  $('#pinHint').textContent=T(UI.pinHint);
+  $('#pinNote').textContent=T(UI.pinNote);
+  $('#pinOk').textContent=T(UI.pinOpen);
+  $('#pinCancel').textContent=T(UI.cancel);
+  $('#pinBadge').textContent=T(UI.pinInitial);
+  $('#pinBadge').style.display = settings.pin==='0000' ? '' : 'none';
+  const el=$('#pinInput'); el.value=''; el.placeholder=T(UI.pinPlaceholder);
+  el.setAttribute('aria-label',T(UI.pinTitle));
+  $('#pinErr').textContent='';
+}
+function openPin(){
+  renderPin();
+  $('#pinModal').classList.add('on');
+  setTimeout(()=>{ try{ $('#pinInput').focus(); }catch(_){} },80);
+}
+function closePin(){
+  $('#pinModal').classList.remove('on');
+  pinPending=null;
+}
+function submitPin(){
+  const v=($('#pinInput').value||'').trim();
+  if(v===settings.pin){
+    noteUnlock();
+    $('#pinModal').classList.remove('on');
+    const fn=pinPending; pinPending=null; if(fn) fn();
+  } else {
+    $('#pinErr').textContent=T(UI.pinWrong);
+    $('#pinInput').value='';
+    $('#pinInput').focus();
+  }
 }
 function importJSON(file){
   const fr=new FileReader();
@@ -1820,12 +2305,13 @@ function wire(){
   });
   $('#pbarHead').addEventListener('click',()=>$('#pbar').classList.toggle('closed'));
   $('#btnSave').addEventListener('click',saveChart);
-  $('#btnLib').addEventListener('click',openLibrary);
+  $('#btnLib').addEventListener('click',()=>guardOpen(openLibrary));
   $('#btnPrint').addEventListener('click',()=>{
     $('#prtTitle').textContent=T(UI.prtTitle);
     $('#prtNote').textContent=T(UI.prtNote);
     $('#prtAllT').textContent=T(UI.prtAll); $('#prtAllS').textContent=T(UI.prtAllS);
     $('#prtOneT').textContent=T(UI.prtOne); $('#prtOneS').textContent=T(UI.tabs.find(t=>t.id===App.tab));
+    $('#prtModal .sheet-f [data-close="prt"]').textContent=T(UI.close);
     $('#prtModal').classList.add('on');
   });
   $('#prtModal').addEventListener('click',e=>{
@@ -1842,15 +2328,48 @@ function wire(){
   });
   $('#libExport').addEventListener('click',exportJSON);
   $('#libExportArtist').addEventListener('click',exportArtistJSON);
-  $('#libSearch').addEventListener('input',e=>{ libFilter.q=e.target.value; renderLibList(); });
+  $('#btnSettings').addEventListener('click',()=>guardOpen(openSettings));
+  $('#setCloudOpts').addEventListener('change',e=>{
+    if(e.target.name!=='setCloud') return;
+    settings.cloud=e.target.value; saveSettings();
+  });
+  $('#setFolder').addEventListener('input',e=>{ settings.folder=e.target.value; saveSettings(); });
+  $('#setWeekly').addEventListener('change',e=>{ settings.weekly=e.target.checked; saveSettings(); updateBackupBadge(); renderSettings(); });
+  $('#setOnSave').addEventListener('change',e=>{ settings.onSave=e.target.checked; saveSettings(); });
+  $('#setBackupAll').addEventListener('click',()=>{ if(library().length) exportJSON(); else toast(T(UI.libEmpty)); });
+  $('#setBackupArtist').addEventListener('click',()=>{
+    const a=$('#setArtist').value;
+    if(!a){ toast(T(UI.libEmpty)); return; }
+    exportArtistBackup(a);
+  });
+  $('#setReset').addEventListener('click',()=>{
+    if(!confirm(T(UI.setResetConfirm))) return;
+    settings=blankSettings(); saveSettings(); renderSettings(); updateBackupBadge();
+  });
+  $('#libSearch').addEventListener('input',e=>{ libFilter.q=e.target.value; refreshLib(); });
   $('#libChips').addEventListener('click',e=>{
     const c=e.target.closest('.chip'); if(!c) return;
     libFilter.artist = c.dataset.kind==='all' ? '' : (c.dataset.kind==='none' ? ARTIST_NONE : c.dataset.val);
-    renderLibTools(); renderLibList();
+    renderLibTools(); refreshLib();
   });
-  $('#libMonth').addEventListener('change',e=>{ libFilter.month=e.target.value; if(libFilter.month) libFilter.date=''; renderLibTools(); renderLibList(); });
-  $('#libDate').addEventListener('change',e=>{ libFilter.date=e.target.value; if(libFilter.date) libFilter.month=''; renderLibTools(); renderLibList(); });
-  $('#libDateClear').addEventListener('click',()=>{ libFilter.month=''; libFilter.date=''; renderLibTools(); renderLibList(); });
+  $('#libMonth').addEventListener('change',e=>{ libFilter.month=e.target.value; if(libFilter.month) libFilter.date=''; renderLibTools(); refreshLib(); });
+  $('#libDate').addEventListener('change',e=>{ libFilter.date=e.target.value; if(libFilter.date) libFilter.month=''; renderLibTools(); refreshLib(); });
+  $('#libDateClear').addEventListener('click',()=>{ libFilter.month=''; libFilter.date=''; renderLibTools(); refreshLib(); });
+  $('#libTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-libt]'); if(b) setLibTab(b.dataset.libt); });
+  $('#crmBirth').addEventListener('click',()=>{ libFilter.birth=!libFilter.birth; renderCrm(); });
+  $('#crmCsv').addEventListener('click',()=>downloadCSV(crmList(), false));
+  $('#crmCsvAll').addEventListener('click',()=>downloadCSV(sortCrm(library()), true));
+  $('#setPinKeep').addEventListener('change',e=>{ settings.pinKeep=Number(e.target.value); saveSettings(); renderSettings(); });
+  $('#setPinChange').addEventListener('click',()=>{
+    const v=($('#setPinNew').value||'').trim();
+    if(!/^\d{4}$/.test(v)){ toast(T(UI.setPinInvalid)); return; }
+    settings.pin=v; saveSettings(); renderSettings(); toast(T(UI.setPinChanged));
+  });
+  $('#setPinLock').addEventListener('click',()=>{ lockNow(); toast(T(UI.pinLockedToast)); });
+  $('#pinOk').addEventListener('click',submitPin);
+  $('#pinCancel').addEventListener('click',closePin);
+  $('#pinInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); submitPin(); } });
+  $$('#pinModal [data-close="pin"]').forEach(b=>b.addEventListener('click',closePin));
   $('#libImport').addEventListener('click',()=>$('#importFile').click());
   $('#libNew').addEventListener('click',newChart);
   $('#importFile').addEventListener('change',e=>{ const f=e.target.files[0]; if(f) importJSON(f); e.target.value=''; });
@@ -1878,12 +2397,15 @@ function wire(){
     updateStats(); saveDraft();
   });
   // 모달 바깥 누르면 닫기
-  $$('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('on'); }));
+  $$('.modal').forEach(m=>m.addEventListener('click',e=>{
+    if(e.target===m){ m.classList.remove('on'); if(m.id==='pinModal') pinPending=null; }
+  }));
   window.addEventListener('resize',()=>{ clearTimeout(window.__rt); window.__rt=setTimeout(initInk,150); });
   document.addEventListener('gestureend',()=>setTimeout(initInk,200));
 }
 
 loadStudio();
+loadSettings();
 loadDraft();
 if(window.innerHeight < 900) document.getElementById('pbar').classList.add('closed');
 renderAll();
