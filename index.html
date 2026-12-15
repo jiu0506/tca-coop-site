@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>타투문화예술 사회적협동조합</title>
-<meta name="description" content="가르치고 확인합니다. 2027년 10월 「문신사법」 시행 전에, 위생·안전 교육과 조합 인증을 준비합니다.">
+<meta name="description" content="기준이 서면 신뢰가 됩니다. 타투문화예술 사회적협동조합은 위생·안전 교육과 45항목 자율 인증을 통해 스튜디오와 이용자 사이의 믿음을 확인합니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FAF9F5">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@500;600&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23282722'/%3E%3Crect x='6' y='7' width='20' height='3' fill='%23FDE200'/%3E%3Crect x='6' y='14' width='13' height='3' fill='%23FAF9F5'/%3E%3Crect x='6' y='21' width='17' height='3' fill='%23FAF9F5'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
@@ -30,7 +30,7 @@
   --line-2:rgba(40,39,34,.3);
   --tint:rgba(40,39,34,.045);
 
-  --serif:"Noto Serif KR","본명조","Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  /* 제목·본문 모두 Pretendard 고딕 — 명조체는 쓰지 않는다 */
   --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
   --mono:"Inter",-apple-system,"Segoe UI",sans-serif;
 
@@ -79,8 +79,8 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 /* ============================================================
    2. TYPE
    ============================================================ */
-.h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.24;letter-spacing:-.02em}
-.h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,3.3vw,2.35rem);line-height:1.34;letter-spacing:-.01em}
+.h1{font-family:var(--sans);font-weight:800;font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.18;letter-spacing:-.03em}
+.h2{font-family:var(--sans);font-weight:700;font-size:clamp(1.55rem,3.3vw,2.35rem);line-height:1.28;letter-spacing:-.03em}
 .h3{font-family:var(--sans);font-weight:700;font-size:clamp(1.12rem,1.9vw,1.45rem);line-height:1.44;letter-spacing:-.01em}
 .h4{font-family:var(--sans);font-weight:700;font-size:1rem;line-height:1.5;letter-spacing:-.005em}
 .lead{font-size:clamp(1rem,1.4vw,1.16rem);line-height:1.74;font-weight:500}
@@ -152,7 +152,7 @@ body.flag-focus .sec--ink .flag{background:var(--yellow);border-color:var(--yell
 .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}
 .brand{display:flex;align-items:center;gap:13px;color:var(--paper);flex:0 0 auto;transition:color .25s}
 .hdr.is-solid .brand{color:var(--ink)}
-.brand__logo{display:block;height:46px;width:auto;flex:none}
+.brand__logo{display:block;height:46px;width:auto;max-width:100%;object-fit:contain;flex:none}
 .brand__logo--ink{display:none}
 .hdr.is-solid .brand__logo--inv{display:none}
 .hdr.is-solid .brand__logo--ink{display:block}
@@ -428,7 +428,7 @@ a.ladder__st:hover{background:var(--tint)}
 .vres__head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--tint)}
 .vres__kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--graphite)}
 .vres__body{padding:clamp(20px,2.6vw,30px)}
-.vres__title{font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.75rem);letter-spacing:-.01em;line-height:1.3}
+.vres__title{font-family:var(--sans);font-weight:700;font-size:clamp(1.3rem,2.4vw,1.75rem);letter-spacing:-.025em;line-height:1.3}
 .vres__num{font-family:var(--mono);font-size:13px;color:var(--graphite);margin-top:6px;letter-spacing:.03em}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:18px;border-top:1px solid var(--line)}
 .kv > div{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
@@ -566,7 +566,7 @@ a.ladder__st:hover{background:var(--tint)}
 body.flag-focus .foot .flag{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 .foot__top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:30px;border-bottom:1px solid rgba(250,249,245,.16)}
 .foot__brand{display:flex;flex-direction:column;gap:14px}
-.foot__logo{height:62px;width:auto}
+.foot__logo{display:block;height:62px;width:auto;max-width:100%;object-fit:contain;flex:none;align-self:flex-start}
 .foot__brand p{font-size:13px;line-height:1.7;color:rgba(250,249,245,.6);max-width:30em}
 .foot__col h2{font-size:12px;font-family:var(--mono);letter-spacing:.12em;font-weight:600;color:rgba(250,249,245,.45);margin-bottom:12px;text-transform:uppercase}
 .foot__col li{padding:4px 0;font-size:14px}
@@ -697,11 +697,10 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
       <div class="hero__grid">
         <div class="hero__text">
           <p class="eyebrow hero__eyebrow">타투문화예술 사회적협동조합 · 2027</p>
-          <h1 class="h1" aria-label="가르치고 확인합니다."><span aria-hidden="true">가르치고</span><span class="l2" aria-hidden="true">확인합니다.</span></h1>
+          <h1 class="h1" aria-label="기준이 서면 신뢰가 됩니다."><span aria-hidden="true">기준이 서면</span><span class="l2" aria-hidden="true">신뢰가 됩니다.</span></h1>
           <p class="hero__lead">
-            2027년 10월 29일, 「문신사법」이 시행됩니다. 그날 이후 모든 스튜디오에 요구될
-            <span class="nw">위생·안전</span> 기준을 조합은 <strong>먼저 교육하고, 확인하고, 공개</strong>합니다.
-            스튜디오를 등록해 주는 곳이 아니라, 스스로 기준을 지킬 수 있게 하는 곳입니다.
+            타투문화예술 사회적협동조합은 <span class="nw">위생·안전</span> 교육과 45항목 자율 인증을 통해
+            스튜디오와 이용자 사이의 믿음을 확인합니다.
           </p>
           <div class="btn-row hero__cta">
             <a class="btn btn--light" href="#/verify/studio">인증 스튜디오 확인</a>

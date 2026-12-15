@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>조합원 가입 · 타투문화예술 사회적협동조합</title>
-<meta name="description" content="2027년 10월 29일 「문신사법」 시행 전에, 위생·안전 교육과 조합 인증을 준비합니다. 타투문화예술 사회적협동조합 조합원 모집.">
+<meta name="description" content="같은 방향을 함께 걷습니다. 위생·안전 교육부터 안심 스튜디오 인증까지 같이 만들어 갈 조합원을 기다립니다. 타투문화예술 사회적협동조합 조합원 모집.">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="가르치고 확인합니다 · 타투문화예술 사회적협동조합">
-<meta property="og:description" content="2027년 10월 「문신사법」 시행 전에, 위생·안전 교육과 조합 인증을 준비합니다.">
+<meta property="og:title" content="같은 방향을 함께 걷습니다 · 타투문화예술 사회적협동조합">
+<meta property="og:description" content="서로의 작업이 오래 존중받을 수 있도록. 위생·안전 교육부터 안심 스튜디오 인증까지 같이 만들어 갑니다.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FAF9F5">
 
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@500;600&display=swap">
 
 <style>
 /* ============================================================
@@ -35,7 +35,7 @@
   --line:#E3E2DB;
   --line-2:#C8C7BE;
 
-  --serif:"Noto Serif KR","본명조","Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  /* 제목·본문 모두 Pretendard 고딕 — 명조체는 쓰지 않는다 */
   --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
   --mono:"Inter",-apple-system,"Segoe UI",sans-serif;
 
@@ -80,8 +80,8 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 /* ============================================================
    2. TYPE
    ============================================================ */
-.h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.05rem,5.2vw,3.5rem);line-height:1.24;letter-spacing:-.02em}
-.h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,3.5vw,2.5rem);line-height:1.32;letter-spacing:-.01em}
+.h1{font-family:var(--sans);font-weight:800;font-size:clamp(2.05rem,5.2vw,3.5rem);line-height:1.18;letter-spacing:-.03em}
+.h2{font-family:var(--sans);font-weight:700;font-size:clamp(1.6rem,3.5vw,2.5rem);line-height:1.26;letter-spacing:-.03em}
 .h3{font-family:var(--sans);font-weight:700;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.42;letter-spacing:-.01em}
 .lead{font-size:clamp(1.02rem,1.5vw,1.19rem);line-height:1.72;font-weight:500;color:var(--ink)}
 .body p+p{margin-top:14px}
@@ -158,7 +158,7 @@ body.flag-focus .flag--todo{background:var(--yellow)}
 .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%}
 .brand{display:flex;align-items:center;gap:15px;color:var(--paper);transition:color .25s;flex:0 0 auto}
 .hdr.is-solid .brand{color:var(--ink)}
-.brand__logo{display:block;height:56px;width:auto;flex:none}
+.brand__logo{display:block;height:56px;width:auto;max-width:100%;object-fit:contain;flex:none}
 .brand__logo--ink{display:none}
 .hdr.is-solid .brand__logo--inv{display:none}
 .hdr.is-solid .brand__logo--ink{display:block}
@@ -340,7 +340,7 @@ body.flag-focus .flag--todo{background:var(--yellow)}
 @media (max-width:768px){.stats{grid-template-columns:1fr;gap:22px}}
 
 .designlist{margin-top:clamp(40px,5vw,56px);border-top:1px solid var(--line)}
-.designlist h3{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.4rem);font-weight:600;padding-top:26px;margin-bottom:8px}
+.designlist h3{font-family:var(--sans);font-size:clamp(1.15rem,2vw,1.4rem);font-weight:700;letter-spacing:-.02em;padding-top:26px;margin-bottom:8px}
 .designlist li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
 .designlist li b{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
 .designlist li span{font-size:15px;line-height:1.7;color:var(--graphite)}
@@ -379,7 +379,7 @@ body.flag-focus .flag--todo{background:var(--yellow)}
 .note-box .fine{margin-top:16px;padding-top:14px;border-top:1px solid rgba(26,26,26,.1);font-size:12px;line-height:1.7;color:var(--graphite)}
 
 .now-box{margin-top:clamp(36px,5vw,54px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-top:clamp(28px,4vw,40px);border-top:1px solid var(--ink)}
-.now-box h3{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:600;line-height:1.4;margin-bottom:16px}
+.now-box h3{font-family:var(--sans);font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:700;letter-spacing:-.025em;line-height:1.38;margin-bottom:16px}
 .now-box p{font-size:15px;line-height:1.78;color:var(--graphite)}
 .now-list{display:grid;gap:0;align-content:start}
 .now-list li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
@@ -399,7 +399,7 @@ body.flag-focus .flag--todo{background:var(--yellow)}
 .type:hover{border-color:var(--ink)}
 .type--tint{background:var(--paper-2)}
 .type__en{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--graphite);margin-bottom:12px}
-.type h3{font-family:var(--serif);font-size:1.3rem;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+.type h3{font-family:var(--sans);font-size:1.3rem;font-weight:700;letter-spacing:-.025em;margin-bottom:8px}
 .type__who{
   font-size:13.5px;line-height:1.55;color:var(--ink);font-weight:600;min-height:3.1em;
   margin:0 calc(-1 * clamp(22px,2.2vw,26px)) 16px;
@@ -421,7 +421,7 @@ body.flag-focus .flag--todo{background:var(--yellow)}
 .tbl-wrap{margin-top:clamp(40px,5vw,60px)}
 .tbl-title{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px;flex-wrap:wrap}
 .al-r{text-align:right}
-.tbl-title h3{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.35rem);font-weight:600}
+.tbl-title h3{font-family:var(--sans);font-size:clamp(1.15rem,2vw,1.35rem);font-weight:700;letter-spacing:-.02em}
 table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
 thead th{background:var(--paper-2);text-align:left;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--graphite);padding:12px 14px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);white-space:nowrap}
 tbody th{text-align:left;font-weight:700;padding:15px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
@@ -449,7 +449,7 @@ td.no{color:var(--line-2);font-weight:500}
   margin-top:clamp(32px,4vw,46px);background:var(--white);border:1px solid var(--line-2);
   border-radius:var(--r);padding:clamp(24px,3vw,34px);
 }
-.calc h3{font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.45rem);font-weight:600;margin-bottom:6px}
+.calc h3{font-family:var(--sans);font-size:clamp(1.2rem,2vw,1.45rem);font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
 .calc__sub{font-size:13px;color:var(--graphite);margin-bottom:20px}
 .calc__grid{display:grid;gap:0;border-top:1px solid var(--line)}
 .calc__row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -460,7 +460,7 @@ td.no{color:var(--line-2);font-weight:500}
 .calc__row--head span{font-size:11px;letter-spacing:.1em}
 .calc__row--sum{background:var(--yellow-soft);border-bottom:0;padding:14px 12px;margin-top:2px;font-weight:700}
 .calc__row--sum span,.calc__row--sum .v{font-size:15px;font-weight:700}
-.calc__concl{margin-top:18px;padding-top:16px;border-top:1px solid var(--ink);font-family:var(--serif);font-size:clamp(1rem,1.8vw,1.16rem);line-height:1.6;font-weight:600}
+.calc__concl{margin-top:18px;padding-top:16px;border-top:1px solid var(--ink);font-family:var(--sans);font-size:clamp(1rem,1.8vw,1.16rem);line-height:1.6;font-weight:700;letter-spacing:-.02em}
 .calc__concl em{font-style:normal;background:var(--yellow);padding:0 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (max-width:620px){
   .calc__row{grid-template-columns:1fr 1fr;gap:2px 10px}
@@ -534,7 +534,7 @@ td.no{color:var(--line-2);font-weight:500}
 
 .fs{border:0;padding:0;margin:0}
 .fs[hidden]{display:none}
-.fs > .fs__title{font-family:var(--serif);font-size:1.22rem;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+.fs > .fs__title{font-family:var(--sans);font-size:1.22rem;font-weight:700;margin-bottom:6px;letter-spacing:-.02em}
 .fs > .fs__desc{font-size:13.5px;color:var(--graphite);margin-bottom:24px}
 
 .field{margin-bottom:20px}
@@ -623,7 +623,7 @@ details.policy[open] summary::before{content:"▴ "}
   border:1px solid var(--line-2);border-radius:var(--r);padding:clamp(20px,2.6vw,30px);
 }
 .modal__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:18px}
-.modal__head h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.4}
+.modal__head h3{font-family:var(--sans);font-size:1.35rem;font-weight:700;letter-spacing:-.02em;line-height:1.4}
 .modal__head .close{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:18px;color:var(--graphite)}
 .modal__head .close:hover{background:var(--paper)}
 .receipt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--graphite)}
@@ -705,7 +705,7 @@ details.policy[open] summary::before{content:"▴ "}
 .foot__in{display:grid;gap:26px}
 .foot__top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start;padding-bottom:22px;border-bottom:1px solid rgba(250,249,245,.12)}
 .foot__brand{display:block;color:rgba(250,249,245,.92);letter-spacing:-.01em;font-family:var(--sans);font-size:14px;font-weight:700}
-.foot__logo{display:block;height:64px;width:auto;margin-bottom:18px}
+.foot__logo{display:block;height:64px;width:auto;max-width:100%;object-fit:contain;flex:none;margin-bottom:18px}
 .foot__name{display:block;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:-.01em}
 .foot__brand small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,249,245,.4);margin-top:6px;font-weight:500}
 .foot__links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px}
@@ -830,7 +830,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
     </nav>
     <div class="hdr__actions">
       <a class="hdr__renew" href="#contact">이미 조합원이신가요? 회비 납부·갱신</a>
-      <a class="btn btn--primary" href="#apply">조합원 가입</a>
+      <a class="btn btn--accent" href="#apply">조합원 가입</a>
       <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
     </div>
   </div>
@@ -856,11 +856,10 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
     <div class="hero__grid">
       <div class="hero__text">
         <p class="eyebrow hero__eyebrow">타투문화예술 사회적협동조합 · Membership 2027</p>
-        <h1 class="h1" aria-label="가르치고 확인합니다."><span aria-hidden="true">가르치고</span><span class="l2" aria-hidden="true">확인합니다.</span></h1>
+        <h1 class="h1" aria-label="같은 방향을 함께 걷습니다."><span aria-hidden="true">같은 방향을</span><span class="l2" aria-hidden="true">함께 걷습니다.</span></h1>
         <p class="hero__lead">
-          2027년 10월 29일, 「문신사법」이 시행됩니다. 그날 이후 모든 스튜디오에 요구될
-          위생·안전 기준을 조합은 <strong>먼저 교육하고, 확인하고, 기록</strong>합니다.
-          기준을 준비하는 일에 조합원으로 함께해 주십시오.
+          서로의 작업이 오래 존중받을 수 있도록. <span class="nw">위생·안전</span> 교육부터
+          안심 스튜디오 인증까지 같이 만들어 갈 조합원을 기다립니다.
         </p>
         <div class="btn-row hero__cta">
           <a class="btn btn--light" href="#apply">조합원 가입</a>
