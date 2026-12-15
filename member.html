@@ -643,6 +643,11 @@ details.policy[open] summary::before{content:"▴ "}
 .modal__foot{display:flex;gap:10px;margin-top:22px}
 .modal__foot .btn{flex:1}
 .modal__foot .btn--ghost{font-size:14px}
+table.tbl--cards tbody tr.sumrow{background:var(--paper-2)}
+table.tbl--cards tbody tr.sumrow th{font-weight:700}
+.foot__links .doclink{border-bottom:1px solid rgba(250,249,245,.18);padding-bottom:1px;color:inherit;font:inherit;background:none;cursor:pointer}
+.foot__links .doclink:hover{color:rgba(250,249,245,.95);border-color:var(--yellow)}
+.foot__links .foot__soon{display:inline-flex;align-items:center;gap:6px;color:rgba(250,249,245,.42)}
 
 /* ============================================================
    15. S9 — FAQ
@@ -791,7 +796,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
 @media print{
   :root{--paper:#fff;--paper-2:#fff}
   body{background:#fff;font-size:11pt}
-  .hdr,.mobilebar,.mnav,.flagtoggle,.modal,.hero__grid .hf,.numstrip,.cta,.formnav,.demo-tag{display:none !important}
+  .hdr,.mobilebar,.mnav,.flagtoggle,.modal,.docmodal,.hero__grid .hf,.numstrip,.cta,.formnav,.demo-tag{display:none !important}
   .hero{background:#fff !important;color:#000;padding-top:0}
   .hero .h1,.hero__lead,.hero__meta{color:#000 !important}
   .hero .h1 .l2{color:#000 !important}
@@ -807,6 +812,46 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
   .faq__a{max-height:none !important}
   a[href]::after{content:""}
 }
+
+/* ============================================================
+   DOC MODAL — 정관 요약 · 개인정보처리방침 (2026.12.15 추가)
+   ============================================================ */
+.doclink{
+  background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;
+}
+.doclink:hover{background:var(--yellow);box-shadow:0 0 0 2px var(--yellow)}
+.docmodal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px;background:rgba(28,27,23,.55)}
+.docmodal[hidden]{display:none}
+.docmodal__panel{
+  width:min(720px,100%);max-height:90vh;overflow:auto;background:var(--white);color:var(--ink);
+  border:1px solid var(--ink);border-radius:var(--r);padding:clamp(20px,3vw,34px);
+  font-family:var(--sans);font-size:15px;line-height:1.75;
+}
+.docmodal__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:14px}
+.docmodal__kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--graphite);margin:0 0 6px}
+.docmodal__title{font-family:var(--sans);font-size:clamp(1.1rem,2.4vw,1.32rem);font-weight:700;line-height:1.4;letter-spacing:-.02em;margin:0}
+.docmodal__close{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:16px;color:var(--ink);flex:none}
+.docmodal__close:hover{background:var(--paper)}
+.docmodal__body{margin-top:18px}
+.docmodal__lead{font-size:13.5px;line-height:1.75;color:var(--graphite);margin:0 0 18px}
+.docmodal__body h4{font-family:var(--sans);font-size:14.5px;font-weight:700;letter-spacing:-.01em;margin:20px 0 5px}
+.docmodal__body h4:first-child{margin-top:0}
+.docmodal__body p{font-size:14px;line-height:1.8;margin:0}
+.docmodal__body p+p{margin-top:6px}
+.docmodal__body ul.dash{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.docmodal__body ul.dash li{position:relative;padding-left:11px;font-size:14px;line-height:1.75}
+.docmodal__body ul.dash li::before{content:"—";position:absolute;left:0;color:var(--graphite)}
+.docmodal__note{margin-top:22px;padding:13px 16px;background:var(--paper);border-left:3px solid var(--ink);font-size:12.5px;line-height:1.75}
+.docmodal__note b{font-weight:700}
+.docmodal__foot{display:flex;gap:10px;margin-top:22px}
+.docmodal__foot .btn{flex:1}
+@media (max-width:560px){
+  .docmodal{padding:10px}
+  .docmodal__panel{max-height:94vh;padding:18px 16px;font-size:14px}
+  .docmodal__body p,.docmodal__body ul.dash li{font-size:13.5px}
+}
+
 </style>
 </head>
 <body>
@@ -924,32 +969,27 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
       </article>
     </div>
 
-    <div class="strip" role="table" aria-label="조합원과 비조합원 비용 비교">
+    <div class="strip" role="table" aria-label="스튜디오 회원과 비조합원의 부담 비교">
       <div class="strip__row strip__row--head" role="row">
-        <span class="item" role="columnheader">비용 항목</span>
+        <span class="item" role="columnheader">스튜디오 회원 기준 부담</span>
         <span class="val mem" role="columnheader">조합원</span>
         <span class="val val--muted" role="columnheader">비조합원</span>
       </div>
       <div class="strip__row" role="row">
-        <span class="item" role="cell">위생·안전 교육 <small>6시간 과정 1회</small></span>
-        <span class="val" role="cell">50,000원</span>
-        <span class="val val--muted" role="cell">100,000원</span>
+        <span class="item" role="cell">1년 차 <small>교육 + 인증 + 연회비</small></span>
+        <span class="val" role="cell">600,000원</span>
+        <span class="val val--muted" role="cell">650,000원</span>
       </div>
       <div class="strip__row" role="row">
-        <span class="item" role="cell">조합 인증 신규 심사 <small>45개 항목</small></span>
-        <span class="val" role="cell">350,000원</span>
-        <span class="val val--muted" role="cell">550,000원</span>
-      </div>
-      <div class="strip__row" role="row">
-        <span class="item" role="cell">조합 인증 갱신 <small>3년 주기</small></span>
-        <span class="val" role="cell">200,000원</span>
-        <span class="val val--muted" role="cell">350,000원</span>
+        <span class="item" role="cell">3년 합계 <small>갱신 포함</small></span>
+        <span class="val" role="cell">1,000,000원</span>
+        <span class="val val--muted" role="cell">1,350,000원</span>
       </div>
       <p class="strip__foot">
-        <span>위 금액은 총회 확정 전 가안입니다. <span class="flag">예시안</span><br>
-        출자 1좌 <span class="mono">10,000원</span> · 연회비 개인 <span class="mono">50,000원</span> / 스튜디오 <span class="mono">200,000원</span><br>
-        출자금은 탈퇴 시 정관에 따라 돌려받고, 연회비는 돌려받지 않습니다.</span>
-        <a class="link-underline" href="#types">자세히 보기</a>
+        <span>총회 확정 전 가안 금액으로 계산했습니다. <span class="flag">예시안</span><br>
+        출자 1좌 <span class="mono">10,000원</span>(탈퇴 시 환급) · 연회비 개인 <span class="mono">50,000원</span> / 스튜디오 <span class="mono">200,000원</span><br>
+        금액으로 바꾸지 않은 조건은 혜택에서 확인하십시오.</span>
+        <a class="link-underline" href="#benefits">계산 보기</a>
       </p>
     </div>
   </div>
@@ -1238,163 +1278,96 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
   <div class="wrap">
     <div class="shead">
       <p class="eyebrow">Benefits</p>
-      <h2 class="h2">조합원이 실제로 받는 것</h2>
-      <p class="lead">혜택은 세 가지로만 구성됩니다. 현금성 감면, 노출, 우선권입니다. 그 외의 것은 혜택이 아닙니다.</p>
+      <h2 class="h2">연회비 내고도 남는가?</h2>
+      <p class="lead">스튜디오 회원 기준으로, 같은 일을 할 때 3년 동안 내는 돈을 그대로 계산했습니다. 연회비 20만원을 내고도 1년 차에 5만원이 남습니다.</p>
     </div>
 
     <div class="tbl-wrap" style="margin-top:clamp(32px,4vw,44px)">
       <div class="tbl-title">
-        <h3>표 A · 비용</h3>
-        <span class="tiny">총회 확정 전 가안 <span class="flag">예시안</span></span>
+        <h3>표 · 3년 부담 (스튜디오 회원 기준)</h3>
+        <span class="tiny">총회 확정 전 가안 금액으로 계산 <span class="flag">예시안</span></span>
       </div>
       <table class="tbl--cards">
         <thead>
-          <tr><th scope="col">항목</th><th scope="col" class="num al-r">정회원</th><th scope="col" class="num al-r">비조합원</th></tr>
+          <tr><th scope="col">항목</th><th scope="col" class="num al-r">조합원</th><th scope="col" class="num al-r">비조합원</th></tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">위생·안전 교육 (6시간)</th>
-            <td data-label="정회원" class="num al-r">50,000원</td>
+            <th scope="row">위생·안전 교육 (6시간, 1회)</th>
+            <td data-label="조합원" class="num al-r">50,000원</td>
             <td data-label="비조합원" class="num al-r">100,000원</td>
           </tr>
           <tr>
-            <th scope="row">조합 인증 신규 심사</th>
-            <td data-label="정회원" class="num al-r">350,000원</td>
+            <th scope="row">안심 스튜디오 인증 신규 심사</th>
+            <td data-label="조합원" class="num al-r">350,000원</td>
             <td data-label="비조합원" class="num al-r">550,000원</td>
           </tr>
           <tr>
-            <th scope="row">조합 인증 갱신</th>
-            <td data-label="정회원" class="num al-r">200,000원</td>
-            <td data-label="비조합원" class="num al-r">350,000원</td>
+            <th scope="row">연회비 (연 1회, 3년)</th>
+            <td data-label="조합원" class="num al-r">600,000원</td>
+            <td data-label="비조합원" class="num al-r">없음</td>
+          </tr>
+          <tr>
+            <th scope="row">인증 갱신 (3년 중)</th>
+            <td data-label="조합원" class="num al-r">없음 — 유효기간 3년</td>
+            <td data-label="비조합원" class="num al-r">700,000원 — 2년차·3년차 <span class="flag">예시안</span></td>
+          </tr>
+          <tr class="sumrow">
+            <th scope="row">1년 차 합계</th>
+            <td data-label="조합원" class="num al-r"><b>600,000원</b></td>
+            <td data-label="비조합원" class="num al-r"><b>650,000원</b></td>
+          </tr>
+          <tr class="sumrow">
+            <th scope="row">3년 합계</th>
+            <td data-label="조합원" class="num al-r"><b>1,000,000원</b></td>
+            <td data-label="비조합원" class="num al-r"><b>1,350,000원</b></td>
           </tr>
         </tbody>
       </table>
+      <p class="tbl-note">
+        출자금(1좌 10,000원)과 현판(옵션 12만원)은 넣지 않았습니다. 비조합원 갱신 수수료는 재산정 전 가안(35만원)으로 계산했고,
+        조합원 갱신은 3년 주기라 3년 안에는 들지 않습니다. 금액이 확정되면 이 표의 숫자만 교체합니다. <span class="flag flag--todo">확정 시 재계산</span>
+      </p>
     </div>
 
-    <div class="tbl-wrap">
-      <div class="tbl-title">
-        <h3>표 B · 혜택 매트릭스</h3>
-        <span class="tiny">○ 제공 · — 미제공</span>
+    <div class="twocol2" style="margin-top:clamp(28px,4vw,40px)">
+      <div class="plain-box">
+        <h3>금액으로 계산하지 않은 것</h3>
+        <ul>
+          <li><b>인증 유효기간</b> — 조합원 스튜디오 3년 · 비조합원 스튜디오 첫 인증 1년입니다. 도입기(2027~2028년) 발급분은 2년이고, 갱신할 때 조합원에 가입하면 3년으로 전환됩니다. 비조합원은 1년마다 심사를 다시 준비합니다.</li>
+          <li>교육 우선 신청과 재수강 무료</li>
+          <li>홈페이지 인증 목록 우선 노출, 심사 일정 우선 배정</li>
+          <li>총회 의결권 1인 1표</li>
+        </ul>
       </div>
-      <table class="tbl--cards">
-        <thead>
-          <tr><th scope="col">혜택</th><th scope="col">정회원</th><th scope="col">준회원</th><th scope="col">스튜디오 회원</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">위생·안전 교육 수강료 감면</th>
-            <td data-label="정회원">50%</td>
-            <td data-label="준회원">30%</td>
-            <td data-label="스튜디오">소속 시술자 감면</td>
-          </tr>
-          <tr>
-            <th scope="row">조합 인증 심사 수수료 감면</th>
-            <td data-label="정회원">20만원</td>
-            <td data-label="준회원" class="no">—</td>
-            <td data-label="스튜디오">20만원 + 갱신 감면</td>
-          </tr>
-          <tr>
-            <th scope="row">홈페이지 인증 목록 우선 노출</th>
-            <td data-label="정회원" class="ok">○</td>
-            <td data-label="준회원" class="no">—</td>
-            <td data-label="스튜디오" class="ok">○</td>
-          </tr>
-          <tr>
-            <th scope="row">인증 심사 일정 우선 배정</th>
-            <td data-label="정회원" class="ok">○</td>
-            <td data-label="준회원" class="no">—</td>
-            <td data-label="스튜디오" class="ok">○</td>
-          </tr>
-          <tr>
-            <th scope="row">교육·자료 우선 신청</th>
-            <td data-label="정회원" class="ok">○</td>
-            <td data-label="준회원" class="ok">○</td>
-            <td data-label="스튜디오" class="ok">○</td>
-          </tr>
-          <tr>
-            <th scope="row">총회 의결권 (1인 1표)</th>
-            <td data-label="정회원" class="ok">○</td>
-            <td data-label="준회원" class="ok">○</td>
-            <td data-label="스튜디오" class="ok">○</td>
-          </tr>
-          <tr>
-            <th scope="row">조합 간행물·연구자료</th>
-            <td data-label="정회원" class="ok">○</td>
-            <td data-label="준회원" class="ok">○</td>
-            <td data-label="스튜디오" class="ok">○</td>
-          </tr>
-          <tr>
-            <th scope="row">강사 양성과정 응시 자격</th>
-            <td data-label="정회원" class="ok">○</td>
-            <td data-label="준회원" class="no">—</td>
-            <td data-label="스튜디오" class="ok">○</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="tbl-note">'—'는 제공하지 않는 항목입니다. 금액은 총회 확정 전 가안입니다. <span class="flag flag--todo">총회 확정</span></p>
-    </div>
-
-    <div class="tbl-wrap">
-      <div class="tbl-title">
-        <h3>표 C · 조합원과 비조합원, 무엇이 다른가</h3>
-        <span class="tiny">총회 확정 전 가안 <span class="flag">예시안</span></span>
+      <div class="plain-box plain-box--paper">
+        <h3>유형별 혜택 요약</h3>
+        <ul>
+          <li><b>정회원</b> — 교육 50%(5만원) · 인증 20만원 감면 · 우선 노출</li>
+          <li><b>준회원</b> — 교육 30% 감면 · 교육·자료 우선 신청</li>
+          <li><b>스튜디오 회원</b> — 소속 시술자 교육 감면 · 인증 20만원 + 갱신 감면 · 우선 노출</li>
+          <li><b>후원회원</b> — 후원 사업 안내 (금액·혜택은 정관 확정 후)</li>
+        </ul>
       </div>
-      <table class="tbl--cards">
-        <thead>
-          <tr><th scope="col">항목</th><th scope="col">스튜디오 회원(조합원)</th><th scope="col">비조합원</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">위생·안전 교육 (6시간)</th>
-            <td data-label="조합원">5만원 · 우선 신청 · 재수강 무료</td>
-            <td data-label="비조합원">10만원</td>
-          </tr>
-          <tr>
-            <th scope="row">인증 신규 수수료</th>
-            <td data-label="조합원">35만원</td>
-            <td data-label="비조합원">55만원</td>
-          </tr>
-          <tr>
-            <th scope="row">인증 유효기간</th>
-            <td data-label="조합원"><b>3년</b></td>
-            <td data-label="비조합원"><b>첫 인증 1년</b></td>
-          </tr>
-          <tr>
-            <th scope="row">인증 갱신 수수료</th>
-            <td data-label="조합원">20만원 (3년 주기)</td>
-            <td data-label="비조합원">재산정 필요</td>
-          </tr>
-          <tr>
-            <th scope="row">연회비</th>
-            <td data-label="조합원">스튜디오 회원 20만원 / 년</td>
-            <td data-label="비조합원">없음</td>
-          </tr>
-          <tr>
-            <th scope="row">홈페이지 노출</th>
-            <td data-label="조합원">우선 노출</td>
-            <td data-label="비조합원">일반 노출</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="tbl-note">비조합원은 첫 인증이 1년이고, <b>갱신할 때 조합원에 가입하면 3년으로 전환</b>됩니다. 도입기(2027~2028) 발급분은 2년입니다. 조합원 혜택의 중심은 금액 할인이 아니라 <b>유효기간 3년 · 우선 신청 · 재수강 무료</b>이며, 수강료 5만원은 1인 원가(4.2~4.9만원) 수준이라 추가 할인은 적자가 됩니다. 금액은 총회 확정 전 가안이며, 확정 시 이 표만 교체합니다.</p>
     </div>
 
     <div class="note-box" style="margin-top:clamp(28px,4vw,40px)">
       <h3>혜택이 아닌 것</h3>
       <ul>
         <li>조합 인증 심사에서 유리하게 처리하지 않습니다. 심사는 금액과 관계없이 같은 기준으로 진행됩니다.</li>
+        <li>금액 할인을 혜택의 중심에 두지 않습니다. 수강료 5만원은 1인 원가(4.2~4.9만원) 수준이라 더 깎으면 적자가 됩니다.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ============================ S7 절차 ============================ -->
+ ============================ -->
 <section class="sec sec--white" id="process">
   <div class="wrap">
     <div class="shead">
       <p class="eyebrow">How to join</p>
       <h2 class="h2">신청에서 조합원증까지,<br>보통 2주 안에 안내드립니다.</h2>
-      <p class="lead">신청은 온라인으로 하고, 출자금은 승인 후에 안내받은 계좌로 납입합니다. 신청 단계에서는 결제가 없습니다.</p>
+      <p class="lead">심사는 영업일 3~5일 <span class="flag">예시안</span>이 걸립니다. 승인 안내를 받은 뒤 조합 법인 계좌로 출자금을 넣으시면 가입이 끝납니다. 신청 단계에서는 결제가 없습니다.</p>
     </div>
 
     <ol class="steps4">
@@ -1406,21 +1379,21 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
       </li>
       <li>
         <span class="no">02</span>
-        <h3>확인 연락과 자격 확인</h3>
-        <p>담당자가 신청 내용을 확인하고, 필요한 경우 추가 서류를 요청합니다.</p>
-        <span class="tag">2~3영업일</span>
+        <h3>사무국 확인과 승인</h3>
+        <p>사무국이 서류와 자격 요건을 확인하고 이사장이 승인합니다. 필요한 경우 추가 서류를 요청합니다.</p>
+        <span class="tag">영업일 3~5일 <span class="flag">예시안</span></span>
       </li>
       <li>
         <span class="no">03</span>
         <h3>승인 통보와 출자금 납입</h3>
-        <p>승인되면 출자금 계좌와 금액을 문자로 안내합니다. 안내받은 날부터 정관이 정한 기한 안에 납입합니다.</p>
-        <span class="tag tag--accent">기한 확인</span>
+        <p>승인되면 금액과 조합 법인 계좌를 문자로 안내합니다. 계좌이체로 납입하고, 입금자명은 신청자 이름과 같게 적어 주세요.</p>
+        <span class="tag tag--accent">계좌이체 <span class="flag">예시안</span></span>
       </li>
       <li>
         <span class="no">04</span>
         <h3>조합원 등록과 조합원증 발급</h3>
-        <p>조합원번호와 출자증서를 문자로 보내고, 조합원증을 발급합니다.</p>
-        <span class="tag">발급 확인</span>
+        <p>입금이 확인되면 조합원번호와 출자증서를 문자로 보내고, 조합원증을 발급합니다.</p>
+        <span class="tag">입금 확인 후</span>
       </li>
     </ol>
 
@@ -1435,19 +1408,30 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         </ul>
       </div>
       <div class="plain-box plain-box--paper">
-        <h3>심사에서 보는 것</h3>
+        <h3>가입 승인 기준 <span class="flag">예시안</span></h3>
         <ul>
-          <li>조합의 목적에 동의하는지</li>
-          <li>정관상 자격 요건을 갖추었는지</li>
-          <li>제출한 정보가 사실인지</li>
+          <li>정관의 목적과 사업에 동의하는지</li>
+          <li>정관상 자격 요건을 갖추고 결격사유가 없는지 — 허위 정보, 무면허 시술·바늘 재사용·기록 조작으로 행정처분을 받은 뒤 정한 기간이 지나지 않은 경우는 승인하지 않습니다. <span class="flag flag--todo">기간 확인</span></li>
+          <li>사무국 서류 확인 후 이사장 승인 <span class="flag flag--todo">승인권자 확인</span></li>
         </ul>
-        <p class="tail">심사는 서류 확인이며, 시험은 없습니다.</p>
+        <p class="tail">심사는 서류 확인이며 시험은 없습니다. 결과는 영업일 3~5일 이내에 문자로 알려 드립니다. <span class="flag">예시안</span></p>
       </div>
+    </div>
+
+    <div class="plain-box" style="margin-top:16px">
+      <h3>납부 방법 <span class="flag">예시안</span></h3>
+      <ul>
+        <li>승인 안내를 받은 뒤 <b>조합 법인 계좌로 계좌이체</b>합니다. 카드 결제와 현금 수납은 받지 않습니다.</li>
+        <li>계좌 — <span class="flag flag--todo">은행 · 계좌번호 · 예금주</span>. 승인 안내 문자에 함께 적어 보냅니다.</li>
+        <li>입금자명은 신청자 이름과 같게 적어 주세요. 다르면 확인이 늦어집니다.</li>
+        <li>납입 금액은 출자금(1좌 10,000원 × 좌수)과 연회비입니다. 연회비는 가입 완료 후 따로 안내드립니다.</li>
+        <li>납입 기한은 정관이 정한 기한을 따릅니다. <span class="flag flag--todo">기한 확인</span> 기한이 지나면 신청을 다시 받습니다.</li>
+      </ul>
     </div>
 
     <div class="one-line">
       <span class="l">탈퇴를 원하시면 언제든 신청할 수 있습니다. 출자금은 정관이 정한 절차와 시기에 따라 돌려받고, 연회비는 반환되지 않습니다.</span>
-      <a class="link-underline" href="#contact">정관 보기 →</a>
+      <button class="doclink link-underline" type="button" data-doc-open="charter">정관 요약 보기 →</button>
     </div>
   </div>
 </section>
@@ -1634,6 +1618,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
                 <p>※ 개인정보 보호 책임자: <span class="flag flag--todo">이름·직책·연락처</span></p>
               </div>
             </details>
+            <p class="help" style="margin:-2px 0 12px 31px">전체 조항은 <button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침 전문</button> · <button class="doclink" type="button" data-doc-open="charter">정관 요약</button>에서 확인하실 수 있습니다.</p>
 
             <label class="check">
               <input type="checkbox" id="c-fee" name="fee">
@@ -1655,7 +1640,8 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
           </div>
           <p class="submit-note">
             신청서를 보내도 지금 결제되는 금액은 없습니다.<br>
-            승인 후 출자금 계좌를 안내드리고, 납입이 확인되면 가입이 완료됩니다.
+            승인은 영업일 3~5일 <span class="flag">예시안</span>, 납입은 승인 안내 후 조합 법인 계좌이체입니다. <span class="flag">예시안</span><br>
+            입금이 확인되면 가입이 완료됩니다.
           </p>
           <p class="submit-note" style="color:var(--ink);font-weight:600">
             <span class="flag flag--todo">시안</span> 이 화면은 디자인 시안입니다. 제출하면 실제 전송 없이 입력 내용 미리보기만 표시됩니다.
@@ -1761,7 +1747,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         </button>
         <div class="faq__a" id="a8" role="region" aria-labelledby="q8">
           <div class="faq__a-in">
-            <p>자격을 갖춘 분의 가입은 정당한 사유 없이 거절하지 않습니다. 다만 정관상 자격 요건을 갖추지 못했거나, 제출한 정보가 사실과 다른 경우에는 승인이 어려울 수 있습니다. 그 경우 사유와 함께 안내드립니다.</p>
+            <p>자격을 갖춘 분의 가입은 정당한 사유 없이 거절하지 않습니다. 다만 정관상 자격 요건을 갖추지 못했거나, 제출한 정보가 사실과 다른 경우에는 승인이 어려울 수 있습니다. 그 경우 사유와 함께 안내드립니다. 승인은 사무국 확인 후 이사장이 하며, 영업일 3~5일 <span class="flag">예시안</span>이 걸립니다.</p>
           </div>
         </div>
       </div>
@@ -1783,7 +1769,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         </button>
         <div class="faq__a" id="a10" role="region" aria-labelledby="q10">
           <div class="faq__a-in">
-            <p>가입 심사와 안내에 필요한 최소 항목만 수집하고, 주민등록번호는 수집하지 않습니다. 보유 기간이 지나면 파기하며, 자세한 내용은 개인정보처리방침에 있습니다.</p>
+            <p>가입 심사와 안내에 필요한 최소 항목만 수집하고, 주민등록번호는 수집하지 않습니다. 보유 기간이 지나면 파기하며, 자세한 내용은 <button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침</button>에 있습니다.</p>
           </div>
         </div>
       </div>
@@ -1845,10 +1831,10 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
       <nav class="foot__links" aria-label="약관 및 자료">
         <a href="./index.html">홈</a>
         <a href="./chart.html">전자차트 시안</a>
-        <a href="#contact">정관 보기</a>
-        <a href="#contact">개인정보처리방침</a>
-        <a href="#contact">이용약관</a>
-        <a href="#contact">인증 운영규정</a>
+        <button class="doclink" type="button" data-doc-open="charter">정관 요약</button>
+        <button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침</button>
+        <span class="foot__soon">이용약관 <span class="flag">준비 중</span></span>
+        <span class="foot__soon">인증 운영규정 <span class="flag">준비 중</span></span>
       </nav>
     </div>
 
@@ -1873,7 +1859,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         </li>
         <li>
           <span class="n">⑤</span>
-          <span><b>개인정보에 관한 고지</b> — 개인정보 처리에 관한 자세한 내용은 <a href="#contact" style="text-decoration:underline;text-underline-offset:3px">개인정보처리방침</a>에서 확인하실 수 있습니다.</span>
+          <span><b>개인정보에 관한 고지</b> — 개인정보 처리에 관한 자세한 내용은 <button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침</button>에서 확인하실 수 있습니다. <span class="flag">예시안</span></span>
         </li>
       </ol>
     </div>
@@ -1922,7 +1908,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
     </div>
 
     <ul class="oath">
-      <li><span class="n">1</span><span>담당자가 내용을 확인하고 2~3영업일 안에 연락드립니다.</span></li>
+      <li><span class="n">1</span><span>담당자가 내용을 확인하고 영업일 3~5일 이내에 연락드립니다. <span class="flag">예시안</span></span></li>
       <li><span class="n">2</span><span>승인되면 출자금 계좌를 문자로 안내합니다.</span></li>
       <li><span class="n">3</span><span>납입이 확인되면 조합원번호와 출자증서를 보내 드립니다.</span></li>
     </ul>
@@ -2333,5 +2319,170 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
   }
 })();
 </script>
+
+<!-- ============================ DOC MODAL — 정관 요약 ============================ -->
+<div class="docmodal" id="docCharter" hidden>
+  <div class="docmodal__panel" role="dialog" aria-modal="true" aria-labelledby="docCharterT">
+    <div class="docmodal__head">
+      <div>
+        <p class="docmodal__kicker">Articles of Association</p>
+        <h3 class="docmodal__title" id="docCharterT">정관 요약 — 타투문화예술 사회적협동조합</h3>
+      </div>
+      <button class="docmodal__close" type="button" data-docclose aria-label="닫기">✕</button>
+    </div>
+    <div class="docmodal__body">
+      <p class="docmodal__lead">정관의 핵심 조항만 요약했습니다. 조문 번호와 금액·기간 가운데 확정본에서 확인해야 하는 값에는 표시를 달았습니다.</p>
+
+      <h4>제1조 (명칭과 소재지)</h4>
+      <p>이 법인은 「타투문화예술 사회적협동조합」이라 하고, 주된 사무소를 <span class="flag flag--todo">확인 필요</span>에 둡니다.</p>
+
+      <h4>제2조 (목적)</h4>
+      <p>타투·미용문신 종사자와 이용자의 위생·안전을 높이고, 현장이 지킬 수 있는 자율 기준을 세워 교육과 인증으로 확인합니다. 타투가 문화예술의 한 분야로 자리 잡도록 하는 것을 목적으로 합니다.</p>
+
+      <h4>제3조 (사업)</h4>
+      <ul class="dash">
+        <li>위생·안전 교육 — 기본 4시간 · 표준 6시간 · 조합 인증 강사 양성 16시간</li>
+        <li>안심 스튜디오 인증 — 45항목 자율 인증과 사후관리</li>
+        <li>조사·연구와 간행물 발간, 기준서·표준지침 보급</li>
+        <li>자가진단·전자차트 등 기록 도구의 보급</li>
+        <li>협동조합 간 협력과 공공기관·지방자치단체 협력사업</li>
+      </ul>
+
+      <h4>제4조 (조합원의 자격과 종류)</h4>
+      <p>정회원·준회원·스튜디오 회원·후원회원으로 나눕니다. 세부 명칭·자격·좌수 한도는 정관이 정합니다. <span class="flag flag--todo">정관 확인</span> 조합은 정당한 사유 없이 자격을 갖춘 사람의 가입을 거절하지 않습니다.</p>
+
+      <h4>제5조 (출자)</h4>
+      <p>출자 1좌의 금액은 10,000원으로 모든 유형에 같습니다. 출자 좌수와 관계없이 의결권은 1인 1표입니다. <span class="flag">예시안</span></p>
+
+      <h4>제6조 (총회와 이사회)</h4>
+      <p>총회는 최고 의결기관으로 정기총회를 연 1회 엽니다. 소집은 14일 전에 공고합니다. 이사회는 이사장과 이사로 구성하고 감사를 둡니다. 임기와 구성은 정관이 정합니다. <span class="flag flag--todo">정관 확인</span></p>
+
+      <h4>제7조 (사업연도와 회계)</h4>
+      <p>사업연도는 1월 1일부터 12월 31일까지입니다. 잉여금은 조합원에게 배당하지 않고 사업에 다시 넣습니다. 결산 결과는 총회 의결을 거쳐 법정 4항목으로 공시합니다.</p>
+
+      <h4>제8조 (정관의 변경과 해산)</h4>
+      <p>정관 변경은 총회 의결과 주무관청 인가를 거칩니다. 해산 시 남은 재산은 「협동조합 기본법」이 정한 절차에 따라 비슷한 목적의 법인이나 국고에 귀속합니다.</p>
+
+      <div class="docmodal__note">
+        <b>정관 전문 PDF는 창립·총회 확정본으로 연결할 예정입니다.</b> 확정 전까지는 이 요약을 기준으로 안내하며, 조문 번호와 금액·기간은 확정본과 다를 수 있습니다. 확정본을 받으시려면 사무국(<span class="flag flag--todo">연락처</span>)으로 요청해 주세요.
+      </div>
+    </div>
+    <div class="docmodal__foot">
+      <button class="btn btn--primary" type="button" data-docclose>닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ DOC MODAL — 개인정보처리방침 ============================ -->
+<div class="docmodal" id="docPrivacy" hidden>
+  <div class="docmodal__panel" role="dialog" aria-modal="true" aria-labelledby="docPrivacyT">
+    <div class="docmodal__head">
+      <div>
+        <p class="docmodal__kicker">Privacy Policy</p>
+        <h3 class="docmodal__title" id="docPrivacyT">개인정보처리방침</h3>
+      </div>
+      <button class="docmodal__close" type="button" data-docclose aria-label="닫기">✕</button>
+    </div>
+    <div class="docmodal__body">
+      <p class="docmodal__lead">타투문화예술 사회적협동조합이 조합원 가입과 교육·인증 업무에서 개인정보를 어떻게 받고, 쓰고, 지우는지 정리했습니다. 시행일 2026.12.15 · <span class="flag">예시안</span></p>
+
+      <h4>제1조 (목적)</h4>
+      <p>이 방침은 조합이 개인정보를 어떤 항목으로, 어떤 목적으로 받아 얼마 동안 보관하고 어떻게 파기하는지 정합니다.</p>
+
+      <h4>제2조 (수집하는 개인정보 항목)</h4>
+      <ul class="dash">
+        <li>필수 — 이름, 휴대폰 번호, 활동 지역, 조합원 유형, 출자 좌수</li>
+        <li>선택 — 이메일, 소속 스튜디오명, 현재 상황, 가입 동기</li>
+        <li>스튜디오 회원에 한함 — 사업자등록증 사본</li>
+        <li>받지 않는 것 — 주민등록번호. 자가진단 결과는 브라우저 안에서만 계산하고 서버로 보내지 않습니다.</li>
+      </ul>
+
+      <h4>제3조 (이용 목적)</h4>
+      <p>① 조합원 가입 신청의 접수와 자격 확인 ② 승인 결과와 출자금 납입 안내 ③ 조합원 명부 관리, 조합원증·출자증서 발급 ④ 교육 수료 기록과 인증 심사·유효기간·갱신 관리 ⑤ 정관과 관계 법령에 따른 조합원 관리. 이 목적 밖으로는 쓰지 않습니다.</p>
+
+      <h4>제4조 (보유 기간과 파기)</h4>
+      <p>목적을 다하면 지체 없이 파기합니다. 조합원 정보는 자격을 유지하는 동안 보관하고, 탈퇴하면 즉시 파기합니다. 다만 출자·회계 기록과 계약·대금 결제 기록은 관계 법령이 정한 기간(예: 5년 <span class="flag">예시안</span>) 동안 보관한 뒤 파기합니다. 가입이 이루어지지 않은 신청은 안내 후 바로 파기합니다.</p>
+
+      <h4>제5조 (제3자 제공)</h4>
+      <p>제3자에게 제공하지 않습니다. 법령상 근거가 있어 수사기관 등이 요구하는 경우에만 법이 정한 절차에 따라 제공하며, 제공한 사실을 알립니다.</p>
+
+      <h4>제6조 (처리 위탁)</h4>
+      <p>현재 개인정보 처리 업무를 위탁하지 않습니다. 문자·이메일 발송 등에 위탁이 생기면 위탁받는 자와 업무 내용을 미리 알립니다. <span class="flag">예시안</span></p>
+
+      <h4>제7조 (정보주체의 권리)</h4>
+      <p>언제든지 열람·정정·삭제·처리정지를 요구할 수 있고, 동의를 철회(탈퇴)할 수 있습니다. 사무국에 요청하시면 지체 없이 조치하고 결과를 알려 드립니다.</p>
+
+      <h4>제8조 (파기 방법)</h4>
+      <p>전자 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.</p>
+
+      <h4>제9조 (안전성 확보 조치)</h4>
+      <p>접근 권한을 업무에 필요한 사람으로 줄이고, 전송 구간을 암호화하며, 접속 기록을 보관합니다. <span class="flag">예시안</span></p>
+
+      <h4>제10조 (개인정보 보호 책임자와 문의처)</h4>
+      <p>책임자 — <span class="flag flag--todo">이름·직책</span>, 문의 — <span class="flag flag--todo">전화·이메일</span>. 확정 전까지는 사무국 대표 연락처로 문의해 주세요. <span class="flag">예시안</span></p>
+
+      <h4>제11조 (방침의 변경)</h4>
+      <p>방침을 바꾸면 시행 7일 전에 알리고, 중요한 변경은 30일 전에 알립니다.</p>
+
+      <div class="docmodal__note">
+        <b>이 방침은 확정 전 시안입니다.</b> 문의처·위탁·보존 기간은 확정 후 이 화면에서 갱신합니다. 확정 전에는 실제 접수에 쓰지 않습니다.
+      </div>
+    </div>
+    <div class="docmodal__foot">
+      <button class="btn btn--primary" type="button" data-docclose>닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---- 문서 모달: 정관 요약 · 개인정보처리방침 ---- */
+(function(){
+  var docs = {
+    charter: document.getElementById('docCharter'),
+    privacy: document.getElementById('docPrivacy')
+  };
+  var lastFocus = null;
+  function open(key){
+    var m = docs[key];
+    if (!m) return;
+    lastFocus = document.activeElement;
+    Object.keys(docs).forEach(function(k){ if (docs[k]) docs[k].hidden = true; });
+    m.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var c = m.querySelector('[data-docclose]');
+    if (c) c.focus();
+  }
+  function close(){
+    Object.keys(docs).forEach(function(k){ if (docs[k]) docs[k].hidden = true; });
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-doc-open]') : null;
+    if (t){ e.preventDefault(); open(t.getAttribute('data-doc-open')); return; }
+    var c = e.target.closest ? e.target.closest('[data-docclose]') : null;
+    if (c){ e.preventDefault(); close(); }
+  });
+  Object.keys(docs).forEach(function(k){
+    var m = docs[k];
+    if (!m) return;
+    m.addEventListener('click', function(e){ if (e.target === m) close(); });
+  });
+  document.addEventListener('keydown', function(e){
+    var openEl = null;
+    Object.keys(docs).forEach(function(k){ if (docs[k] && !docs[k].hidden) openEl = docs[k]; });
+    if (!openEl) return;
+    if (e.key === 'Escape'){ close(); return; }
+    if (e.key === 'Tab'){
+      var f = openEl.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
