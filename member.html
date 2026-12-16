@@ -208,6 +208,7 @@ body.flag-focus .flag--todo{background:var(--yellow)}
   gap:clamp(32px,5vw,64px);align-items:end;
   padding-bottom:clamp(32px,4.2vw,54px);
 }
+.hero__grid--single{grid-template-columns:minmax(0,1fr)}
 .hero__eyebrow{color:rgba(250,249,245,.72);margin-bottom:clamp(20px,3vw,32px)}
 .hero__eyebrow::before{background:var(--yellow);opacity:1;height:2px}
 .hero .h1{color:var(--paper);text-wrap:balance}
@@ -216,7 +217,7 @@ body.flag-focus .flag--todo{background:var(--yellow)}
 .hero__lead{margin-top:clamp(20px,3vw,30px);color:rgba(250,249,245,.82);font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.78;max-width:34em;font-weight:400}
 .hero__lead .nw{white-space:nowrap}
 .hero__lead strong{color:var(--paper);font-weight:600}
-.hero__cta{margin-top:clamp(28px,4vw,40px)}
+.hero__cta{margin-top:clamp(28px,4vw,40px);max-width:600px}
 .hero__meta{
   margin-top:clamp(26px,3.4vw,38px);padding-top:18px;border-top:1px solid rgba(250,249,245,.16);
   display:grid;gap:7px;
@@ -233,19 +234,8 @@ body.flag-focus .flag--todo{background:var(--yellow)}
 .hero .flag{border-color:rgba(250,249,245,.2);color:rgba(250,249,245,.5)}
 .hero .flag--todo{border-color:rgba(253,226,0,.42);color:var(--yellow)}
 
-/* 히어로 우측 — 인증 체계 미니 그래픽 */
-.hf{position:relative;border:1px solid rgba(250,249,245,.18);border-radius:var(--r);background:rgba(250,249,245,.035);padding:26px 24px 20px;backdrop-filter:blur(2px)}
-.hf__top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,249,245,.5);padding:0 0 14px;border-bottom:1px solid rgba(250,249,245,.14)}
-.hf__list{margin-top:6px}
-.hf__list li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px;padding:15px 0;border-bottom:1px dashed rgba(250,249,245,.12)}
-.hf__list li:last-child{border-bottom:0}
-.hf__n{font-family:var(--mono);font-size:10.5px;color:var(--yellow);letter-spacing:.08em;padding-top:2px}
-.hf__t{font-size:15px;font-weight:500;color:var(--paper);letter-spacing:-.01em}
-.hf__s{font-family:var(--mono);font-size:11px;color:rgba(250,249,245,.5);white-space:nowrap}
-.hf__foot{margin-top:10px;font-size:11px;line-height:1.6;color:rgba(250,249,245,.42);letter-spacing:.01em}
 @media (max-width:900px){
   .hero__grid{grid-template-columns:1fr;align-items:start}
-  .hf{order:2;margin-top:clamp(28px,5vw,40px)}
 }
 
 /* 숫자 스트립 (S1 하단 / R13 문법) */
@@ -797,7 +787,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
 @media print{
   :root{--paper:#fff;--paper-2:#fff}
   body{background:#fff;font-size:11pt}
-  .hdr,.mobilebar,.mnav,.flagtoggle,.modal,.docmodal,.hero__grid .hf,.numstrip,.cta,.formnav,.demo-tag{display:none !important}
+  .hdr,.mobilebar,.mnav,.flagtoggle,.modal,.docmodal,.numstrip,.cta,.formnav,.demo-tag{display:none !important}
   .hero{background:#fff !important;color:#000;padding-top:0}
   .hero .h1,.hero__lead,.hero__meta{color:#000 !important}
   .hero .h1 .l2{color:#000 !important}
@@ -1076,7 +1066,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
 <!-- ============================ S1 HERO ============================ -->
 <section class="hero" id="top">
   <div class="wrap">
-    <div class="hero__grid">
+    <div class="hero__grid hero__grid--single">
       <div class="hero__text">
         <p class="eyebrow hero__eyebrow">타투문화예술 사회적협동조합 · Membership 2027</p>
         <h1 class="h1" aria-label="현장의 목소리가 기준이 되도록."><span aria-hidden="true">현장의 목소리가</span><span class="l2" aria-hidden="true"><em>기준이 되도록.</em></span></h1>
@@ -1091,17 +1081,6 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         <div class="hero__meta">
           <span class="dday"><b id="dday">D—</b> 「문신사법」 시행까지</span>
           <span class="line">「협동조합 기본법」에 따른 비영리법인이며, 노동조합이 아닙니다.</span>
-        </div>
-      </div>
-
-      <div class="hero__figure">
-        <div class="hf">
-          <div class="hf__top"><span>인증 체계</span><span>CERTIFICATION</span></div>
-          <ol class="hf__list">
-            <li><span class="hf__n">01</span><span class="hf__t">위생·안전 교육</span><span class="hf__s">4~8시간</span></li>
-            <li><span class="hf__n">02</span><span class="hf__t">조합 인증 강사</span><span class="hf__s">10시간</span></li>
-            <li><span class="hf__n">03</span><span class="hf__t">안심 스튜디오 인증</span><span class="hf__s">45항목</span></li>
-          </ol>
         </div>
       </div>
     </div>

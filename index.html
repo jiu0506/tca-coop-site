@@ -841,8 +841,8 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
         <a class="ladder__st" href="./member.html#edu-instructor">
           <p class="ladder__n">STAGE 2</p>
           <p class="ladder__t">조합 인증 강사</p>
-          <p class="ladder__s">16h · 2트랙</p>
-          <p class="ladder__d">위생·보건 강사와 기술 강사가 2인 1조로 교육을 진행합니다.</p>
+          <p class="ladder__s">10h · 2트랙</p>
+          <p class="ladder__d">위생·안전 강사와 기술 강사가 2인 1조로 교육을 진행합니다.</p>
         </a>
         <a class="ladder__st" href="#/cert/self-check">
           <p class="ladder__n">STAGE 3</p>
@@ -1331,7 +1331,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
       <div class="foot__col">
         <h2>바로가기</h2>
         <ul>
-          <li><a href="./member.html#about">조합 소개 · 정관</a></li>
+          <li><a href="./member.html#about">조합 소개</a></li>
           <li><a href="#/cert">인증기준 45항목</a></li>
           <li><a href="#/cert/self-check">자가진단</a></li>
           <li><a href="./member.html#edu"><span class="nw">위생·안전</span> 교육</a></li>
@@ -1385,7 +1385,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
    여기에 한 줄만 추가하면 다음 화면이 함께 갱신됩니다.
      ① 인증 스튜디오 조회 표   ② /v/{번호} 진위확인 결과
      (인증 강사 명부는 member.html의 INSTRUCTORS 배열이 따로 읽습니다.)
-   종류(kind): S 스튜디오 · IH 위생·보건 강사 · IT 기술 강사
+   종류(kind): S 스튜디오 · IH 위생·안전 강사 · IT 기술 강사
               C 수료증 · M 조합원증
    실제 발급 데이터가 들어오면 sample:false 로 바꾸면 ‘예시’ 배지가 사라집니다.
    ============================================================ */
@@ -1415,9 +1415,9 @@ const REGISTRY = [
    note:'인증마크 도안 임의 변경 — 2026.06.18 취소, 현판·스티커 반납 완료', sample:true},
 
   /* --- 인증 강사 (IH · IT) --- */
-  {no:'TCA-261211IH-1', kind:'IH', name:'김서연', track:'위생·보건', status:'유효',
+  {no:'TCA-261211IH-1', kind:'IH', name:'김서연', track:'위생·안전', status:'유효',
    issued:'2026.12.11', expires:'2028.12.11', member:true, note:'간호사(RN) · 감염관리 실무 8년', sample:true},
-  {no:'TCA-261213IH-2', kind:'IH', name:'윤하늘', track:'위생·보건', status:'유효',
+  {no:'TCA-261213IH-2', kind:'IH', name:'윤하늘', track:'위생·안전', status:'유효',
    issued:'2026.12.13', expires:'2028.12.13', member:true, note:'보건교육 경력 6년', sample:true},
   {no:'TCA-261211IT-1', kind:'IT', name:'박도현', track:'기술', status:'유효',
    issued:'2026.12.11', expires:'2028.12.11', member:true, note:'실무 11년 · 부산', sample:true},
@@ -2126,7 +2126,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <h4>제3조 (사업)</h4>
       <ul class="dash">
-        <li>위생·안전 교육 — 기본 4시간 · 표준 6시간 · 조합 인증 강사 양성 16시간</li>
+        <li>위생·안전 교육 — 기본 4시간 · 표준 6시간 · 조합 인증 강사 양성 10시간</li>
         <li>안심 스튜디오 인증 — 45항목 자율 인증과 사후관리</li>
         <li>조사·연구와 간행물 발간, 기준서·표준지침 보급</li>
         <li>자가진단 등 기록 도구의 보급</li>
