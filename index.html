@@ -334,6 +334,7 @@ a.ladder__st:hover{background:var(--tint)}
 
 .box{border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.4vw,28px);background:var(--white)}
 .box--yellow{background:var(--yellow);border-color:var(--yellow)}
+.box--notice{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--yellow)}
 .box--ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .box--dash{border:1px dashed var(--line-2);background:transparent}
 .box__t{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:8px;margin-bottom:10px;letter-spacing:-.01em}
@@ -797,16 +798,12 @@ a.ladder__st:hover{background:var(--tint)}
   <!-- 5. 주의 박스 -->
   <section class="sec sec--tight sec--tint">
     <div class="wrap">
-      <div class="box box--yellow">
+      <div class="box box--notice">
         <p class="box__t"><span class="tag">HINWEIS</span> 비슷한 이름의 점검·교육에 주의하십시오</p>
         <p class="small" style="color:rgba(40,39,34,.86);max-width:62em">
           시중의 다른 위생점검·교육은 조합의 기준과 다릅니다. 조합의 <span class="nw">안심 스튜디오</span> 인증인지는
           <b>인증번호와 QR로만</b> 확인됩니다. 조합 인증은 자율 인증이며, 정부·지방자치단체의 인증·공인이 아닙니다.
         </p>
-        <div class="btn-row mt-s">
-          <a class="btn btn--ghost btn--sm" href="#/verify">인증번호로 확인</a>
-          <a class="btn btn--ghost btn--sm" href="#/verify/studio">인증 스튜디오 조회</a>
-        </div>
       </div>
     </div>
   </section>
