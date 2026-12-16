@@ -652,17 +652,6 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
 .cta .btn-row{justify-content:center;margin-top:clamp(28px,4vw,38px);max-width:560px;margin-inline:auto}
 .cta .btn-row .btn{min-width:220px}
 
-.contact{
-  max-width:680px;margin:clamp(44px,6vw,64px) auto 0;padding-top:28px;
-  border-top:1px solid rgba(40,39,34,.22);
-  display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px;align-items:start;
-  font-size:13.5px;color:rgba(40,39,34,.82);line-height:1.7;text-align:center;
-}
-.contact .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(40,39,34,.55);margin-bottom:6px}
-.contact .v{display:block;min-height:1.7em;color:var(--ink);font-weight:600}
-.contact .hours{grid-column:1/-1;font-size:12.5px;color:rgba(40,39,34,.6);margin-top:4px}
-@media (max-width:560px){.contact{grid-template-columns:1fr;gap:6px}.contact .k{display:inline;margin-right:8px}}
-
 .foot{background:#1B1A16;color:rgba(250,249,245,.55);padding-block:clamp(40px,5vw,56px) clamp(56px,7vw,72px);font-size:12px;line-height:1.8}
 .foot__in{display:grid;gap:26px}
 .foot__top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start;padding-bottom:22px;border-bottom:1px solid rgba(250,249,245,.12)}
@@ -1550,7 +1539,7 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
 
           <div class="field" data-field="privacy1">
             <span class="flabel">개인정보 수집 및 이용 동의 <span class="req">필수</span></span>
-            <p class="consent-text">본인은 조합원 관리, 자격인증, 교육행사 안내를 위한 개인정보 수집 및 이용에 동의합니다. (보유기간 : 회원탈퇴시까지)</p>
+            <p class="consent-text">본인은 조합원 관리, 자격인증, 교육행사 안내를 위한 개인정보 수집 및 이용에 동의합니다.<br>(보유기간 : 회원탈퇴시까지)</p>
             <p class="consent-link"><button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침 전문 보기</button> <span class="consent-link__sep">·</span> 보유기간: 회원탈퇴시까지</p>
             <div class="ynrow" role="radiogroup" aria-label="개인정보 수집 및 이용 동의">
               <label class="optcard">
@@ -1893,9 +1882,6 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
     <div class="btn-row">
       <a class="btn btn--primary" href="#apply">조합원 가입</a>
       <a class="btn btn--ghost" href="#edu">위생·안전 교육 안내</a>
-    </div>
-    <div class="contact">
-      <span class="hours">평일 10:00–17:00 (점심 12:00–13:00)</span>
     </div>
   </div>
 </section>
