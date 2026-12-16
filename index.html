@@ -217,13 +217,42 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .hf__s{font-family:var(--mono);font-size:11px;color:rgba(250,249,245,.5);white-space:nowrap}
 .hf__foot{margin-top:8px;font-size:11px;line-height:1.6;color:rgba(250,249,245,.42)}
 
-.numstrip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(250,249,245,.16)}
-.numstrip li{padding:22px 0 26px;border-right:1px solid rgba(250,249,245,.12);padding-right:18px}
+/* 판정 기준 — 4지표(모바일 2×2 카드) + 판정 3단계 */
+.numstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.numstrip li{padding:20px 18px 22px 0;border-right:1px solid var(--line)}
 .numstrip li:last-child{border-right:0}
-.numstrip .n{display:block;font-family:var(--mono);font-size:clamp(1.45rem,2.4vw,1.95rem);font-weight:600;color:var(--paper);letter-spacing:-.02em;line-height:1.1}
-.numstrip .n em{font-style:normal;color:var(--yellow);font-size:.56em;letter-spacing:0}
-.numstrip .d{display:block;margin-top:7px;font-size:12.5px;line-height:1.55;color:rgba(250,249,245,.55)}
-.numstrip .d b{color:var(--paper);font-weight:600}
+.numstrip .n{display:flex;align-items:baseline;gap:2px;font-family:var(--mono);font-size:clamp(1.45rem,2.4vw,1.95rem);font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.numstrip .n em{font-style:normal;color:var(--graphite);font-size:.56em;letter-spacing:0;font-weight:500}
+.numstrip .d{display:block;margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--graphite)}
+.numstrip .d b{display:block;color:var(--ink);font-weight:700;font-size:13px;letter-spacing:-.01em}
+.numstrip .d .x{display:block;margin-top:2px}
+.numstrip .code{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 3px;margin-right:4px;border:1px solid var(--line-2);border-radius:2px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1;color:var(--graphite);transform:translateY(-1px);vertical-align:0}
+.numstrip .code--f{border-color:var(--ink);color:var(--ink)}
+.numstrip .code--c{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+@media (max-width:760px){
+  .numstrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:0}
+  .numstrip li{padding:16px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--white)}
+  .numstrip li:last-child{border:1px solid var(--line)}
+  .numstrip .n{font-size:1.6rem}
+  .numstrip .d{margin-top:12px;line-height:1.5}
+  .numstrip .d b{font-size:13.5px}
+}
+.verdictbox{padding:clamp(16px,1.8vw,22px) clamp(18px,2.2vw,26px)}
+.box .verdict{display:grid;gap:0;font-size:14px;line-height:1.5}
+.box .verdict li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.box .verdict li:first-child{padding-top:2px}
+.box .verdict li:last-child{border-bottom:0;padding-bottom:2px}
+.vlabel{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;border:1px solid transparent;border-radius:3px;font-size:12px;font-weight:700;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.vlabel--in{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vlabel--cond{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.vlabel--out{background:var(--tint);color:var(--ink);border-color:var(--line-2)}
+.verdict .vtext{font-size:14px;line-height:1.5;color:var(--ink);letter-spacing:-.01em}
+.verdict__note{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--graphite)}
+@media (max-width:760px){
+  .vlabel{height:23px;padding:0 7px;font-size:11.5px}
+  .box .verdict li{grid-template-columns:60px minmax(0,1fr);gap:10px;padding:9px 0}
+  .verdict .vtext{font-size:13.5px}
+}
 @media (max-width:900px){
   .hero__grid{grid-template-columns:1fr;align-items:start}
   .hero__figure{order:2;margin-top:clamp(22px,4vw,34px)}
@@ -750,6 +779,21 @@ a.ladder__st:hover{background:var(--tint)}
     </div>
   </section>
 
+  <!-- 9. 가입 CTA -->
+  <section class="sec cta">
+    <div class="wrap cta__in">
+      <div>
+        <p class="eyebrow">Join</p>
+        <h2 class="h2 mt-s" style="margin-top:14px">기준을 함께 지킬 사람을 찾습니다.</h2>
+        <p class="lead">교육을 듣는 것으로 시작해도 됩니다. 조합원이 되면 인증 수수료가 달라지고, 심사 일정에서 우선합니다.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="./member.html#apply">조합원 가입</a>
+        <a class="btn btn--ghost" href="./member.html#edu">교육 신청</a>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. 주의 박스 -->
   <section class="sec sec--tight sec--tint">
     <div class="wrap">
@@ -767,20 +811,6 @@ a.ladder__st:hover{background:var(--tint)}
     </div>
   </section>
 
-  <!-- 9. 가입 CTA -->
-  <section class="sec cta">
-    <div class="wrap cta__in">
-      <div>
-        <p class="eyebrow">Join</p>
-        <h2 class="h2 mt-s" style="margin-top:14px">기준을 함께 지킬 사람을 찾습니다.</h2>
-        <p class="lead">교육을 듣는 것으로 시작해도 됩니다. 조합원이 되면 인증 수수료가 달라지고, 심사 일정에서 우선합니다.</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="./member.html#apply">조합원 가입</a>
-        <a class="btn btn--ghost" href="./member.html#edu">교육 신청</a>
-      </div>
-    </div>
-  </section>
 </div>
 
 <!-- ============================================================
@@ -827,57 +857,37 @@ a.ladder__st:hover{background:var(--tint)}
 
   <section class="sec">
     <div class="wrap">
-      <div class="grid grid--aside">
-        <div>
-          <p class="eyebrow">What We Verify</p>
-          <h2 class="h2 mt-s">무엇을 확인하는가</h2>
-          <div class="grid grid--3 mt-m">
-            <div class="card card--flat">
-              <p class="card__label"><span class="k">A–D</span><span class="ko">시설 · 감염관리</span></p>
-              <p>구역 구획, 손세척대, 멸균·소독 분리보관, 1회용 바늘, 폐기물. 22항목.</p>
-            </div>
-            <div class="card card--flat">
-              <p class="card__label"><span class="k">E·F</span><span class="ko">기록 · 동의</span></p>
-              <p>연령 확인, 건강문진, 서면동의, 시술기록 5년 보관, 개인정보 통제. 12항목.</p>
-            </div>
-            <div class="card card--flat">
-              <p class="card__label"><span class="k">G–I</span><span class="ko">운영 · 투명성</span></p>
-              <p>등록증·안내문 게시, 책임보험, 가격·범위 표기, 불만·분쟁 처리. 11항목.</p>
-            </div>
-          </div>
-
-          <h3 class="h3 mt-l">판정 기준</h3>
-          <ul class="numstrip mt-s" style="border-top-color:var(--line)">
-            <li style="border-right-color:var(--line)"><span class="n" style="color:var(--ink)">32<em style="color:var(--graphite)">항목</em></span><span class="d" style="color:var(--graphite)"><b style="color:var(--ink)">F 법정 필수</b> — 1개라도 불충족이면 접수 불가</span></li>
-            <li style="border-right-color:var(--line)"><span class="n" style="color:var(--ink)">11<em style="color:var(--graphite)">항목</em></span><span class="d" style="color:var(--graphite)"><b style="color:var(--ink)">C 인증 필수</b> — 100점 환산, 85점 이상</span></li>
-            <li style="border-right-color:var(--line)"><span class="n" style="color:var(--ink)">2<em style="color:var(--graphite)">항목</em></span><span class="d" style="color:var(--graphite)"><b style="color:var(--ink)">R 권장</b> — 가점 반영</span></li>
-            <li><span class="n" style="color:var(--ink)">10<em style="color:var(--graphite)">점</em></span><span class="d" style="color:var(--graphite)"><b style="color:var(--ink)">가점</b> — 다국어·사후관리·지역사회 활동</span></li>
-          </ul>
-          <div class="box mt-s">
-            <p class="small"><b>인증</b> F 전항목 + C 환산 85점 이상 &nbsp;·&nbsp; <b>조건부</b> 75점 이상 85점 미만, 6개월 내 시정 &nbsp;·&nbsp; <b>불인증</b> 75점 미만 &nbsp;·&nbsp; 실제 심사 총점 상한 100점</p>
-          </div>
+      <p class="eyebrow">What We Verify</p>
+      <h2 class="h2 mt-s">무엇을 확인하는가</h2>
+      <div class="grid grid--3 mt-m">
+        <div class="card card--flat">
+          <p class="card__label"><span class="k">A–D</span><span class="ko">시설 · 감염관리</span></p>
+          <p>구역 구획, 손세척대, 멸균·소독 분리보관, 1회용 바늘, 폐기물. 22항목.</p>
         </div>
+        <div class="card card--flat">
+          <p class="card__label"><span class="k">E·F</span><span class="ko">기록 · 동의</span></p>
+          <p>연령 확인, 건강문진, 서면동의, 시술기록 5년 보관, 개인정보 통제. 12항목.</p>
+        </div>
+        <div class="card card--flat">
+          <p class="card__label"><span class="k">G–I</span><span class="ko">운영 · 투명성</span></p>
+          <p>등록증·안내문 게시, 책임보험, 가격·범위 표기, 불만·분쟁 처리. 11항목.</p>
+        </div>
+      </div>
 
-        <aside class="stack">
-          <div class="box box--dash">
-            <p class="box__t"><span class="tag">NOT</span> 하지 않는 일</p>
-            <ul class="dontlist small">
-              <li>등록·면허를 대신하지 않음</li>
-              <li>시술 품질·가격을 보증하지 않음</li>
-              <li>광고·알선하지 않음</li>
-              <li>“인증 = 안전 보장”이라고 말하지 않음</li>
-            </ul>
-          </div>
-          <div class="box">
-            <p class="box__t">인증 사실을 확인하는 세 가지</p>
-            <ul class="dontlist small">
-              <li>현판·스티커의 QR 촬영</li>
-              <li>인증번호 입력</li>
-              <li>홈페이지 조회 표</li>
-            </ul>
-            <a class="btn btn--accent btn--block mt-s" href="#/verify">인증 확인</a>
-          </div>
-        </aside>
+      <h3 class="h3 mt-l">판정 기준</h3>
+      <ul class="numstrip mt-s">
+        <li><span class="n">32<em>항목</em></span><span class="d"><b><span class="code code--f">F</span>법정 필수</b><span class="x">1개라도 불충족이면 <span class="nw">접수 불가</span></span></span></li>
+        <li><span class="n">11<em>항목</em></span><span class="d"><b><span class="code code--c">C</span>인증 필수</b><span class="x">100점 환산, 85점 이상</span></span></li>
+        <li><span class="n">2<em>항목</em></span><span class="d"><b><span class="code">R</span>권장</b><span class="x">가점 반영</span></span></li>
+        <li><span class="n">10<em>점</em></span><span class="d"><b>가점</b><span class="x">다국어·사후관리·<span class="nw">지역사회 활동</span></span></span></li>
+      </ul>
+      <div class="box mt-s verdictbox">
+        <ul class="verdict">
+          <li><span class="vlabel vlabel--in">인증</span><span class="vtext">F 전항목 + C 환산 85점 이상</span></li>
+          <li><span class="vlabel vlabel--cond">조건부</span><span class="vtext">75점 이상 85점 미만, 6개월 내 시정</span></li>
+          <li><span class="vlabel vlabel--out">불인증</span><span class="vtext">75점 미만</span></li>
+        </ul>
+        <p class="verdict__note">※ 실제 심사 총점 상한은 100점입니다.</p>
       </div>
     </div>
   </section>
