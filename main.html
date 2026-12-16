@@ -209,8 +209,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   display:flex;flex-direction:column;min-height:calc(100svh - var(--hdr) - var(--bar));
   isolation:isolate;
 }
+/* 배경 영상 — 로딩 전·축소 모션에서는 먹색(--ink)만 남는다 */
+.hero__bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--ink);pointer-events:none}
+.hero__bg video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none}
+.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,39,34,.72) 0%,rgba(40,39,34,.64) 42%,rgba(40,39,34,.62) 72%,rgba(40,39,34,.72) 100%)}
 /* 5겹 사각 프레임 — 오른쪽·아래로 조금씩 밀린 겹 */
-.hero__frames{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero__frames{position:absolute;inset:0;z-index:1;pointer-events:none}
 .hero__frames i{position:absolute;border:1px solid var(--yellow)}
 .hero__frames i:nth-child(1){top:8%;left:6%;right:6%;bottom:14%;opacity:.20}
 .hero__frames i:nth-child(2){top:14.5%;left:11%;right:3.5%;bottom:9%;opacity:.16}
@@ -471,6 +475,7 @@ html.js [data-reveal].is-in{
   html{scroll-behavior:auto}
   html.js [data-reveal]{opacity:1;transform:none;transition:none}
   .btn .arr,.tlink .arr{transition:none}
+  .hero__bg{display:none}
 }
 
 /* ============================================================
@@ -607,6 +612,11 @@ html.js [data-reveal].is-in{
 
   <!-- ============================ HERO ============================ -->
   <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true">
+      <video id="heroVideo" autoplay muted loop playsinline preload="metadata" tabindex="-1" disablepictureinpicture>
+        <source src="./assets/hero-sterile.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="hero__frames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
     <div class="wrap hero__in">
@@ -1018,6 +1028,33 @@ html.js [data-reveal].is-in{
     items.forEach(function(el){ io.observe(el); });
   } else {
     items.forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* 히어로 배경 영상 — 자동재생이 막힌 환경에서도 한 번 더 재생을 시도하고, 화면 밖·숨김 탭에서는 멈춘다 */
+  var heroVideo = document.getElementById('heroVideo');
+  if (heroVideo) {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduceMotion && reduceMotion.matches) {
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.pause();
+    } else {
+      heroVideo.muted = true;
+      var playHero = function(){
+        var p = heroVideo.play();
+        if (p && p.catch) p.catch(function(){});
+      };
+      playHero();
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden) heroVideo.pause(); else playHero();
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if (en.isIntersecting) playHero(); else heroVideo.pause();
+          });
+        }, {threshold:0.05}).observe(heroVideo);
+      }
+    }
   }
 
   /* 현재 섹션 표시 */
