@@ -925,6 +925,9 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
 .ynrow .optcard .box{padding:11px 14px 12px}
 .ynrow .optcard .t{margin-bottom:0}
 
+.consent-link{font-size:13px;color:var(--graphite);margin:-4px 0 12px}
+.consent-link .doclink{font-size:13px}
+.consent-link__sep{opacity:.5;margin:0 2px}
 </style>
 </head>
 <body>
@@ -1525,6 +1528,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
           <div class="field" data-field="privacy1">
             <span class="flabel">개인정보 수집 및 이용 동의 <span class="req">필수</span></span>
             <p class="consent-text">본인은 조합원 관리, 자격인증, 교육행사 안내를 위한 개인정보 수집 및 이용에 동의합니다. (보유기간 : 회원탈퇴시까지)</p>
+            <p class="consent-link"><button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침 전문 보기</button> <span class="consent-link__sep">·</span> 보유기간: 회원탈퇴시까지</p>
             <div class="ynrow" role="radiogroup" aria-label="개인정보 수집 및 이용 동의">
               <label class="optcard">
                 <input type="radio" name="privacyconsent" value="agree">
@@ -1751,7 +1755,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
     <div class="shead shead--center">
       <p class="eyebrow">FAQ</p>
       <h2 class="h2">자주 묻는 질문</h2>
-      <p class="lead">가입 전에 가장 많이 확인하시는 11가지입니다.</p>
+      <p class="lead">가입 전에 가장 많이 확인하시는 9가지입니다.</p>
     </div>
 
     <div class="faq__list" id="faqList">
@@ -1790,32 +1794,20 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
 
       <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="a4" id="q4">
-          <span class="qno">Q4</span><span class="faq__qt">회비는 얼마이고, 돌려받을 수 있나요?</span><span class="faq__ic" aria-hidden="true"></span>
+          <span class="qno">Q4</span><span class="faq__qt">연회비는 어디에 쓰이나요?</span><span class="faq__ic" aria-hidden="true"></span>
         </button>
         <div class="faq__a" id="a4" role="region" aria-labelledby="q4">
           <div class="faq__a-in">
-            <p>정회원은 입회비 300,000원과 월 회비 22,000원(연간 564,000원), 준회원은 입회비 200,000원과 월 회비 11,000원(연간 332,000원), 일반회원은 입회비 100,000원입니다. 납부된 회비는 조합의 운영, 교육프로그램, 공익사업 개발에 사용되며, 회비는 납부 후 환불되지 않습니다.</p>
-            <p class="note">※ 스튜디오 회원·후원회원의 회비는 별도 안내드립니다. <span class="flag">예시안</span></p>
+            <p>납부된 회비는 조합의 운영, 교육프로그램, 공익사업 개발에 사용됩니다. 월 회비는 승인 후 CMS 자동이체로 매월 1일 또는 15일에 출금됩니다. 입회비와 연회비 모두 납부 후 반환되지 않습니다.</p>
           </div>
         </div>
       </div>
 
       <div class="faq__item">
         <button class="faq__q" type="button" aria-expanded="false" aria-controls="a5" id="q5">
-          <span class="qno">Q5</span><span class="faq__qt">월 회비는 어떻게 납부하나요?</span><span class="faq__ic" aria-hidden="true"></span>
+          <span class="qno">Q5</span><span class="faq__qt">시술 경력이 없어도 가입할 수 있나요?</span><span class="faq__ic" aria-hidden="true"></span>
         </button>
         <div class="faq__a" id="a5" role="region" aria-labelledby="q5">
-          <div class="faq__a-in">
-            <p>정회원·준회원의 월 회비는 승인 후 CMS 자동이체로 매월 1일 또는 15일에 출금됩니다. 신청서에 예금주명·생년월일·은행·계좌번호와 출금일을 적어 주시면 승인 과정에서 등록 안내를 드립니다. 납부된 회비는 조합의 운영, 교육프로그램, 공익사업 개발에 사용되며, 회비는 납부 후 환불되지 않습니다.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="faq__item">
-        <button class="faq__q" type="button" aria-expanded="false" aria-controls="a6" id="q6">
-          <span class="qno">Q6</span><span class="faq__qt">시술 경력이 없어도 가입할 수 있나요?</span><span class="faq__ic" aria-hidden="true"></span>
-        </button>
-        <div class="faq__a" id="a6" role="region" aria-labelledby="q6">
           <div class="faq__a-in">
             <p>네. 준회원이나 일반회원으로 가입하실 수 있습니다. 준회원은 조합의 교육 과정 또는 관련 프로그램에 참여하며 활동을 준비하거나 확장해 나가는 회원이고, 일반회원은 조합의 취지와 활동에 관심을 가지고 기본적인 안내와 참여 기회를 이용하는 회원입니다. 조합 교육을 이수한 뒤 정회원으로 옮기실 수 있습니다.</p>
           </div>
@@ -1823,10 +1815,10 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
       </div>
 
       <div class="faq__item">
-        <button class="faq__q" type="button" aria-expanded="false" aria-controls="a7" id="q7">
-          <span class="qno">Q7</span><span class="faq__qt">1인 스튜디오도 인증을 받을 수 있나요?</span><span class="faq__ic" aria-hidden="true"></span>
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="a6" id="q6">
+          <span class="qno">Q6</span><span class="faq__qt">1인 스튜디오도 인증을 받을 수 있나요?</span><span class="faq__ic" aria-hidden="true"></span>
         </button>
-        <div class="faq__a" id="a7" role="region" aria-labelledby="q7">
+        <div class="faq__a" id="a6" role="region" aria-labelledby="q6">
           <div class="faq__a-in">
             <p>가능합니다. 조합 인증 기준에는 면적 요건이 없고, 칸막이·이동식 파티션으로 구획하는 방식도 인정합니다. 다만 시설·위생 항목 가운데 법령상 필수 항목은 갖추셔야 합니다.</p>
           </div>
@@ -1834,10 +1826,10 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
       </div>
 
       <div class="faq__item">
-        <button class="faq__q" type="button" aria-expanded="false" aria-controls="a8" id="q8">
-          <span class="qno">Q8</span><span class="faq__qt">가입 신청이 거절될 수 있나요?</span><span class="faq__ic" aria-hidden="true"></span>
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="a7" id="q7">
+          <span class="qno">Q7</span><span class="faq__qt">가입 신청이 거절될 수 있나요?</span><span class="faq__ic" aria-hidden="true"></span>
         </button>
-        <div class="faq__a" id="a8" role="region" aria-labelledby="q8">
+        <div class="faq__a" id="a7" role="region" aria-labelledby="q7">
           <div class="faq__a-in">
             <p>정관상 자격 요건을 갖추지 못했거나, 제출한 정보가 사실과 다른 경우에는 승인이 어려울 수 있습니다. 그 경우 사유와 함께 안내드립니다. 승인은 사무국 확인 후 이사장이 하며, 영업일 3~5일 <span class="flag">예시안</span>이 걸립니다.</p>
           </div>
@@ -1845,10 +1837,10 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
       </div>
 
       <div class="faq__item">
-        <button class="faq__q" type="button" aria-expanded="false" aria-controls="a9" id="q9">
-          <span class="qno">Q9</span><span class="faq__qt">문신사법 시행 전에 가입하면 무엇이 달라지나요?</span><span class="faq__ic" aria-hidden="true"></span>
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="a8" id="q8">
+          <span class="qno">Q8</span><span class="faq__qt">문신사법 시행 전에 가입하면 무엇이 달라지나요?</span><span class="faq__ic" aria-hidden="true"></span>
         </button>
-        <div class="faq__a" id="a9" role="region" aria-labelledby="q9">
+        <div class="faq__a" id="a8" role="region" aria-labelledby="q8">
           <div class="faq__a-in">
             <p>하위법령이 확정되기 전에 기준을 먼저 익힐 수 있습니다. 조합은 법정 기준이 공포되면 교육 내용과 인증 기준을 개정해 반영하고, 조합원에게 먼저 안내합니다. 시행 이후에는 법정 위생교육과 조합의 자율 교육이 별개로 운영됩니다.</p>
           </div>
@@ -1856,27 +1848,16 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
       </div>
 
       <div class="faq__item">
-        <button class="faq__q" type="button" aria-expanded="false" aria-controls="a10" id="q10">
-          <span class="qno">Q10</span><span class="faq__qt">제 개인정보는 어떻게 관리되나요?</span><span class="faq__ic" aria-hidden="true"></span>
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="a9" id="q9">
+          <span class="qno">Q9</span><span class="faq__qt">제 개인정보는 어떻게 관리되나요?</span><span class="faq__ic" aria-hidden="true"></span>
         </button>
-        <div class="faq__a" id="a10" role="region" aria-labelledby="q10">
+        <div class="faq__a" id="a9" role="region" aria-labelledby="q9">
           <div class="faq__a-in">
-            <p>가입 심사와 안내에 필요한 최소 항목만 수집하고, 주민등록번호는 수집하지 않습니다. 보유 기간이 지나면 파기하며, 자세한 내용은 <button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침</button>에 있습니다.</p>
+            <p>가입 심사와 안내에 필요한 최소 항목만 수집하고, 주민등록번호는 수집하지 않습니다. 개인정보 보유 기간은 회원탈퇴시까지이며, 자세한 내용은 <button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침</button>에 있습니다.</p>
           </div>
         </div>
       </div>
 
-      <div class="faq__item">
-        <button class="faq__q" type="button" aria-expanded="false" aria-controls="a11" id="q11">
-          <span class="qno">Q11</span><span class="faq__qt">조합원은 지금 몇 명인가요?</span><span class="faq__ic" aria-hidden="true"></span>
-        </button>
-        <div class="faq__a" id="a11" role="region" aria-labelledby="q11">
-          <div class="faq__a-in">
-            <p>이 문항은 조합원 수와 기준일이 확정된 뒤에 넣습니다. <span class="flag flag--todo">조합원 수·기준일 확인</span></p>
-            <p class="note">숫자가 작을 때는 이 문항을 빼고, 대신 인증 스튜디오 수·교육 수료생 수로 대체하는 편이 낫습니다.</p>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -1886,7 +1867,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
   <div class="wrap">
     <p class="eyebrow">Join us</p>
     <h2 class="h2">기준을 함께 지킬 사람을 찾습니다.</h2>
-    <p class="lead">조합원은 교육을 먼저 받고, 기준이 자리 잡는 과정을 함께 만듭니다.</p>
+    <p class="lead">조합원은 조합의 주인입니다. 사업에 참여하고 교육을 먼저 받고 조합원 혜택을 누리며 기준이 자리잡는 과정을 함께 만듭니다.</p>
     <div class="btn-row">
       <a class="btn btn--primary" href="#apply">조합원 가입</a>
       <a class="btn btn--ghost" href="#work">위생·안전 교육 신청</a>
@@ -1940,7 +1921,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         </li>
         <li>
           <span class="n">⑤</span>
-          <span><b>개인정보에 관한 고지</b> — 개인정보 처리에 관한 자세한 내용은 <button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침</button>에서 확인하실 수 있습니다. <span class="flag">예시안</span></span>
+          <span><b>개인정보에 관한 고지</b> — 수집한 개인정보는 회원탈퇴시까지 보관합니다. 개인정보 처리에 관한 자세한 내용은 <button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침</button>에서 확인하실 수 있습니다. <span class="flag">예시안</span></span>
         </li>
       </ol>
     </div>
@@ -2485,7 +2466,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
 
       <h4>제2조 (수집하는 개인정보 항목)</h4>
       <ul class="dash">
-        <li>필수 — 이름, 휴대폰 번호, 활동 지역, 조합원 유형</li>
+        <li>필수 — 성명, 생년월일, 연락처, 주소, 조합원 유형</li>
         <li>CMS 자동이체 신청 시(정회원·준회원) — 예금주명, 예금주 생년월일, 은행명, 계좌번호, 출금일</li>
         <li>선택 — 이메일, 소속 스튜디오명, 현재 상황, 가입 동기</li>
         <li>스튜디오 회원에 한함 — 사업자등록증 사본</li>
@@ -2496,7 +2477,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
       <p>① 조합원 가입 신청의 접수와 자격 확인 ② 승인 결과와 입회비 납입·CMS 자동이체 안내 ③ 조합원 명부 관리와 조합원증 발급 ④ 교육 수료 기록과 인증 심사·유효기간·갱신 관리 ⑤ 정관과 관계 법령에 따른 조합원 관리. 이 목적 밖으로는 쓰지 않습니다.</p>
 
       <h4>제4조 (보유 기간과 파기)</h4>
-      <p>목적을 다하면 지체 없이 파기합니다. 조합원 정보는 자격을 유지하는 동안 보관하고, 탈퇴하면 즉시 파기합니다. 다만 회비·회계 기록과 계약·대금 결제 기록은 관계 법령이 정한 기간(예: 5년 <span class="flag">예시안</span>) 동안 보관한 뒤 파기합니다. 가입이 이루어지지 않은 신청은 안내 후 바로 파기합니다.</p>
+      <p>목적을 다하면 지체 없이 파기합니다. 조합원 정보의 보유 기간은 회원탈퇴시까지이며, 회원탈퇴 시 즉시 파기합니다. 다만 회비·회계 기록과 계약·대금 결제 기록은 관계 법령이 정한 기간(예: 5년 <span class="flag">예시안</span>) 동안 보관한 뒤 파기합니다. 가입이 이루어지지 않은 신청은 안내 후 바로 파기합니다.</p>
 
       <h4>제5조 (제3자 제공)</h4>
       <p>제3자에게 제공하지 않습니다. 법령상 근거가 있어 수사기관 등이 요구하는 경우에만 법이 정한 절차에 따라 제공하며, 제공한 사실을 알립니다.</p>
