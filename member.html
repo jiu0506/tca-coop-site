@@ -155,14 +155,14 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .hdr.is-solid .hdr__renew{color:var(--graphite)}
 .hdr .btn{min-height:40px;padding:0 16px;font-size:14px}
 @media (max-width:1280px){.brand__mark{font-size:12.5px}}
-@media (max-width:1180px){.hdr__renew{display:none}}
-@media (max-width:1040px){.nav a{font-size:13.5px}}
+@media (max-width:1366px){.hdr__renew{display:none}}
+@media (max-width:1240px){.nav a{font-size:13.5px}}
 .burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:var(--r)}
 .burger span{display:block;width:20px;height:1.5px;background:var(--paper);position:relative}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:inherit}
 .burger span::before{top:-6px}.burger span::after{top:6px}
 .hdr.is-solid .burger span,.hdr.is-solid .burger span::before,.hdr.is-solid .burger span::after{background:var(--ink)}
-@media (max-width:900px){.nav{display:none}.burger{display:flex}.hdr__renew{display:none}}
+@media (max-width:1160px){.nav{display:none}.burger{display:flex}.hdr__renew{display:none}}
 
 /* ============================================================
    6. S1 HERO
@@ -934,7 +934,7 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
 .nav__group:hover .nav__drop,.nav__group:focus-within .nav__drop,.nav__group.is-open .nav__drop{display:block}
 .nav .nav__drop a{display:block;padding:9px 12px;border:0;border-radius:4px;font-size:14px;font-weight:500;color:var(--ink);opacity:.82}
 .nav .nav__drop a:hover,.nav .nav__drop a[aria-current="true"]{background:var(--paper);opacity:1;border:0}
-@media (max-width:1040px){.nav__btn{font-size:13.5px}}
+@media (max-width:1160px){.nav__btn{font-size:13.5px}}
 
 .mnav{max-height:calc(100vh - var(--hdr));overflow-y:auto}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);font-size:13.5px;padding:11px 16px;border-radius:var(--r);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:300;max-width:calc(100vw - 32px);text-align:center}
@@ -1005,19 +1005,14 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#top">홈</a>
-      <a href="#about">조합 소개</a>
+      <a href="#about">조합소개</a>
+      <a href="#why">왜 지금인가</a>
+      <a href="#types">조합원 유형</a>
+      <a href="#benefits">조합원 혜택</a>
+      <a href="#process">가입절차</a>
       <a href="#edu"><span class="nw">위생·안전</span> 교육</a>
-      <div class="nav__group" id="navMore">
-        <button class="nav__btn" type="button" id="navMoreBtn" aria-expanded="false" aria-controls="navMoreList">조합원 안내 <span class="nav__caret" aria-hidden="true"></span></button>
-        <ul class="nav__drop" id="navMoreList">
-          <li><a href="#why">왜 지금인가</a></li>
-          <li><a href="#types">조합원 유형</a></li>
-          <li><a href="#benefits">혜택</a></li>
-          <li><a href="#process">절차</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </div>
-      <a href="./index.html">안심 스튜디오</a>
+      <a href="./index.html">스튜디오 인증</a>
+      <a href="#faq">자주 묻는 질문</a>
     </nav>
     <div class="hdr__actions">
       <a class="hdr__renew" href="#contact">이미 조합원이신가요? 회비 납부·갱신</a>
@@ -1029,14 +1024,14 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
 <div class="mnav" id="mnav">
   <ul>
     <li><a href="#top">홈</a></li>
-    <li><a href="#about">조합 소개</a></li>
-    <li><a href="#edu"><span class="nw">위생·안전</span> 교육</a></li>
+    <li><a href="#about">조합소개</a></li>
     <li><a href="#why">왜 지금인가</a></li>
-    <li><a href="#types">조합원 유형과 조건</a></li>
+    <li><a href="#types">조합원 유형</a></li>
     <li><a href="#benefits">조합원 혜택</a></li>
-    <li><a href="#process">가입 절차</a></li>
+    <li><a href="#process">가입절차</a></li>
+    <li><a href="#edu"><span class="nw">위생·안전</span> 교육</a></li>
+    <li><a href="./index.html">스튜디오 인증</a></li>
     <li><a href="#faq">자주 묻는 질문</a></li>
-    <li><a href="./index.html">안심 스튜디오</a></li>
   </ul>
   <a class="btn btn--primary btn--block" href="#apply">조합원 가입</a>
 </div>
@@ -1078,7 +1073,7 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
     <div class="x-mt">
       <h3 class="h3">무엇을 하는 단체인가</h3>
       <div class="body measure x-mt-s">
-        <p>타투문화예술 사회적협동조합은 「협동조합 기본법」에 따른 <b>사회적협동조합</b>입니다. 비영리법인이며, 잉여금을 조합원에게 배당하지 않습니다. 노동조합이 아닙니다.</p>
+        <p>타투문화예술 사회적협동조합은 「협동조합 기본법」에 따른 <b>사회적협동조합</b>입니다. 비영리법인이며 노동조합이 아닙니다.</p>
         <p>2027년 10월 29일 「문신사법」이 시행되면 모든 스튜디오에 시설·위생·기록 기준이 요구됩니다. 조합은 그 기준을 먼저 나누고, 기준을 충족한 스튜디오를 공개하는 일을 하며, 타투이스트들의 문화예술 활동에 관한 전반적인 사업을 수행합니다.</p>
         <p>인증은 법정 등록을 대신하지 않습니다. 조합은 법이 요구하는 최소선 위에 한 겹을 더 얹은 자율 기준을 운영하고, 그 사실을 누구나 조회할 수 있게 합니다.</p>
         <p>함께할 수 있는 자리는 <a class="link-underline" href="#types">조합원 유형</a>에서 확인하실 수 있습니다.</p>
@@ -1561,6 +1556,12 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
             <span class="help">적으시면 안내를 이메일로도 보내 드립니다.</span>
           </div>
 
+          <div class="field" data-field="instagram">
+            <label for="f-instagram">인스타그램 <span class="opt">선택</span></label>
+            <input class="input" id="f-instagram" name="instagram" type="text" autocomplete="off" spellcheck="false" placeholder="@instagram_id" maxlength="40">
+            <span class="help">계정이 있으면 적어 주세요. 사무국이 신청 내용을 확인할 때 참고합니다.</span>
+          </div>
+
           <div class="field" data-field="address">
             <label for="f-address">주소 <span class="req">필수</span></label>
             <input class="input" id="f-address" name="address" type="text" autocomplete="street-address" placeholder="부산광역시 해운대구 …">
@@ -1618,7 +1619,7 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
             <div class="policy__body">
               <dl>
                 <dt>수집·이용하는 항목</dt>
-                <dd>필수: 성명, 생년월일, 연락처, 주소, 조합원 유형<br>선택: 이메일, 소속 스튜디오명, 현재 상황, 가입 동기<br>CMS 자동이체 신청 시(정회원·준회원): 예금주명, 예금주 생년월일, 은행명, 계좌번호, 출금일</dd>
+                <dd>필수: 성명, 생년월일, 연락처, 주소, 조합원 유형<br>선택: 이메일, 인스타그램 계정, 소속 스튜디오명, 현재 상황, 가입 동기<br>CMS 자동이체 신청 시(정회원·준회원): 예금주명, 예금주 생년월일, 은행명, 계좌번호, 출금일</dd>
                 <dt>수집·이용 목적</dt>
                 <dd>① 조합원 관리, 자격인증, 교육행사 안내 ② 조합원 가입 신청의 접수와 자격 확인 ③ 승인 결과 및 입회비 납입·CMS 자동이체 안내 ④ 조합원 명부 관리와 조합원증 발급 ⑤ 관련 법령과 규정에 따른 조합원 관리</dd>
                 <dt>보유·이용 기간</dt>
@@ -2134,6 +2135,20 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
 
   function fmt(n){ return n.toLocaleString('ko-KR'); }
 
+  /* 인스타그램 계정 표기 정리 — 붙여 넣은 주소나 아이디를 @아이디로 */
+  function instaHandle(raw){
+    var v = String(raw || '').replace(/\s+/g, '');
+    if (!v) return '';
+    var m = v.match(/instagram\.com\/([^\/?#]+)/i);
+    if (m) v = m[1];
+    v = v.replace(/^@+/, '');
+    return v ? '@' + v : '';
+  }
+  var instaInput = document.getElementById('f-instagram');
+  if (instaInput){
+    instaInput.addEventListener('blur', function(){ instaInput.value = instaHandle(instaInput.value); });
+  }
+
   var birth = document.getElementById('f-birth');
   birth.addEventListener('input', function(){
     var d = birth.value.replace(/\D/g,'').slice(0,8);
@@ -2359,6 +2374,7 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
       ['생년월일', birth.value],
       ['연락처', phone.value],
       ['이메일', document.getElementById('f-email').value.trim() || '입력 안 함'],
+      ['인스타그램', instaHandle(document.getElementById('f-instagram').value) || '입력 안 함'],
       ['주소', address.value.trim()],
       ['조합원 유형', typeLabel(t)]
     ];
@@ -2513,7 +2529,7 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
       <ul class="dash">
         <li>필수 — 성명, 생년월일, 연락처, 주소, 조합원 유형</li>
         <li>CMS 자동이체 신청 시(정회원·준회원) — 예금주명, 예금주 생년월일, 은행명, 계좌번호, 출금일</li>
-        <li>선택 — 이메일, 소속 스튜디오명, 현재 상황, 가입 동기</li>
+        <li>선택 — 이메일, 인스타그램 계정, 소속 스튜디오명, 현재 상황, 가입 동기</li>
         <li>스튜디오 회원에 한함 — 사업자등록증 사본</li>
         <li>받지 않는 것 — 주민등록번호. 자가진단 결과는 브라우저 안에서만 계산하고 서버로 보내지 않습니다.</li>
       </ul>
@@ -2665,6 +2681,12 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
           <span class="err" id="e-edu-region">활동 지역을 입력해 주세요.</span>
         </div>
 
+        <div class="field" data-edufield="instagram">
+          <label for="edu-instagram">인스타그램 <span class="opt">선택</span></label>
+          <input class="input" id="edu-instagram" name="edu-instagram" type="text" autocomplete="off" spellcheck="false" placeholder="@instagram_id" maxlength="40">
+          <p class="help">계정이 있으면 적어 주세요. 담당자가 신청 내용을 확인할 때 참고합니다.</p>
+        </div>
+
         <div class="field" data-edufield="memo">
           <label for="edu-memo">소속 스튜디오 / 경력 메모 <span class="opt">선택</span></label>
           <textarea class="textarea" id="edu-memo" name="edu-memo" maxlength="200" placeholder="소속 스튜디오나 시술 경력 등을 자유롭게 적어 주세요."></textarea>
@@ -2676,7 +2698,7 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
             <input type="checkbox" id="edu-consent" name="edu-consent">
             <span><span class="must">필수</span> 개인정보 수집·이용에 동의합니다.</span>
           </label>
-          <p class="help">수집·이용 항목 — 성명, 연락처, 활동 지역, 소속 스튜디오·경력 메모(선택). 목적 — 교육 신청 접수와 일정 안내. 동의를 거부하실 수 있으나, 동의하지 않으시면 신청이 어렵습니다.</p>
+          <p class="help">수집·이용 항목 — 성명, 연락처, 활동 지역, 인스타그램 계정(선택), 소속 스튜디오·경력 메모(선택). 목적 — 교육 신청 접수와 일정 안내. 동의를 거부하실 수 있으나, 동의하지 않으시면 신청이 어렵습니다.</p>
           <span class="err" id="e-edu-consent">개인정보 수집·이용에 동의해 주세요.</span>
         </div>
       </div>
@@ -2720,6 +2742,7 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
   var nameEl = document.getElementById('edu-name');
   var phoneEl = document.getElementById('edu-phone');
   var regionEl = document.getElementById('edu-region');
+  var instaEl = document.getElementById('edu-instagram');
   var memoEl = document.getElementById('edu-memo');
   var consentEl = document.getElementById('edu-consent');
   var memoCount = document.getElementById('eduMemoCount');
@@ -2733,6 +2756,15 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
     phoneEl.value = out;
   });
   memoEl.addEventListener('input', function(){ memoCount.textContent = memoEl.value.length; });
+  function instaValue(){
+    var v = instaEl.value.replace(/\s+/g, '');
+    if (!v) return '';
+    var m = v.match(/instagram\.com\/([^\/?#]+)/i);
+    if (m) v = m[1];
+    v = v.replace(/^@+/, '');
+    return v ? '@' + v : '';
+  }
+  instaEl.addEventListener('blur', function(){ instaEl.value = instaValue(); });
 
   function fieldOf(key){ return form.querySelector('[data-edufield="' + key + '"]'); }
   function setErr(key){ var f = fieldOf(key); if (f) f.classList.add('has-err'); }
@@ -2781,6 +2813,8 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
       ['연락처', phoneEl.value.trim()],
       ['활동 지역', regionEl.value.trim()]
     ];
+    var insta = instaValue();
+    if (insta) rows.push(['인스타그램', insta]);
     var memo = memoEl.value.trim();
     if (memo) rows.push(['소속 스튜디오 · 경력 메모', memo]);
 
