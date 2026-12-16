@@ -939,6 +939,48 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
 .mnav{max-height:calc(100vh - var(--hdr));overflow-y:auto}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);font-size:13.5px;padding:11px 16px;border-radius:var(--r);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:300;max-width:calc(100vw - 32px);text-align:center}
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   21. 위생·안전 교육 신청 버튼·모달 (2026.12.16)
+   ============================================================ */
+.edu-action{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:clamp(20px,2.6vw,28px)}
+.edu-action p{font-size:14px;line-height:1.6;color:var(--graphite)}
+.edu-action .btn{flex:none}
+.edu-action--top{margin-top:clamp(18px,2.4vw,26px)}
+.edu-action--top + .cards3{margin-top:clamp(24px,3vw,34px)}
+.edu-action--instructor{margin-top:clamp(22px,3vw,30px);padding-top:20px;border-top:1px solid var(--line)}
+@media (max-width:560px){
+  .edu-action{flex-direction:column;align-items:stretch}
+  .edu-action .btn{width:100%}
+}
+
+.eduapply__panel{width:min(680px,100%)}
+.eduapply__panel .docmodal__body{margin-top:18px}
+.eduapply .field{margin-bottom:16px}
+.eduapply .field > label,.eduapply .field > .flabel{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px;letter-spacing:.01em}
+.eduapply .field .opt{font-weight:400;color:var(--graphite);font-size:12px;margin-left:6px}
+.eduapply .field .req{color:var(--ink);margin-left:4px;font-size:12px;font-weight:700}
+.eduapply .optcards{grid-template-columns:1fr;gap:8px}
+.eduapply .optcard .box{padding:12px 44px 12px 15px}
+.eduapply .optcard .t{margin-bottom:2px;font-size:14.5px}
+.eduapply .optcard .d{font-size:12.5px}
+.eduapply .two{gap:0 14px}
+.eduapply .textarea{min-height:80px}
+.eduapply .edu-consent{margin-bottom:0}
+.eduapply .edu-consent .check{padding:14px 0 4px;border-top:1px solid var(--line)}
+.eduapply .edu-consent .help{margin:-2px 0 0 31px}
+.eduapply .docmodal__foot{margin-top:20px}
+.eduapply .docmodal__foot .btn{min-height:48px;font-size:15px}
+.eduapply [hidden]{display:none !important}
+.edu-done{padding-top:4px}
+.edu-done__title{font-family:var(--sans);font-size:clamp(1.15rem,2.4vw,1.35rem);font-weight:700;letter-spacing:-.02em;line-height:1.4;margin:6px 0 0}
+.edu-done__title:focus{outline:none}
+.edu-done__lead{font-size:14px;line-height:1.7;color:var(--graphite);margin:8px 0 0}
+.edu-done .sum{margin-top:16px}
+.edu-done .sum div{font-size:13.5px}
+.edu-done .sum dt{color:var(--graphite)}
+.edu-done .sum dd{font-weight:600}
+.edu-done__note{margin-top:18px;padding:12px 15px;background:var(--paper);border-left:3px solid var(--ink);font-size:12.5px;line-height:1.7;color:#45443E}
 </style>
 </head>
 <body>
@@ -1138,6 +1180,11 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
       <p class="lead">2027년 10월 이전에, 「문신 시술 표준 지침」을 근거로 설계한 위생·안전 교육을 먼저 가르칩니다. 지금은 조합 자율 교육이며 법정 위생교육이 아니고, 법정 기준이 확정되면 그에 맞춰 업데이트합니다.</p>
     </div>
 
+    <div class="edu-action edu-action--top">
+      <p>들으실 과정을 고르셨다면 신청서를 남겨 주세요. 담당자가 일정과 준비 사항을 안내드립니다.</p>
+      <button class="btn btn--primary" type="button" data-edu-open>교육 신청하기</button>
+    </div>
+
     <div class="cards3">
       <div class="card">
         <p class="card__label"><span class="k">BASIC</span><span class="ko">기본형</span></p>
@@ -1175,6 +1222,10 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
             <li>트랙 — A1 감염관리 심화, A2 판정 자문 실습</li>
           </ul>
         </div>
+      </div>
+      <div class="edu-action edu-action--instructor">
+        <p>기술 강사 과정과 <span class="nw">위생·안전</span> 강사 과정 중 원하시는 과정으로 신청하실 수 있습니다.</p>
+        <button class="btn btn--ghost" type="button" data-edu-open>강사 과정 신청</button>
       </div>
     </div>
   </div>
@@ -2532,6 +2583,255 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
     if (e.key === 'Escape'){ close(); return; }
     if (e.key === 'Tab'){
       var f = openEl.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+
+<!-- ============================ EDU APPLY MODAL — 교육 신청 ============================ -->
+<div class="docmodal eduapply" id="edu-apply-modal" hidden>
+  <div class="docmodal__panel eduapply__panel" role="dialog" aria-modal="true" aria-labelledby="eduApplyTitle">
+    <div class="docmodal__head">
+      <div>
+        <p class="docmodal__kicker">Education Application</p>
+        <h3 class="docmodal__title" id="eduApplyTitle">교육 신청</h3>
+      </div>
+      <button class="docmodal__close" type="button" data-educlose aria-label="닫기">✕</button>
+    </div>
+
+    <form id="eduApplyForm" novalidate>
+      <div class="docmodal__body">
+        <p class="docmodal__lead">원하시는 과정을 고르고 신청자 정보를 적어 주세요. 접수 내용을 확인한 뒤 담당자가 일정과 준비 사항을 안내드립니다.</p>
+
+        <div class="field" data-edufield="course">
+          <span class="flabel" id="eduCourseLabel">과정 선택 <span class="req">필수</span></span>
+          <div class="optcards" role="radiogroup" aria-labelledby="eduCourseLabel">
+            <label class="optcard">
+              <input type="radio" name="edu-course" value="hygiene-basic">
+              <span class="box"><span class="t">위생·안전 교육 · 기본 4시간</span><span class="d">체험·입문용 · 시설·감염관리·이용자 안전</span></span>
+            </label>
+            <label class="optcard">
+              <input type="radio" name="edu-course" value="hygiene-standard">
+              <span class="box"><span class="t">위생·안전 교육 · 표준 6시간</span><span class="d">M0~M7 전체 · 수료증 발급 · 인증 공통 요건</span></span>
+            </label>
+            <label class="optcard">
+              <input type="radio" name="edu-course" value="hygiene-extended">
+              <span class="box"><span class="t">위생·안전 교육 · 확장 8시간</span><span class="d">표준 + 모의 심사 · 자가진단 병행</span></span>
+            </label>
+            <label class="optcard">
+              <input type="radio" name="edu-course" value="instructor-tech">
+              <span class="box"><span class="t">강사 양성 · 기술 강사 과정 (10시간)</span><span class="d">공통 C1~C3 + 트랙 B1 실습 지도·B2 실기 평가</span></span>
+            </label>
+            <label class="optcard">
+              <input type="radio" name="edu-course" value="instructor-hygiene">
+              <span class="box"><span class="t">강사 양성 · 위생·안전 강사 과정 (10시간)</span><span class="d">공통 C1~C3 + 트랙 A1 감염관리 심화·A2 판정 자문 실습</span></span>
+            </label>
+          </div>
+          <span class="err" id="e-edu-course">과정을 선택해 주세요.</span>
+        </div>
+
+        <div class="two">
+          <div class="field" data-edufield="name">
+            <label for="edu-name">성명 <span class="req">필수</span></label>
+            <input class="input" id="edu-name" name="edu-name" type="text" autocomplete="name" placeholder="이름">
+            <span class="err" id="e-edu-name">성명을 입력해 주세요.</span>
+          </div>
+          <div class="field" data-edufield="phone">
+            <label for="edu-phone">연락처 <span class="req">필수</span></label>
+            <input class="input" id="edu-phone" name="edu-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+            <span class="err" id="e-edu-phone">연락처를 정확히 입력해 주세요.</span>
+          </div>
+        </div>
+
+        <div class="field" data-edufield="region">
+          <label for="edu-region">활동 지역 <span class="req">필수</span></label>
+          <input class="input" id="edu-region" name="edu-region" type="text" placeholder="예: 부산광역시 해운대구">
+          <span class="err" id="e-edu-region">활동 지역을 입력해 주세요.</span>
+        </div>
+
+        <div class="field" data-edufield="memo">
+          <label for="edu-memo">소속 스튜디오 / 경력 메모 <span class="opt">선택</span></label>
+          <textarea class="textarea" id="edu-memo" name="edu-memo" maxlength="200" placeholder="소속 스튜디오나 시술 경력 등을 자유롭게 적어 주세요."></textarea>
+          <span class="counter"><span id="eduMemoCount">0</span>/200</span>
+        </div>
+
+        <div class="field edu-consent" data-edufield="consent">
+          <label class="check">
+            <input type="checkbox" id="edu-consent" name="edu-consent">
+            <span><span class="must">필수</span> 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+          <p class="help">수집·이용 항목 — 성명, 연락처, 활동 지역, 소속 스튜디오·경력 메모(선택). 목적 — 교육 신청 접수와 일정 안내. 동의를 거부하실 수 있으나, 동의하지 않으시면 신청이 어렵습니다.</p>
+          <span class="err" id="e-edu-consent">개인정보 수집·이용에 동의해 주세요.</span>
+        </div>
+      </div>
+
+      <div class="docmodal__foot">
+        <button class="btn btn--ghost" type="button" data-educlose>닫기</button>
+        <button class="btn btn--primary" type="submit">신청하기</button>
+      </div>
+    </form>
+
+    <div class="edu-done" id="eduApplyDone" hidden>
+      <p class="docmodal__kicker">Application Complete</p>
+      <h4 class="edu-done__title" id="eduDoneTitle" tabindex="-1">교육 신청이 완료되었습니다.</h4>
+      <p class="edu-done__lead"><b id="eduDoneName">신청자</b>님, 아래 내용으로 접수했습니다. 담당자가 확인 후 연락드립니다.</p>
+      <dl class="sum" id="eduDoneSum"></dl>
+      <div class="edu-done__note">이 화면은 디자인 시안입니다. 실제로 전송되지 않았고, 입력하신 내용은 브라우저 안에만 있습니다.</div>
+      <div class="docmodal__foot">
+        <button class="btn btn--ghost" type="button" id="eduApplyAgain">다시 작성</button>
+        <button class="btn btn--primary" type="button" data-educlose>닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---- 교육 신청 모달 ---- */
+(function(){
+  var modal = document.getElementById('edu-apply-modal');
+  var form = document.getElementById('eduApplyForm');
+  if (!modal || !form) return;
+  var done = document.getElementById('eduApplyDone');
+  var lastFocus = null;
+  var COURSES = {
+    'hygiene-basic': '위생·안전 교육 · 기본 4시간',
+    'hygiene-standard': '위생·안전 교육 · 표준 6시간',
+    'hygiene-extended': '위생·안전 교육 · 확장 8시간',
+    'instructor-tech': '강사 양성 · 기술 강사 과정 (10시간)',
+    'instructor-hygiene': '강사 양성 · 위생·안전 강사 과정 (10시간)'
+  };
+
+  var nameEl = document.getElementById('edu-name');
+  var phoneEl = document.getElementById('edu-phone');
+  var regionEl = document.getElementById('edu-region');
+  var memoEl = document.getElementById('edu-memo');
+  var consentEl = document.getElementById('edu-consent');
+  var memoCount = document.getElementById('eduMemoCount');
+  var panel = modal.querySelector('.docmodal__panel');
+
+  phoneEl.addEventListener('input', function(){
+    var d = phoneEl.value.replace(/\D/g,'').slice(0,11);
+    var out = d;
+    if (d.length > 3 && d.length <= 7) out = d.slice(0,3) + '-' + d.slice(3);
+    else if (d.length > 7) out = d.slice(0,3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(d.length - 4);
+    phoneEl.value = out;
+  });
+  memoEl.addEventListener('input', function(){ memoCount.textContent = memoEl.value.length; });
+
+  function fieldOf(key){ return form.querySelector('[data-edufield="' + key + '"]'); }
+  function setErr(key){ var f = fieldOf(key); if (f) f.classList.add('has-err'); }
+  function clearAll(){ form.querySelectorAll('.has-err').forEach(function(f){ f.classList.remove('has-err'); }); }
+
+  form.addEventListener('input', function(e){
+    var f = e.target.closest ? e.target.closest('[data-edufield]') : null;
+    if (f) f.classList.remove('has-err');
+  });
+  form.addEventListener('change', function(e){
+    var f = e.target.closest ? e.target.closest('[data-edufield]') : null;
+    if (f) f.classList.remove('has-err');
+  });
+
+  function checkedCourse(){
+    var el = form.querySelector('input[name="edu-course"]:checked');
+    return el ? el.value : '';
+  }
+
+  function validate(){
+    var bad = null;
+    if (!checkedCourse()){ setErr('course'); bad = bad || form.querySelector('input[name="edu-course"]'); }
+    if (!nameEl.value.trim()){ setErr('name'); bad = bad || nameEl; }
+    var digits = phoneEl.value.replace(/\D/g,'');
+    if (digits.length < 10 || digits.length > 11){ setErr('phone'); bad = bad || phoneEl; }
+    if (!regionEl.value.trim()){ setErr('region'); bad = bad || regionEl; }
+    if (!consentEl.checked){ setErr('consent'); bad = bad || consentEl; }
+    if (bad){
+      var f = bad.closest('[data-edufield]');
+      if (f && f.scrollIntoView) f.scrollIntoView({block:'center'});
+      if (bad.focus) bad.focus({preventScroll:true});
+      return false;
+    }
+    return true;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearAll();
+    if (!validate()) return;
+
+    var course = checkedCourse();
+    var rows = [
+      ['선택 과정', COURSES[course] || course],
+      ['성명', nameEl.value.trim()],
+      ['연락처', phoneEl.value.trim()],
+      ['활동 지역', regionEl.value.trim()]
+    ];
+    var memo = memoEl.value.trim();
+    if (memo) rows.push(['소속 스튜디오 · 경력 메모', memo]);
+
+    var sum = document.getElementById('eduDoneSum');
+    sum.innerHTML = '';
+    rows.forEach(function(r){
+      var d = document.createElement('div');
+      var dt = document.createElement('dt'); dt.textContent = r[0];
+      var dd = document.createElement('dd'); dd.textContent = r[1];
+      d.appendChild(dt); d.appendChild(dd);
+      sum.appendChild(d);
+    });
+    document.getElementById('eduDoneName').textContent = nameEl.value.trim();
+
+    form.hidden = true;
+    done.hidden = false;
+    if (panel) panel.scrollTop = 0;
+    var t = document.getElementById('eduDoneTitle');
+    if (t) t.focus({preventScroll:true});
+  });
+
+  function resetForm(){
+    form.reset();
+    memoCount.textContent = '0';
+    clearAll();
+    done.hidden = true;
+    form.hidden = false;
+  }
+  function open(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (panel) panel.scrollTop = 0;
+    var c = modal.querySelector('.docmodal__close');
+    if (c) c.focus();
+  }
+  function close(){
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (!done.hidden) resetForm();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', function(e){
+    var o = e.target.closest ? e.target.closest('[data-edu-open]') : null;
+    if (o){ e.preventDefault(); open(); return; }
+    var c = e.target.closest ? e.target.closest('[data-educlose]') : null;
+    if (c){ e.preventDefault(); close(); }
+  });
+  document.getElementById('eduApplyAgain').addEventListener('click', function(){
+    resetForm();
+    if (panel) panel.scrollTop = 0;
+    var first = form.querySelector('input[name="edu-course"]');
+    if (first) first.focus({preventScroll:true});
+  });
+  modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
+  document.addEventListener('keydown', function(e){
+    if (modal.hidden) return;
+    if (e.key === 'Escape'){ close(); return; }
+    if (e.key === 'Tab'){
+      var all = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      var f = Array.prototype.filter.call(all, function(el){ return el.offsetParent !== null; });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
