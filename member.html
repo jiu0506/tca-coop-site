@@ -981,6 +981,14 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
 .edu-done .sum dt{color:var(--graphite)}
 .edu-done .sum dd{font-weight:600}
 .edu-done__note{margin-top:18px;padding:12px 15px;background:var(--paper);border-left:3px solid var(--ink);font-size:12.5px;line-height:1.7;color:#45443E}
+
+/* 비동의 안내 모달 */
+.consentnotice .docmodal__panel{width:min(460px,100%)}
+.consentnotice .docmodal__body{margin-top:16px}
+.consentnotice__text{font-size:15px;line-height:1.8;color:var(--ink)}
+.consentnotice__text b{font-weight:700;background:linear-gradient(transparent 60%,var(--yellow) 60% 94%,transparent 94%)}
+.consentnotice .docmodal__foot .btn{min-height:48px;font-size:15px}
+@media (max-width:560px){.consentnotice__text{font-size:14px}}
 </style>
 </head>
 <body>
@@ -2259,7 +2267,11 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ setErr('email','이메일 주소 형식을 확인해 주세요.'); ok = false; }
       if (!address.value.trim()){ setErr('address','주소를 입력해 주세요.'); ok = false; }
       var pv = form.querySelector('input[name="privacyconsent"]:checked');
-      if (!pv || pv.value !== 'agree'){ setErr('privacy1', pv ? '동의하셔야 가입 신청을 진행하실 수 있습니다.' : '개인정보 수집 및 이용에 동의해 주세요.'); ok = false; }
+      if (!pv || pv.value !== 'agree'){
+        setErr('privacy1', pv ? '동의하셔야 가입 신청을 진행하실 수 있습니다.' : '개인정보 수집 및 이용에 동의해 주세요.');
+        ok = false;
+        if (pv && pv.value === 'disagree' && window.tcaOpenConsentNotice) window.tcaOpenConsentNotice();
+      }
       var mt1 = form.querySelector('input[name="mtype1"]:checked');
       if (!mt1){ setErr('mtype1','회원 구분을 선택해 주세요.'); ok = false; }
     }
@@ -2829,6 +2841,76 @@ table.tbl--cards tbody tr.sumrow th{font-weight:700}
   document.addEventListener('keydown', function(e){
     if (modal.hidden) return;
     if (e.key === 'Escape'){ close(); return; }
+    if (e.key === 'Tab'){
+      var all = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      var f = Array.prototype.filter.call(all, function(el){ return el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+
+<!-- ============================ CONSENT NOTICE MODAL — 비동의 안내 ============================ -->
+<div class="docmodal consentnotice" id="privacyDisagreeModal" hidden>
+  <div class="docmodal__panel" role="dialog" aria-modal="true" aria-labelledby="privacyDisagreeT" aria-describedby="privacyDisagreeD">
+    <div class="docmodal__head">
+      <div>
+        <p class="docmodal__kicker">Notice</p>
+        <h3 class="docmodal__title" id="privacyDisagreeT">개인정보 수집·이용 안내</h3>
+      </div>
+      <button class="docmodal__close" type="button" data-consentclose aria-label="닫기">✕</button>
+    </div>
+    <div class="docmodal__body">
+      <p class="consentnotice__text" id="privacyDisagreeD">개인정보 수집·이용에 비동의하실 경우 조합원 가입 신청을 진행하기 어렵습니다. 계속 진행하시려면 <b>'동의'</b>를 선택해 주세요.</p>
+    </div>
+    <div class="docmodal__foot">
+      <button class="btn btn--primary" type="button" id="privacyDisagreeOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---- 비동의 안내 모달 ---- */
+(function(){
+  var modal = document.getElementById('privacyDisagreeModal');
+  if (!modal) return;
+  var okBtn = document.getElementById('privacyDisagreeOk');
+  var agreeInput = document.querySelector('#joinForm input[name="privacyconsent"][value="agree"]');
+  var lastFocus = null;
+
+  function focusAgree(){
+    if (!agreeInput) return;
+    var field = agreeInput.closest ? agreeInput.closest('[data-field="privacy1"]') : null;
+    if (field && field.scrollIntoView) field.scrollIntoView({block:'center', behavior:'smooth'});
+    try { agreeInput.focus({preventScroll:true}); } catch(err){ agreeInput.focus(); }
+  }
+  function open(){
+    if (!modal.hidden) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (okBtn) okBtn.focus();
+  }
+  function close(moveToAgree){
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (moveToAgree) focusAgree();
+    else if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  window.tcaOpenConsentNotice = open;
+  if (okBtn) okBtn.addEventListener('click', function(){ close(true); });
+  modal.querySelectorAll('[data-consentclose]').forEach(function(b){
+    b.addEventListener('click', function(){ close(false); });
+  });
+  modal.addEventListener('click', function(e){ if (e.target === modal) close(false); });
+  document.addEventListener('keydown', function(e){
+    if (modal.hidden) return;
+    if (e.key === 'Escape'){ e.preventDefault(); close(false); return; }
     if (e.key === 'Tab'){
       var all = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
       var f = Array.prototype.filter.call(all, function(el){ return el.offsetParent !== null; });
