@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>타투문화예술 사회적협동조합 — 위생·안전 교육 · 안심 스튜디오 인증</title>
-<meta name="description" content="타투문화예술 사회적협동조합은 위생·안전 교육과 안심 스튜디오 인증으로 타투 현장의 기준을 만들고 기록으로 남깁니다.">
+<title>타투문화예술 사회적협동조합 — 대회·전시 · 봉사·재능기부 · 교육·인증</title>
+<meta name="description" content="타투문화예술 사회적협동조합은 대회·전시, 봉사·재능기부, 위생·안전 교육, 안심 스튜디오 인증으로 타투이스트가 좋은 일을 전문적이고 당당하게 할 수 있도록 돕는 사회적협동조합입니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#282722">
 <meta property="og:title" content="타투문화예술 사회적협동조합">
-<meta property="og:description" content="기준을 가르치고 기록으로 남깁니다. 위생·안전 교육 · 안심 스튜디오 인증.">
+<meta property="og:description" content="기준을 세우고 무대를 넓힙니다. 대회·전시 · 봉사·재능기부 · 위생·안전 교육 · 안심 스튜디오 인증.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23282722'/%3E%3Crect x='6' y='7' width='20' height='3' fill='%23FDE200'/%3E%3Crect x='6' y='14' width='13' height='3' fill='%23FAF9F5'/%3E%3Crect x='6' y='21' width='17' height='3' fill='%23FAF9F5'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
-   TCA · MAIN (1st draft)
+   TCA · MAIN
    4색만 쓴다 — 노랑 #FDE200 / 먹색 #282722 / 아이보리 #FAF9F5 / 흰색 #FFFFFF
    회색 계열은 먹색의 투명도로만 만든다.
    ============================================================ */
@@ -249,18 +249,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero__sub .it{display:inline}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(32px,4.4vh,46px)}
 
-/* 히어로 하단 수치 */
+/* 히어로 하단 네 축 */
 .hero__rail{position:relative;z-index:2;background:var(--ink);border-top:1px solid var(--ivory-line)}
 .hero__rail .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .hero__rail dl{padding:20px 24px 22px;border-left:1px solid var(--ivory-line)}
 .hero__rail dl:first-child{border-left:0;padding-left:0}
 .hero__rail dt{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,249,245,.4)}
-.hero__rail dd{margin-top:7px;font-size:.95rem;font-weight:600;letter-spacing:-.01em;color:rgba(250,249,245,.92)}
-.hero__rail dd b{font-size:1.32rem;font-weight:700;letter-spacing:-.02em;margin-right:2px}
-.hero__rail dd .q{font-size:.86em;font-weight:500;letter-spacing:.01em;color:rgba(250,249,245,.5)}
+.hero__rail dd{margin-top:7px;font-size:1.02rem;font-weight:600;letter-spacing:-.01em;color:rgba(250,249,245,.94)}
 
 /* ============================================================
-   7. ABOUT + SCOPE + ROUTE
+   7. ABOUT
    ============================================================ */
 .about__body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(24px,4vw,72px);row-gap:0}
 .about__body .lead{max-width:46ch}
@@ -273,119 +271,55 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .about__note b{flex:none;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);padding-top:4px}
 
-/* 하는 일 / 하지 않는 일 */
-.scope{
-  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
-  gap:clamp(26px,3.4vw,64px);
-  margin-top:clamp(48px,5.6vw,84px);padding-top:clamp(24px,2.8vw,36px);
-  border-top:1px solid var(--line-2);
-}
-.scope__head{display:flex;align-items:center;gap:10px;font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--graphite)}
-.scope__head::before{content:"";width:7px;height:7px;background:var(--yellow);flex:none}
-.scope__head .ko{letter-spacing:.04em;text-transform:none;font-weight:600;color:var(--ink)}
-.scope__col--no .scope__head::before{background:var(--ink);opacity:.22}
-.scope__do{margin-top:6px}
-.scope__do li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:3px 14px;padding:17px 0;border-bottom:1px solid var(--line)}
-.scope__do .n{font-size:9.5px;font-weight:600;letter-spacing:.12em;color:var(--graphite);padding-top:6px}
-.scope__do .t{font-size:1.02rem;font-weight:700;letter-spacing:-.022em;line-height:1.45}
-.scope__do .d{grid-column:2;font-size:13.5px;line-height:1.7;color:var(--graphite)}
-.scope__no{margin-top:6px}
-.scope__no li{position:relative;padding:15px 0 15px 20px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.65;color:var(--graphite)}
-.scope__no li::before{content:"—";position:absolute;left:0;top:15px;color:var(--ink);opacity:.4}
-
-/* 세 단계 경로 */
-.route{margin-top:clamp(44px,5vw,72px);padding-top:clamp(22px,2.4vw,30px);border-top:1px solid var(--line-2)}
-.route__label{display:flex;align-items:center;gap:14px;font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--graphite)}
-.route__label::after{content:"";flex:1;height:1px;background:var(--line)}
-.route__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px);margin-top:clamp(18px,2vw,24px)}
-.route__list li{display:flex;align-items:baseline;gap:12px;padding-top:15px;border-top:2px solid var(--ink);font-size:clamp(1.02rem,1.35vw,1.2rem);font-weight:700;letter-spacing:-.022em;line-height:1.35}
-.route__list .n{flex:none;font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--graphite)}
-.route__list .ar{margin-left:auto;flex:none;font-size:12px;color:var(--graphite);opacity:.5}
-
 /* ============================================================
-   8. BUSINESS
+   8. CULTURE & ACTION — 조합이 여는 무대
    ============================================================ */
-.biz__grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(14px,1.6vw,22px);align-items:start;
+.axis__k{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ivory-2);
 }
-.biz__grid .card:nth-child(2){margin-top:clamp(0px,3.4vw,48px)}
-.card{
+.axis__k .idx{font-size:11px;letter-spacing:.08em;color:var(--yellow);opacity:.9}
+.axis__state{font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--ivory-2)}
+.axis__state::before{content:"— ";opacity:.6}
+
+/* 무대 — 대회·전시 / 봉사·재능기부 (주인공) */
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.stage{
   display:flex;flex-direction:column;
-  min-height:clamp(280px,26vw,340px);
-  padding:clamp(22px,2.2vw,30px);
-  background:var(--paper);border:1px solid var(--line);
+  min-height:clamp(320px,31vw,440px);
+  padding:clamp(26px,3vw,44px);
+  border:1px solid var(--ivory-line);
   transition:border-color .22s ease,background .22s ease;
 }
-.card:hover{border-color:var(--ink);background:var(--white)}
-.card__k{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--graphite)}
-.card__k .idx{color:var(--ink);opacity:.4}
-.card h3{margin-top:clamp(22px,2.2vw,30px);font-size:clamp(1.12rem,1.45vw,1.3rem);font-weight:700;letter-spacing:-.024em;line-height:1.38}
-.card p{margin-top:12px;font-size:14px;line-height:1.74;color:var(--graphite)}
-.card__foot{margin-top:auto;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.card__state{font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--graphite)}
-.card__state::before{content:"— ";opacity:.6}
-.card .tlink{font-size:13.5px}
+.stage:hover{border-color:rgba(250,249,245,.5);background:rgba(250,249,245,.045)}
+.stage h3{margin-top:clamp(26px,3vw,46px);font-size:clamp(1.95rem,3.7vw,3.3rem);font-weight:700;letter-spacing:-.035em;line-height:1.14;color:var(--paper)}
+.stage p{margin-top:16px;font-size:15px;line-height:1.8;color:var(--ivory);max-width:42ch;letter-spacing:-.005em}
+.stage__foot{margin-top:auto;padding-top:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px}
+.stage--gold{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.stage--gold:hover{background:var(--yellow);border-color:var(--paper)}
+.stage--gold .axis__k{color:rgba(40,39,34,.64)}
+.stage--gold .axis__k .idx{color:var(--ink);opacity:.6}
+.stage--gold h3{color:var(--ink)}
+.stage--gold p{color:rgba(40,39,34,.8)}
+.stage--gold .axis__state{color:rgba(40,39,34,.62)}
+
+/* 기반 — 위생·안전 교육 / 안심 스튜디오 인증 (연결 축) */
+.basis{margin-top:clamp(38px,4.4vw,62px)}
+.basis__label{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory-2)}
+.basis__label::after{content:"";flex:1;min-width:24px;height:1px;background:var(--ivory-line)}
+.basis__label .ko{letter-spacing:.1em;text-transform:none;font-weight:600;color:var(--ivory)}
+.basis__label .dot{width:3px;height:3px;background:currentColor;opacity:.45;flex:none}
+.basis__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);margin-top:clamp(12px,1.4vw,18px)}
+.basis__item{display:flex;flex-direction:column;padding:clamp(18px,1.8vw,24px) 0 0;border-top:1px solid var(--ivory-line)}
+.basis__item h3{margin-top:10px;font-size:clamp(1.08rem,1.5vw,1.3rem);font-weight:700;letter-spacing:-.022em;line-height:1.35;color:var(--paper)}
+.basis__item p{margin-top:8px;font-size:13.5px;line-height:1.72;color:var(--ivory);max-width:48ch}
+.basis__links{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 20px}
+.basis .tlink{font-size:13.5px;color:var(--paper)}
+.basis .tlink:hover{color:var(--yellow)}
 
 /* ============================================================
-   9. CERTIFICATION
-   ============================================================ */
-.cert__grid{
-  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  gap:clamp(28px,4vw,72px);align-items:start;
-}
-.cert__big{display:flex;align-items:flex-end;gap:18px}
-.cert__big span{
-  font-size:clamp(6rem,13vw,11.5rem);font-weight:800;line-height:.78;
-  letter-spacing:-.05em;color:var(--yellow);
-}
-.cert__big p{font-size:13px;line-height:1.6;color:var(--ivory-2);padding-bottom:10px;max-width:16ch}
-.cert__rule{margin-top:clamp(24px,3vw,36px);padding-top:20px;border-top:1px solid var(--ivory-line);font-size:14px;line-height:1.75;color:var(--ivory)}
-.cert__rule b{color:var(--paper)}
-
-.cert__rows{border-top:1px solid var(--ivory-line)}
-.cert__rows li{
-  display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);
-  gap:4px 24px;align-items:baseline;
-  padding:20px 0;border-bottom:1px solid var(--ivory-line);
-}
-.cert__rows .t{font-size:13.5px;font-weight:600;color:rgba(250,249,245,.9);white-space:nowrap}
-.cert__rows .t b{font-size:1.5rem;font-weight:700;letter-spacing:-.03em;margin-right:2px;color:var(--paper)}
-.cert__rows .d{font-size:14px;line-height:1.7;color:rgba(250,249,245,.66)}
-
-/* 인증 표시물 */
-.cert__marks{margin-top:clamp(44px,5vw,72px);padding-top:clamp(24px,2.8vw,36px);border-top:1px solid var(--ivory-line)}
-.marks__head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 28px;flex-wrap:wrap}
-.marks__head h3{font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow)}
-.marks__head p{font-size:13.5px;line-height:1.7;color:var(--ivory-2)}
-.marks__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.1vw,14px);margin-top:clamp(18px,2vw,26px)}
-.marks__grid li{display:flex;flex-direction:column;gap:8px;min-height:clamp(126px,11vw,152px);padding:clamp(16px,1.8vw,22px);border:1px solid var(--ivory-line)}
-.marks__grid .n{font-size:9px;font-weight:600;letter-spacing:.16em;color:var(--yellow);opacity:.8}
-.marks__grid .t{font-size:1rem;font-weight:700;letter-spacing:-.02em;color:var(--paper)}
-.marks__grid p{font-size:12.5px;line-height:1.65;color:rgba(250,249,245,.58)}
-.marks__grid .tlink{margin-top:auto;padding-top:6px;align-self:flex-start;font-size:12.5px;color:var(--paper);opacity:.9}
-.marks__grid .tlink:hover{opacity:1}
-.cert__notice{
-  margin-top:clamp(28px,3vw,40px);display:flex;gap:16px;align-items:flex-start;
-  padding:clamp(18px,2vw,24px) clamp(20px,2.2vw,28px);
-  border:1px solid rgba(253,226,0,.32);
-}
-.cert__notice b{flex:none;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);padding-top:4px}
-.cert__notice p{font-size:13.5px;line-height:1.76;color:var(--ivory)}
-.cert__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(32px,3.6vw,48px)}
-
-/* ============================================================
-   10. MEMBERSHIP
-   ============================================================ */
-.mem__names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
-.mem__names li{display:flex;flex-direction:column;gap:7px;padding-top:18px;border-top:2px solid var(--ink)}
-.mem__names .n{font-size:9.5px;font-weight:600;letter-spacing:.14em;color:var(--graphite)}
-.mem__names .ko{font-size:clamp(1.03rem,1.35vw,1.2rem);font-weight:700;letter-spacing:-.025em;line-height:1.3}
-.mem__names .en{font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--graphite)}
-.mem__foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:20px;margin-top:clamp(32px,3.6vw,48px)}
-
-/* ============================================================
-   11. ARCHIVE
+   9. ARCHIVE
    ============================================================ */
 .arc__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .post{
@@ -401,25 +335,40 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .post__link .tlink{font-size:12.5px}
 
 /* ============================================================
-   12. DISCLOSURE
+   10. MEMBERSHIP & DISCLOSURE
    ============================================================ */
+.join{
+  display:grid;grid-template-columns:minmax(0,1.25fr) auto;align-items:center;
+  gap:clamp(20px,3vw,48px);
+  padding:clamp(28px,3.2vw,48px);
+  background:var(--ink);color:var(--paper);border-radius:3px;
+}
+.join h3{font-size:clamp(1.25rem,2.05vw,1.8rem);font-weight:700;letter-spacing:-.03em;line-height:1.35}
+.join p{margin-top:10px;font-size:14.5px;line-height:1.78;color:var(--ivory);max-width:52ch}
+.join .btn{flex:none}
+
+.dis{margin-top:clamp(48px,5.6vw,84px);padding-top:clamp(28px,3vw,44px);border-top:1px solid var(--line-2)}
+.dis > .eyebrow{margin-bottom:clamp(20px,2.4vw,30px)}
 .dis__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);align-items:stretch}
 .dis__card{
   display:flex;flex-direction:column;
   padding:clamp(24px,2.4vw,34px);
   background:var(--white);border:1px solid var(--line);
 }
-.dis__card .card__k{color:var(--graphite)}
+.card__k{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--graphite)}
+.card__k .idx{color:var(--ink);opacity:.4}
 .dis__card h3{margin-top:20px;font-size:1.06rem}
 .dis__card>p{margin-top:12px;font-size:13.5px;line-height:1.74;color:var(--graphite)}
 .facts{margin-top:16px;border-top:1px solid var(--line)}
 .facts>div{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .facts dt{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--graphite)}
 .facts dd{font-size:13px;line-height:1.6}
-.dis__card .card__foot{margin-top:auto;padding-top:22px}
+.card__foot{margin-top:auto;padding-top:22px}
+.card__state{font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--graphite)}
+.card__state::before{content:"— ";opacity:.6}
 
 /* ============================================================
-   13. NOTICE BAR + FOOTER
+   11. NOTICE BAR + FOOTER
    ============================================================ */
 .noticebar{
   position:fixed;left:0;right:0;bottom:0;z-index:130;
@@ -442,7 +391,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .foot__top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);padding-bottom:clamp(30px,3.4vw,44px);border-bottom:1px solid var(--ivory-line)}
 .foot__brand{display:flex;flex-direction:column}
 .foot__brand img{height:44px;margin-bottom:22px}
-.foot__brand p{font-size:13.5px;line-height:1.75;color:var(--ivory-2);max-width:34ch}
+.foot__brand p{font-size:13.5px;line-height:1.75;color:var(--ivory-2);max-width:38ch}
 .foot__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .foot__nav h4{font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,249,245,.42);margin-bottom:14px}
 .foot__nav li+li{margin-top:9px}
@@ -463,7 +412,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .to-top:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
 
 /* ============================================================
-   14. REVEAL
+   12. REVEAL
    ============================================================ */
 html.js [data-reveal]{opacity:0;transform:translateY(20px)}
 html.js [data-reveal].is-in{
@@ -479,7 +428,7 @@ html.js [data-reveal].is-in{
 }
 
 /* ============================================================
-   15. RESPONSIVE
+   13. RESPONSIVE
    ============================================================ */
 @media (max-width:1180px){
   .nav{gap:18px}
@@ -488,15 +437,11 @@ html.js [data-reveal].is-in{
 }
 @media (max-width:1024px){
   .hero__frames i:nth-child(4),.hero__frames i:nth-child(5){display:none}
-  .biz__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .biz__grid .card{margin-top:0!important;min-height:0}
   .arc__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dis__grid{grid-template-columns:1fr}
   .foot__top{grid-template-columns:1fr}
   .sec-head{grid-template-columns:1fr;align-items:start}
   .sec-head .lead{justify-self:start;max-width:52ch}
-  .scope{grid-template-columns:1fr;gap:clamp(30px,4vw,40px)}
-  .marks__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
   :root{--hdr:64px}
@@ -518,29 +463,16 @@ html.js [data-reveal].is-in{
   .hero__rail .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero__rail dl{padding:14px 14px 16px}
   .hero__rail dd{font-size:.88rem;margin-top:5px}
-  .hero__rail dd b{font-size:1.15rem}
   .hero__rail dl:nth-child(odd){border-left:0;padding-left:0}
   .hero__rail dl:nth-child(n+3){border-top:1px solid var(--ivory-line)}
   .about__body{grid-template-columns:1fr;row-gap:16px}
   .about__body .lead{max-width:none}
-  .route__list{grid-template-columns:1fr;gap:0;margin-top:14px}
-  .route__list li{padding:13px 0;border-top:1px solid var(--line)}
-  .route__list li:first-child{border-top:2px solid var(--ink)}
-  .route__list .ar{display:none}
-  .cert__grid{grid-template-columns:1fr}
-  .cert__notice{flex-direction:column;gap:10px}
-  .marks__grid{grid-template-columns:1fr;gap:8px}
-  .marks__grid li{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:0;padding:14px 16px}
-  .marks__grid p{flex:1 1 100%;margin:0}
-  .marks__grid .tlink{margin-top:0;padding-top:0;flex:none}
-  .mem__names{grid-template-columns:1fr;gap:0}
-  .mem__names li{flex-direction:row;align-items:baseline;gap:12px;padding:13px 0;border-top:0;border-bottom:1px solid var(--line)}
-  .mem__names li:first-child{border-top:2px solid var(--ink)}
-  .mem__names .n{flex:none;width:22px;padding-top:0}
-  .mem__names .en{margin-left:auto}
-  .mem__foot{justify-content:flex-start}
-  .mem__foot .btn{width:100%}
+  .stages{grid-template-columns:1fr}
+  .stage{min-height:0}
+  .basis__list{grid-template-columns:1fr}
   .arc__grid{grid-template-columns:1fr}
+  .join{grid-template-columns:1fr}
+  .join .btn{width:100%}
   body{padding-bottom:0}
   .noticebar{position:static;height:auto}
   .noticebar__in{flex-direction:column;align-items:flex-start;gap:10px;padding-block:14px}
@@ -549,13 +481,7 @@ html.js [data-reveal].is-in{
   .to-top{bottom:20px}
 }
 @media (max-width:560px){
-  .sec--tight{padding-block:clamp(48px,10vw,64px)}
-  .biz__grid{grid-template-columns:1fr}
   .hero__cta .btn{width:100%}
-  .cert__rows li{grid-template-columns:1fr;gap:6px}
-  .cert__rows .t b{font-size:1.35rem}
-  .cert__rows .d{font-size:12.5px}
-  .scope__do li{padding:15px 0}
   .facts>div{grid-template-columns:1fr;gap:2px}
 }
 </style>
@@ -568,8 +494,8 @@ html.js [data-reveal].is-in{
   <div class="wrap hdr__in">
     <nav class="nav nav--l" aria-label="주 메뉴 왼쪽">
       <a href="#about" data-nav="about">조합 소개</a>
-      <a href="#business" data-nav="business">주요 사업</a>
-      <a href="#certification" data-nav="certification">안심 스튜디오</a>
+      <a href="#culture" data-nav="culture">여는 무대</a>
+      <a href="#archive" data-nav="archive">소식·자료실</a>
     </nav>
 
     <a class="brand" href="./main.html" aria-label="타투문화예술 사회적협동조합 홈">
@@ -578,9 +504,9 @@ html.js [data-reveal].is-in{
     </a>
 
     <nav class="nav nav--r" aria-label="주 메뉴 오른쪽">
-      <a href="#membership" data-nav="membership">조합원</a>
-      <a href="#archive" data-nav="archive">소식·아카이브</a>
-      <a href="#disclosure" data-nav="disclosure">경영공시·문의</a>
+      <a href="./index.html">안심 스튜디오</a>
+      <a href="#join" data-nav="join">함께하기</a>
+      <a href="#disclosure" data-nav="disclosure">경영공시</a>
     </nav>
 
     <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="메뉴 열기">
@@ -596,11 +522,11 @@ html.js [data-reveal].is-in{
   </div>
   <nav class="drawer__list" aria-label="모바일 메뉴">
     <a href="#about"><span class="n">01</span><span class="t">조합 소개</span><span class="e">About</span></a>
-    <a href="#business"><span class="n">02</span><span class="t">주요 사업</span><span class="e">Business</span></a>
-    <a href="#certification"><span class="n">03</span><span class="t">안심 스튜디오</span><span class="e">Certification</span></a>
-    <a href="#membership"><span class="n">04</span><span class="t">조합원</span><span class="e">Membership</span></a>
-    <a href="#archive"><span class="n">05</span><span class="t">소식·아카이브</span><span class="e">Archive</span></a>
-    <a href="#disclosure"><span class="n">06</span><span class="t">경영공시·문의</span><span class="e">Disclosure</span></a>
+    <a href="#culture"><span class="n">02</span><span class="t">여는 무대</span><span class="e">Culture &amp; Action</span></a>
+    <a href="#archive"><span class="n">03</span><span class="t">소식·자료실</span><span class="e">Archive</span></a>
+    <a href="#join"><span class="n">04</span><span class="t">함께하기</span><span class="e">Membership</span></a>
+    <a href="#disclosure"><span class="n">05</span><span class="t">경영공시·문의</span><span class="e">Disclosure</span></a>
+    <a href="./index.html"><span class="n">06</span><span class="t">안심 스튜디오 인증</span><span class="e">Certification</span></a>
   </nav>
   <div class="drawer__cta">
     <a class="btn btn--accent" href="./index.html">안심 스튜디오 인증 <span class="arr">→</span></a>
@@ -624,9 +550,9 @@ html.js [data-reveal].is-in{
         <span>Tattoo Culture &amp; Arts Social Cooperative</span>
         <span>2027 · 「문신사법」 시행</span>
       </p>
-      <h1><span>기준을 가르치고</span><span>기록으로 남깁니다</span></h1>
+      <h1><span>기준을 세우고</span><span>무대를 넓힙니다</span></h1>
       <p class="hero__sub">
-        <span class="it">타투문화예술 사회적협동조합</span><span class="sep">·</span><span class="it">위생·안전 교육</span><span class="sep">·</span><span class="it">안심 스튜디오 인증</span>
+        <span class="it">타투문화예술 사회적협동조합</span><span class="sep">·</span><span class="it">대회·전시</span><span class="sep">·</span><span class="it">봉사·재능기부</span><span class="sep">·</span><span class="it">위생·안전 교육</span><span class="sep">·</span><span class="it">안심 스튜디오 인증</span>
       </p>
       <div class="hero__cta">
         <a class="btn btn--accent" href="./index.html">안심 스튜디오 인증 <span class="arr">→</span></a>
@@ -637,286 +563,195 @@ html.js [data-reveal].is-in{
     <div class="hero__rail">
       <div class="wrap">
         <dl>
-          <dt>Items</dt>
-          <dd><b>45</b> 항목 · 85점 통과</dd>
+          <dt>Exhibition &amp; Convention</dt>
+          <dd>대회 · 전시</dd>
+        </dl>
+        <dl>
+          <dt>Community &amp; Pro Bono</dt>
+          <dd>봉사 · 재능기부</dd>
         </dl>
         <dl>
           <dt>Education</dt>
-          <dd><b>4~8</b> 시간 교육</dd>
+          <dd>위생 · 안전 교육</dd>
         </dl>
         <dl>
-          <dt>Process</dt>
-          <dd><b>약 45</b> 일 인증 절차</dd>
-        </dl>
-        <dl>
-          <dt>Term</dt>
-          <dd><b>3</b> 년 유효 <span class="q">· 조합원</span></dd>
+          <dt>Certification</dt>
+          <dd>안심 스튜디오 인증</dd>
         </dl>
       </div>
     </div>
   </section>
 
-  <!-- ============================ ABOUT ============================ -->
+  <!-- ============================ 01 ABOUT ============================ -->
   <section class="sec sec--paper" id="about">
     <div class="wrap">
       <div class="sec-head">
         <div>
           <p class="eyebrow"><span class="num">01</span><span>About</span><span class="dot"></span><span class="ko">조합 소개</span></p>
-          <h2 class="h2">교육이 기준을 만들고,<br>인증이 그 기준을 남깁니다.</h2>
+          <h2 class="h2">타투이스트가 자기 일을<br>자랑스럽게 여기는 사회.</h2>
         </div>
-        <p class="lead">조합은 타투 현장에서 필요한 것을 직접 설계하고 가르칩니다. 무엇을 확인했고 누가 통과했는지를 기록으로 남겨, 스튜디오와 이용자가 같은 기준을 보고 이야기할 수 있게 합니다.</p>
+        <p class="lead">타투이스트가 자기 일에 자부심을 갖고, 대회·전시와 봉사·재능기부처럼 사회에서 좋은 일을 당당하게 할 수 있도록. 조합은 그 무대를 만들고, 믿고 맡길 수 있는 기준을 함께 세웁니다.</p>
       </div>
 
       <div class="about__body">
         <div>
-          <p class="lead">타투문화예술 사회적협동조합은 「협동조합 기본법」에 따른 사회적협동조합입니다. 비영리법인이며 노동조합이 아닙니다.</p>
-          <p class="lead">2027년 10월 29일 「문신사법」이 시행되면 모든 스튜디오에 시설·위생·기록 기준이 요구됩니다. 조합은 그 기준을 먼저 나누고, 기준을 충족한 스튜디오를 공개하는 일을 합니다.</p>
+          <p class="lead">타투문화예술 사회적협동조합은 「협동조합 기본법」에 따른 사회적협동조합입니다. 타투이스트들이 할 수 있는 좋고 예쁜 일을 같이 해 보자고 모인 곳입니다.</p>
+          <p class="lead">대회와 전시로 작업을 보여주고, 소방관과 환자를 위해 재능을 나누고, 지역사회와 만납니다. 타투이스트가 가진 기술로 할 수 있는 일을 현장 밖에서도 늘려 갑니다.</p>
         </div>
         <div>
-          <p class="lead">인증은 법정 등록을 대신하지 않습니다. 조합은 법이 요구하는 최소선 위에 한 겹을 더 얹은 자율 기준을 운영하고, 그 사실을 누구나 조회할 수 있게 합니다.</p>
-          <p class="lead">교육이 인증의 입구이고, 인증이 다시 교육의 근거가 됩니다. 세 단계는 서로를 떠받칩니다.</p>
+          <p class="lead">좋은 일을 하려면 전문적이고 당당해야 합니다. 그래서 위생·안전 교육과 안심 스튜디오 인증을 함께 세웁니다. 배운 기준이 스튜디오의 신뢰가 되고, 그 신뢰 위에서 더 넓은 무대에 설 수 있습니다.</p>
+          <p class="lead">젊은 타투이스트가 스스로를 멋진 사람이라고 생각할 수 있으면 좋겠습니다. 조합은 그 자신감을 같이 키웁니다.</p>
         </div>
-        <p class="about__note"><b>Note</b><span>조합이 발급하는 것은 수료증·임명장·인증서입니다. 국가자격이나 법정 자격증이 아니며, 정부·지방자치단체의 인증·공인도 아닙니다.</span></p>
-      </div>
-
-      <div class="scope">
-        <section class="scope__col">
-          <p class="scope__head"><span>What We Do</span><span class="ko">하는 일</span></p>
-          <ul class="scope__do">
-            <li>
-              <span class="n">01</span>
-              <span class="t">위생·안전 교육</span>
-              <span class="d">「문신 시술 표준 지침」을 근거로 현장 교육을 설계하고 운영합니다.</span>
-            </li>
-            <li>
-              <span class="n">02</span>
-              <span class="t">자율 안심 스튜디오 인증</span>
-              <span class="d">법정 등록을 넘어 조합의 기준까지 확인하고, 통과한 스튜디오를 공개합니다.</span>
-            </li>
-            <li>
-              <span class="n">03</span>
-              <span class="t">표준 서식·법령 연구</span>
-              <span class="d">서식과 법령을 읽고, 현장에서 쓰는 기준으로 다듬습니다.</span>
-            </li>
-          </ul>
-        </section>
-
-        <section class="scope__col scope__col--no">
-          <p class="scope__head"><span>What We Do Not Do</span><span class="ko">하지 않는 일</span></p>
-          <ul class="scope__no">
-            <li>법정 면허나 자격을 발급하지 않습니다.</li>
-            <li>법정 위생교육을 대행하지 않습니다.</li>
-            <li>업소를 단속하거나 행정처분하지 않습니다.</li>
-            <li>시술 가격이나 홍보를 대행하지 않습니다.</li>
-          </ul>
-        </section>
-      </div>
-
-      <div class="route">
-        <p class="route__label">Three Stages · 세 단계</p>
-        <ol class="route__list">
-          <li><span class="n">01</span><span>위생·안전 교육</span><span class="ar" aria-hidden="true">→</span></li>
-          <li><span class="n">02</span><span>조합 인증 강사</span><span class="ar" aria-hidden="true">→</span></li>
-          <li><span class="n">03</span><span>안심 스튜디오 인증</span></li>
-        </ol>
+        <p class="about__note"><b>Note</b><span>조합이 발급하는 것은 수료증·임명장·인증서이며, 국가 자격이나 법정 자격증은 아닙니다.</span></p>
       </div>
     </div>
   </section>
 
-  <!-- ============================ BUSINESS ============================ -->
-  <section class="sec sec--white" id="business">
+  <!-- ============================ 02 CULTURE & ACTION ============================ -->
+  <section class="sec sec--ink" id="culture">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow"><span class="num">02</span><span>Business</span><span class="dot"></span><span class="ko">주요 사업</span></p>
-          <h2 class="h2">조합이 하는 세 가지 일.</h2>
+          <p class="eyebrow"><span class="num">02</span><span>Culture &amp; Action</span><span class="dot"></span><span class="ko">조합이 여는 무대</span></p>
+          <h2 class="h2">대회·전시로 보여주고,<br>봉사·재능기부로 나눕니다.</h2>
         </div>
-        <p class="lead">가르치는 일, 확인하는 일, 기준을 다듬는 일. 세 가지가 한 줄로 이어질 때 인증이 종이가 아니라 현장이 됩니다.</p>
+        <p class="lead">대회와 전시, 봉사와 재능기부로 무대를 넓힙니다. 그 일을 뒷받침하는 위생·안전 교육과 안심 스튜디오 인증도 함께 세웁니다.</p>
       </div>
 
-      <div class="biz__grid">
-        <article class="card" data-reveal>
-          <p class="card__k"><span>Education</span><span class="idx">01</span></p>
-          <h3>위생·안전 교육</h3>
-          <p>시설·감염관리·기록을 현장의 언어로 가르칩니다. 조합이 직접 설계한 교육입니다.</p>
-          <div class="card__foot"><a class="tlink" href="./member.html#edu">교육 과정 보기 <span class="arr">→</span></a></div>
+      <div class="stages">
+        <article class="stage stage--gold" data-reveal>
+          <p class="axis__k"><span>Exhibition &amp; Convention</span><span class="idx">01</span></p>
+          <h3>대회 · 전시</h3>
+          <p>타투 아티스트의 작업이 문화와 예술로 관객을 만나는 공식 무대입니다. 조합이 직접 여는 대회와 전시로, 더 많은 사람이 타투를 작품으로 만나게 합니다.</p>
+          <div class="stage__foot"><span class="axis__state">준비 중</span></div>
         </article>
 
-        <article class="card" data-reveal style="--d:80ms">
-          <p class="card__k"><span>Certification</span><span class="idx">02</span></p>
-          <h3>안심 스튜디오 인증</h3>
-          <p>법정 등록은 시작점입니다. 조합의 45개 항목으로 위생·안전 기준을 확인하고, 신청 전에는 자가진단으로 지금 위치를 볼 수 있습니다.</p>
-          <div class="card__foot"><a class="tlink" href="./index.html#/cert">인증 안내 보기 <span class="arr">→</span></a></div>
-        </article>
-
-        <article class="card" data-reveal style="--d:160ms">
-          <p class="card__k"><span>Standard</span><span class="idx">03</span></p>
-          <h3>표준 서식·연구</h3>
-          <p>「문신 시술 표준 지침」의 동의서·기록지 서식을 현장에 맞게 고칩니다. 법정 기준이 확정되면 그에 맞춰 갱신합니다.</p>
-          <div class="card__foot"><span class="card__state">자료 정리 중</span></div>
+        <article class="stage" data-reveal style="--d:80ms">
+          <p class="axis__k"><span>Community &amp; Pro Bono</span><span class="idx">02</span></p>
+          <h3>봉사 · 재능기부</h3>
+          <p>타투이스트가 가진 기술을 필요한 곳에 씁니다. 소방관 지원, 유방암·절단 환자 등 의료·흉터 커버 타투 재능기부, 지역사회 나눔을 펼칩니다.</p>
+          <div class="stage__foot"><span class="axis__state">추진 예정</span></div>
         </article>
       </div>
-    </div>
-  </section>
 
-  <!-- ============================ CERTIFICATION ============================ -->
-  <section class="sec sec--ink" id="certification">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow"><span class="num">03</span><span>Certification</span><span class="dot"></span><span class="ko">안심 스튜디오</span></p>
-          <h2 class="h2">45개 항목으로<br>스튜디오를 확인합니다.</h2>
+      <div class="basis">
+        <p class="basis__label"><span>Foundation</span><span class="dot"></span><span class="ko">함께 세우는 기반</span></p>
+        <div class="basis__list">
+          <article class="basis__item" data-reveal>
+            <p class="axis__k"><span>Education</span><span class="idx">03</span></p>
+            <h3>위생 · 안전 교육</h3>
+            <p>현장에서 바로 쓰는 위생·안전 기준을 가르칩니다. 시설·감염관리·기록을 실제 작업 흐름에 맞춰 다룹니다.</p>
+            <div class="basis__links">
+              <a class="tlink" href="./member.html#edu">교육 과정 보기 <span class="arr">→</span></a>
+            </div>
+          </article>
+
+          <article class="basis__item" data-reveal style="--d:80ms">
+            <p class="axis__k"><span>Certification</span><span class="idx">04</span></p>
+            <h3>안심 스튜디오 인증</h3>
+            <p>기준을 갖춘 스튜디오가 기록으로 남는 자율 인증입니다. 위생·안전 기준을 확인한 스튜디오와 QR 진위조회 화면을 안내합니다.</p>
+            <div class="basis__links">
+              <a class="tlink" href="./index.html">인증 안내 보기 <span class="arr">→</span></a>
+              <a class="tlink" href="./index.html#/verify">QR 진위조회 <span class="arr">→</span></a>
+            </div>
+          </article>
         </div>
-        <p class="lead">정식 명칭은 ‘타투문화예술 사회적협동조합 안심 스튜디오 인증’입니다. 법정 등록을 갖춘 스튜디오가 조합의 위생·안전 기준을 충족했음을 확인하는 자율 인증입니다.</p>
-      </div>
-
-      <div class="cert__grid">
-        <div>
-          <div class="cert__big">
-            <span>45</span>
-            <p>개 항목 ·<br>위생·안전 기준</p>
-          </div>
-          <p class="cert__rule">국내 공중위생업소 위생관리 기준과 「문신 시술 표준 지침」을 맞춰 설계했습니다. <b>신청은 법정 등록을 마친 스튜디오부터 받습니다.</b></p>
-        </div>
-
-        <ul class="cert__rows">
-          <li><span class="t"><b>85</b>점 이상 통과</span><span class="d">법정 필수 항목을 모두 갖춘 스튜디오를 대상으로, 100점으로 환산해 85점 이상이면 인증합니다.</span></li>
-          <li><span class="t">약 <b>45</b>일</span><span class="d">접수부터 서류·화상·현장심사를 거쳐 인증서를 받기까지.</span></li>
-          <li><span class="t"><b>3</b>년 유효</span><span class="d">조합원 스튜디오 기준 유효기간입니다. 만료 전에 갱신합니다.</span></li>
-        </ul>
-      </div>
-
-      <div class="cert__marks">
-        <div class="marks__head">
-          <h3>On Site · 인증을 받으면 현장에 남는 것</h3>
-          <p>인증 여부는 인증번호와 표시물의 QR로 확인합니다.</p>
-        </div>
-        <ul class="marks__grid">
-          <li><span class="n">01</span><span class="t">인증서</span><p>인증번호와 유효기간이 적힌 증서.</p></li>
-          <li><span class="n">02</span><span class="t">도어스티커</span><p>출입문에 붙이는 인증 표시.</p></li>
-          <li><span class="n">03</span><span class="t">실내 현판</span><p>스튜디오 안에 거는 현판.</p></li>
-          <li><span class="n">04</span><span class="t">QR 진위조회</span><p>인증번호나 표시물의 QR로 조회합니다.</p><a class="tlink" href="./index.html#/verify">조회 화면 열기 <span class="arr">→</span></a></li>
-        </ul>
-      </div>
-
-      <div class="cert__notice">
-        <b>Notice</b>
-        <p>인증은 법정 위생교육이나 개설등록을 대신하지 않습니다. 조합의 교육은 「문신 시술 표준 지침」을 근거로 설계했고, 법정 기준이 확정되면 그에 맞춰 갱신합니다. 스튜디오를 소개할 때 시술 가격·후기·전후 사진은 싣지 않습니다.</p>
-      </div>
-
-      <div class="cert__cta">
-        <a class="btn btn--accent" href="./index.html">안심 스튜디오 인증 안내 <span class="arr">→</span></a>
-        <a class="btn btn--line" href="./index.html#/cert/self-check">45항목 자가진단 <span class="arr">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- ============================ MEMBERSHIP ============================ -->
-  <section class="sec sec--paper" id="membership">
+  <!-- ============================ 03 ARCHIVE ============================ -->
+  <section class="sec sec--paper" id="archive">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow"><span class="num">04</span><span>Membership</span><span class="dot"></span><span class="ko">조합원</span></p>
-          <h2 class="h2">다섯 가지 조합원,<br>하나의 기준.</h2>
+          <p class="eyebrow"><span class="num">03</span><span>Archive</span><span class="dot"></span><span class="ko">소식·자료실</span></p>
+          <h2 class="h2">조합의 소식과<br>자료실.</h2>
         </div>
-        <p class="lead">조합원은 조합의 주인입니다. 참여의 폭은 유형마다 다르고, 기준은 하나입니다.</p>
-      </div>
-
-      <ul class="mem__names">
-        <li><span class="n">01</span><span class="ko">정회원</span><span class="en">Member</span></li>
-        <li><span class="n">02</span><span class="ko">준회원</span><span class="en">Associate</span></li>
-        <li><span class="n">03</span><span class="ko">일반회원</span><span class="en">General</span></li>
-        <li><span class="n">04</span><span class="ko">스튜디오 회원</span><span class="en">Studio</span></li>
-        <li><span class="n">05</span><span class="ko">후원회원</span><span class="en">Supporter</span></li>
-      </ul>
-
-      <div class="mem__foot">
-        <a class="btn btn--ink" href="./member.html">조합원 가입 안내 <span class="arr">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ ARCHIVE ============================ -->
-  <section class="sec sec--white" id="archive">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow"><span class="num">05</span><span>Archive</span><span class="dot"></span><span class="ko">소식·아카이브</span></p>
-          <h2 class="h2">남긴 기록이<br>다음 기준이 됩니다.</h2>
-        </div>
-        <p class="lead">확인한 것만 날짜와 함께 올립니다. 아직 정리되지 않은 자료는 올리지 않습니다.</p>
+        <p class="lead">새 소식과 자료를 날짜와 함께 올립니다.</p>
       </div>
 
       <div class="arc__grid">
         <article class="post" data-reveal>
           <div class="post__top"><span class="post__date mono">2026.12.16</span><span class="post__tag">법령</span></div>
-          <h3>「문신사법」 하위법령·표준지침 설명회 자료를 확보했습니다</h3>
+          <h3>「문신사법」 설명회 자료 확인</h3>
           <p>하위법령안·표준지침·FAQ 세 가지 자료를 받아 교육과 기록 요건을 정리했습니다.</p>
         </article>
 
         <article class="post" data-reveal style="--d:80ms">
           <div class="post__top"><span class="post__date mono">2026.12.16</span><span class="post__tag">인증</span></div>
-          <h3>안심 스튜디오 인증 기준을 45항목으로 정리했습니다</h3>
-          <p>45개 항목과 85점 통과 기준을 안내로 공개했습니다. 자가진단으로 신청 전에 점수를 확인할 수 있습니다.</p>
-          <div class="post__link"><a class="tlink" href="./index.html#/cert">기준 보기 <span class="arr">→</span></a></div>
+          <h3>안심 스튜디오 인증 안내</h3>
+          <p>기준을 갖춘 스튜디오를 기록으로 남기는 조합의 자율 인증입니다. 인증 기준과 절차, QR 진위조회를 안내합니다.</p>
+          <div class="post__link"><a class="tlink" href="./index.html">인증 안내 보기 <span class="arr">→</span></a></div>
         </article>
 
         <article class="post" data-reveal style="--d:160ms">
           <div class="post__top"><span class="post__date mono">2026.12.16</span><span class="post__tag">교육</span></div>
-          <h3>위생·안전 교육 과정과 강사 양성 두 트랙을 정리했습니다</h3>
-          <p>표준 과정 수료증이 안심 스튜디오 인증의 공통 요건이고, 강사 양성은 두 트랙으로 운영합니다.</p>
+          <h3>위생·안전 교육 과정</h3>
+          <p>현장에서 바로 쓰는 위생·안전 기준을 배우는 교육 과정입니다. 과정별 시간과 내용을 안내합니다.</p>
           <div class="post__link"><a class="tlink" href="./member.html#edu">교육 과정 보기 <span class="arr">→</span></a></div>
         </article>
 
         <article class="post" data-reveal style="--d:240ms">
           <div class="post__top"><span class="post__date mono">2026.12.16</span><span class="post__tag">조합원</span></div>
-          <h3>조합원 모집 안내를 다섯 유형으로 개편했습니다</h3>
-          <p>정회원·준회원·일반회원·스튜디오 회원·후원회원의 대상과 혜택을 한자리에서 볼 수 있습니다.</p>
-          <div class="post__link"><a class="tlink" href="./member.html#types">조합원 유형 <span class="arr">→</span></a></div>
+          <h3>조합원 모집 안내</h3>
+          <p>조합의 활동을 함께할 조합원을 모집합니다. 회원 유형과 가입 절차, 혜택을 한자리에서 볼 수 있습니다.</p>
+          <div class="post__link"><a class="tlink" href="./member.html">조합원 안내 보기 <span class="arr">→</span></a></div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============================ DISCLOSURE ============================ -->
-  <section class="sec sec--paper" id="disclosure">
+  <!-- ============================ 04 MEMBERSHIP & DISCLOSURE ============================ -->
+  <section class="sec sec--white" id="join">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow"><span class="num">06</span><span>Disclosure</span><span class="dot"></span><span class="ko">경영공시·문의</span></p>
-          <h2 class="h2">정관과 법인 정보를<br>열어 둡니다.</h2>
+          <p class="eyebrow"><span class="num">04</span><span>Membership &amp; Disclosure</span><span class="dot"></span><span class="ko">함께하기·경영공시</span></p>
+          <h2 class="h2">함께할 사람을<br>기다립니다.</h2>
         </div>
-        <p class="lead">협동조합은 조합원에게 열려 있어야 합니다. 공개할 수 있는 것부터 순서대로 채우고, 채워지지 않은 칸은 숨기지 않고 그대로 적습니다.</p>
+        <p class="lead">조합은 조합원의 참여로 움직입니다. 조합원 가입 안내와 경영공시를 이곳에 두었습니다.</p>
       </div>
 
-      <div class="dis__grid">
-        <article class="dis__card">
-          <p class="card__k"><span>Charter</span><span class="idx">01</span></p>
-          <h3>정관·경영공시</h3>
-          <p>정관과 운영규정, 경영공시 자료를 공개할 자리입니다. 정관 전문은 공개 준비 중이고, 사업보고서와 결산 자료는 확정되는 대로 올립니다.</p>
-          <div class="card__foot"><span class="card__state">공개 준비 중</span></div>
-        </article>
+      <div class="join" data-reveal>
+        <div>
+          <h3>타투이스트, 스튜디오, 그리고 이 일을 함께하고 싶은 사람 누구나.</h3>
+          <p>조합원이 되면 조합의 사업과 교육, 무대를 함께 만들어 갑니다. 유형별 대상과 혜택, 가입 절차는 조합원 페이지에서 확인할 수 있습니다.</p>
+        </div>
+        <a class="btn btn--accent" href="./member.html">조합원 가입 안내 <span class="arr">→</span></a>
+      </div>
 
-        <article class="dis__card">
-          <p class="card__k"><span>Corporate Info</span><span class="idx">02</span></p>
-          <h3>법인 정보</h3>
-          <dl class="facts">
-            <div><dt>명칭</dt><dd>타투문화예술 사회적협동조합</dd></div>
-            <div><dt>형태</dt><dd>「협동조합 기본법」에 따른 사회적협동조합(비영리법인)</dd></div>
-            <div><dt>법인등록번호</dt><dd class="mono">184351-0000608</dd></div>
-            <div><dt>소재지·연락처</dt><dd>개설 준비 중</dd></div>
-          </dl>
-        </article>
+      <div class="dis" id="disclosure">
+        <p class="eyebrow"><span>Disclosure</span><span class="dot"></span><span class="ko">경영공시·문의</span></p>
+        <div class="dis__grid">
+          <article class="dis__card">
+            <p class="card__k"><span>Charter</span><span class="idx">01</span></p>
+            <h3>정관·경영공시</h3>
+            <p>정관과 운영규정, 경영공시 자료를 공개할 자리입니다. 정관 전문은 공개 준비 중이고, 사업보고서와 결산 자료는 확정되는 대로 올립니다.</p>
+            <div class="card__foot"><span class="card__state">공개 준비 중</span></div>
+          </article>
 
-        <article class="dis__card">
-          <p class="card__k"><span>Contact</span><span class="idx">03</span></p>
-          <h3>문의</h3>
-          <p>교육·인증·조합원 문의 창구를 준비하고 있습니다. 그 전까지는 자주 묻는 질문에서 먼저 확인하실 수 있습니다.</p>
-          <p>인증 여부는 인증번호나 현판·스티커의 QR로 확인하십시오.</p>
-          <div class="card__foot">
-            <a class="tlink" href="./member.html#faq">자주 묻는 질문 <span class="arr">→</span></a>
-          </div>
-        </article>
+          <article class="dis__card">
+            <p class="card__k"><span>Corporate Info</span><span class="idx">02</span></p>
+            <h3>법인 정보</h3>
+            <dl class="facts">
+              <div><dt>명칭</dt><dd>타투문화예술 사회적협동조합</dd></div>
+              <div><dt>형태</dt><dd>「협동조합 기본법」에 따른 사회적협동조합(비영리법인)</dd></div>
+              <div><dt>법인등록번호</dt><dd class="mono">184351-0000608</dd></div>
+              <div><dt>소재지·연락처</dt><dd>개설 준비 중</dd></div>
+            </dl>
+          </article>
+
+          <article class="dis__card">
+            <p class="card__k"><span>Contact</span><span class="idx">03</span></p>
+            <h3>문의</h3>
+            <p>교육·인증·조합원 문의 창구를 준비하고 있습니다. 그 전에는 자주 묻는 질문에서 먼저 확인하실 수 있습니다.</p>
+            <p>인증 여부는 인증번호나 현판·스티커의 QR로 확인할 수 있습니다.</p>
+            <div class="card__foot">
+              <a class="tlink" href="./member.html#faq">자주 묻는 질문 <span class="arr">→</span></a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -926,7 +761,7 @@ html.js [data-reveal].is-in{
 <!-- ============================ NOTICE BAR ============================ -->
 <div class="noticebar" role="region" aria-label="상시 고지">
   <div class="wrap noticebar__in">
-    <p class="noticebar__note"><b>Notice</b><span>2026 문신사법 설명회 자료 안내</span></p>
+    <p class="noticebar__note"><b>Notice</b><span>2026.12.16 「문신사법」 설명회 자료 확인</span></p>
     <p class="noticebar__links">
       <a href="./member.html#apply">개인정보처리방침</a>
       <span aria-hidden="true"></span>
@@ -943,7 +778,7 @@ html.js [data-reveal].is-in{
     <div class="foot__top">
       <div class="foot__brand">
         <img src="data:image/png;base64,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" alt="타투문화예술 사회적협동조합">
-        <p>기준을 가르치고 기록으로 남깁니다. 위생·안전 교육 · 안심 스튜디오 인증.</p>
+        <p>기준을 세우고 무대를 넓힙니다. 대회·전시 · 봉사·재능기부 · 위생·안전 교육 · 안심 스튜디오 인증.</p>
         <div class="foot__legal">
           <p><b>타투문화예술 사회적협동조합</b> · 「협동조합 기본법」에 따른 사회적협동조합(비영리법인) · 법인등록번호 184351-0000608</p>
           <p>안심 스튜디오 인증은 조합의 자율 인증이며, 정부·지방자치단체의 인증·공인이 아닙니다. 법정 개설등록을 대신하지 않습니다.</p>
@@ -954,20 +789,20 @@ html.js [data-reveal].is-in{
           <h4>Site</h4>
           <ul>
             <li><a href="#about">조합 소개</a></li>
-            <li><a href="#business">주요 사업</a></li>
-            <li><a href="#certification">안심 스튜디오</a></li>
-            <li><a href="#membership">조합원</a></li>
-            <li><a href="#archive">소식·아카이브</a></li>
-            <li><a href="#disclosure">경영공시·문의</a></li>
+            <li><a href="#culture">여는 무대</a></li>
+            <li><a href="#archive">소식·자료실</a></li>
+            <li><a href="#join">함께하기</a></li>
+            <li><a href="#disclosure">경영공시</a></li>
+            <li><a href="./index.html">안심 스튜디오</a></li>
           </ul>
         </div>
         <div>
           <h4>Pages</h4>
           <ul>
-            <li><a href="./index.html#/cert">인증 안내</a></li>
-            <li><a href="./index.html#/cert/self-check">45항목 자가진단</a></li>
-            <li><a href="./index.html#/verify">인증 확인</a></li>
+            <li><a href="./index.html">안심 스튜디오 인증 안내</a></li>
+            <li><a href="./index.html#/verify">QR 진위조회</a></li>
             <li><a href="./member.html">조합원 가입 안내</a></li>
+            <li><a href="./member.html#edu">위생·안전 교육 과정</a></li>
             <li><a href="./member.html#faq">자주 묻는 질문</a></li>
           </ul>
         </div>
