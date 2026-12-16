@@ -391,13 +391,7 @@ body.flag-focus .flag--todo{background:var(--yellow)}
   padding:9px clamp(22px,2.2vw,26px) 10px;background:var(--yellow);
 }
 .type p{font-size:14px;line-height:1.7;color:var(--graphite);margin-bottom:18px}
-.type__price{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-size:13px;line-height:1.6}
-.type__note{margin-top:9px;font-size:11.5px;line-height:1.5;color:var(--graphite);display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:2.2em}
-.type__price dl{display:grid;gap:7px;margin:0}
-.type__price .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.type__price dt{color:var(--graphite);white-space:nowrap;font-size:12.5px}
-.type__price dd{margin:0;font-family:var(--mono);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
-.type .btn{margin-top:14px;min-height:44px;font-size:14px}
+.type .btn{margin-top:auto;min-height:44px;font-size:14px}
 @media (min-width:1100px){.types{gap:18px}}
 @media (max-width:1100px){.types{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.types{grid-template-columns:1fr}.type__who{min-height:0}}
@@ -845,8 +839,6 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
 .types--5{grid-template-columns:repeat(6,1fr)}
 .types--5 .type{grid-column:span 2}
 .types--5 .type--wide{grid-column:span 3}
-.type__price .row--sum{border-top:1px dashed var(--line-2);padding-top:7px;margin-top:2px}
-.type__price .row--sum dt{color:var(--ink);font-weight:600}
 @media (max-width:1100px){
   .types--5{grid-template-columns:repeat(2,1fr)}
   .types--5 .type,.types--5 .type--wide{grid-column:span 1}
@@ -1256,13 +1248,6 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         <h3>정회원</h3>
         <p class="type__who">타투 시술자 · 조합 교육 이수자</p>
         <p>조합의 주요 운영 방향과 프로그램에 폭넓게 참여하며, 조합 활동을 중심적으로 함께하는 회원입니다.</p>
-        <div class="type__price">
-          <dl>
-            <div class="row"><dt>입회비</dt><dd>300,000원</dd></div>
-            <div class="row"><dt>월 회비</dt><dd>22,000원</dd></div>
-            <div class="row row--sum"><dt>연간 합계</dt><dd>564,000원</dd></div>
-          </dl>
-        </div>
         <a class="btn btn--primary" href="#apply" data-pick="member">정회원으로 신청</a>
       </article>
 
@@ -1271,13 +1256,6 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         <h3>준회원</h3>
         <p class="type__who">활동을 준비하거나 확장해 나가는 분</p>
         <p>조합의 교육 과정 또는 관련 프로그램에 참여하며 활동을 준비하거나 확장해 나가는 회원입니다.</p>
-        <div class="type__price">
-          <dl>
-            <div class="row"><dt>입회비</dt><dd>200,000원</dd></div>
-            <div class="row"><dt>월 회비</dt><dd>11,000원</dd></div>
-            <div class="row row--sum"><dt>연간 합계</dt><dd>332,000원</dd></div>
-          </dl>
-        </div>
         <a class="btn btn--ghost" href="#apply" data-pick="associate">준회원으로 신청</a>
       </article>
 
@@ -1286,13 +1264,6 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         <h3>일반회원</h3>
         <p class="type__who">조합의 취지와 활동에 관심 있는 분</p>
         <p>조합의 취지와 활동에 관심을 가지고 기본적인 안내와 참여 기회를 이용하는 회원입니다.</p>
-        <div class="type__price">
-          <dl>
-            <div class="row"><dt>입회비</dt><dd>100,000원</dd></div>
-            <div class="row"><dt>월 회비</dt><dd>없음</dd></div>
-            <div class="row row--sum"><dt>연간 합계</dt><dd>100,000원</dd></div>
-          </dl>
-        </div>
         <a class="btn btn--ghost" href="#apply" data-pick="general">일반회원으로 신청</a>
       </article>
 
@@ -1301,12 +1272,6 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         <h3>스튜디오 회원</h3>
         <p class="type__who">사업자로 등록된 스튜디오를 운영하는 분</p>
         <p>소속 시술자의 교육 수강료와 인증 갱신 비용을 감면받습니다. 인증 신청 시 서류 확인 절차가 간소화됩니다.</p>
-        <div class="type__price">
-          <dl>
-            <div class="row"><dt>연 회비</dt><dd>200,000원</dd></div>
-          </dl>
-          <p class="type__note"><span class="flag">예시안</span>별도 안내</p>
-        </div>
         <a class="btn btn--ghost" href="#apply" data-pick="studio">스튜디오로 신청</a>
       </article>
 
@@ -1315,12 +1280,6 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(10px)}
         <h3>후원회원</h3>
         <p class="type__who">조합의 교육·인증 사업을 후원하는 분</p>
         <p>조합의 교육·인증 사업을 후원합니다.</p>
-        <div class="type__price">
-          <dl>
-            <div class="row"><dt>후원금</dt><dd>자율 후원</dd></div>
-          </dl>
-          <p class="type__note">금액은 자유롭게 정하실 수 있습니다.</p>
-        </div>
         <a class="btn btn--ghost" href="#apply" data-pick="supporter">후원회원으로 신청</a>
       </article>
     </div>
