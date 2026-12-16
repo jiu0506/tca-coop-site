@@ -253,6 +253,12 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   .box .verdict li{grid-template-columns:60px minmax(0,1fr);gap:10px;padding:9px 0}
   .verdict .vtext{font-size:13.5px}
 }
+.verdict-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.verdict-cta .tiny{flex:1 1 240px;min-width:0}
+@media (max-width:560px){
+  .verdict-cta{gap:12px}
+  .verdict-cta .btn{width:100%}
+}
 @media (max-width:900px){
   .hero__grid{grid-template-columns:1fr;align-items:start}
   .hero__figure{order:2;margin-top:clamp(22px,4vw,34px)}
@@ -705,10 +711,8 @@ a.ladder__st:hover{background:var(--tint)}
       <a href="#/cert/self-check" data-nav="selfcheck">자가진단</a>
       <a href="#/verify/studio" data-nav="studio">스튜디오 조회</a>
       <a href="#/verify" data-nav="verify">인증 확인</a>
-      <a href="#/news" data-nav="news">소식 · 문의</a>
     </nav>
     <div class="hdr__actions">
-      <a class="btn btn--accent btn--verify" href="./member.html">조합원 모집</a>
       <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
     </div>
   </div>
@@ -721,8 +725,6 @@ a.ladder__st:hover{background:var(--tint)}
     <a href="#/cert/self-check">45항목 자가진단</a>
     <a href="#/verify">인증 확인</a>
     <a href="#/verify/studio">인증 스튜디오 조회</a>
-    <a href="#/news">소식 · 문의</a>
-    <a href="./member.html">조합원 모집</a>
   </nav>
   <a class="btn btn--primary btn--block" href="./member.html">조합원 가입</a>
 </div>
@@ -885,6 +887,10 @@ a.ladder__st:hover{background:var(--tint)}
           <li><span class="vlabel vlabel--out">불인증</span><span class="vtext">75점 미만</span></li>
         </ul>
         <p class="verdict__note">※ 실제 심사 총점 상한은 100점입니다.</p>
+      </div>
+      <div class="verdict-cta mt-s">
+        <a class="btn btn--primary" href="#/cert/self-check">내 스튜디오 자가진단하기</a>
+        <p class="tiny">45항목에 예/아니오로 답하면 예상 점수와 미비 항목을 바로 확인합니다.</p>
       </div>
     </div>
   </section>
