@@ -226,9 +226,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .numstrip .d{display:block;margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--graphite)}
 .numstrip .d b{display:block;color:var(--ink);font-weight:700;font-size:13px;letter-spacing:-.01em}
 .numstrip .d .x{display:block;margin-top:2px}
-.numstrip .code{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 3px;margin-right:4px;border:1px solid var(--line-2);border-radius:2px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1;color:var(--graphite);transform:translateY(-1px);vertical-align:0}
-.numstrip .code--f{border-color:var(--ink);color:var(--ink)}
-.numstrip .code--c{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+
 @media (max-width:760px){
   .numstrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:0}
   .numstrip li{padding:16px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--white)}
@@ -387,10 +385,7 @@ a.ladder__st:hover{background:var(--tint)}
 #stTable th:nth-child(5){width:118px}
 @media (max-width:820px){#stTable{table-layout:auto}#stTable th{width:auto !important}}
 /* 구성표 행 — 근거를 오른쪽에 */
-.q__g{font-size:11.5px;color:var(--graphite);white-space:nowrap;align-self:center;border:1px solid var(--line);border-radius:3px;padding:3px 8px;margin-left:16px}
-.q__g--f{border-color:var(--ink);color:var(--ink)}
-.q__g--c{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
-@media (max-width:900px){.q__g{display:none}}
+
 @media (max-width:820px){
   .tblwrap{overflow-x:visible}
   .tbl thead{display:none}
@@ -499,16 +494,19 @@ a.ladder__st:hover{background:var(--tint)}
 .area__head{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left;background:var(--tint)}
 .area__code{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;border:1px solid var(--line-2);border-radius:2px;padding:2px 5px;flex:none}
 .area__name{font-size:15px;font-weight:700;letter-spacing:-.01em}
-.area__meta{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--graphite);white-space:nowrap}
+.area__meta{margin-left:auto;font-family:var(--sans);font-size:11.5px;letter-spacing:.01em;color:var(--graphite);white-space:nowrap;flex:none}
 .area__body{padding:4px 0 0}
 .area[data-open="false"] .area__body{display:none}
 .q{border-top:1px solid var(--line)}
 .q__in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px}
 .q__txt{display:flex;gap:9px;align-items:baseline;font-size:14.5px;line-height:1.55}
 .q__code{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--graphite);flex:none;padding-top:2px;min-width:2.1em}
-.q__grade{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;border:1px solid var(--line-2);border-radius:2px;padding:1px 3px;flex:none;color:var(--graphite);transform:translateY(-1px)}
-.q__grade--f{border-color:var(--ink);color:var(--ink)}
-.q__grade--c{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.q__grade{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:0;line-height:1.3;border:1px solid var(--line-2);border-radius:2px;padding:2px 6px;flex:none;white-space:nowrap;color:var(--graphite)}
+.q__grade--f{border-color:var(--ink);color:var(--ink);font-weight:700}
+.q__grade--c{background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-weight:700}
+.q__body{min-width:0;flex:1 1 auto}
+.gloss li{display:flex;gap:7px;align-items:baseline}
+.gloss .q__grade{flex:none}
 .q__ref{display:block;font-size:11.5px;color:var(--graphite);margin-top:1px}
 .seg{display:flex;border:1px solid var(--line-2);border-radius:4px;overflow:hidden;flex:none;background:var(--white)}
 .seg button{min-width:52px;height:38px;font-size:13px;font-weight:600;color:var(--graphite);border-right:1px solid var(--line-2)}
@@ -527,12 +525,23 @@ a.ladder__st:hover{background:var(--tint)}
   .sc__mobile{display:block;position:sticky;bottom:calc(62px + env(safe-area-inset-bottom));z-index:40;margin:0 0 10px;border:1px solid var(--ink);background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:0 -10px 24px -16px rgba(40,39,34,.6)}
   .sc__mobile .row{display:flex;align-items:center;gap:12px;padding:10px 14px}
   .sc__mobile .n{font-family:var(--mono);font-size:1.5rem;font-weight:600;line-height:1}
-  .sc__mobile .t{font-size:12.5px;line-height:1.45}
+  .sc__mobile .t{display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.4}
+  .sc__mobile .t b{font-weight:700}
+  .sc__mobile .t > span{font-size:11.5px;color:var(--graphite);white-space:nowrap}
   .sc__mobile .bar{height:3px;background:var(--line);display:block}
   .sc__mobile .bar i{display:block;height:100%;background:var(--ink);width:0}
   .q__in{grid-template-columns:1fr;gap:9px}
   .seg{justify-self:stretch}
   .seg button{flex:1 1 0;height:40px}
+}
+@media (max-width:560px){
+  .area__head{flex-wrap:wrap;row-gap:7px;padding:13px 14px}
+  .area__name{flex:1 1 auto}
+  .area__meta{flex:1 1 100%;margin-left:0;white-space:normal;font-size:11px}
+  .q__in{padding:11px 14px}
+  .q__txt{gap:7px}
+  .q__grade{font-size:9.5px;padding:2px 5px}
+  .q__code{min-width:1.9em}
 }
 
 /* ============================================================
@@ -861,14 +870,14 @@ a.ladder__st:hover{background:var(--tint)}
 
       <h3 class="h3 mt-l">판정 기준</h3>
       <ul class="numstrip mt-s">
-        <li><span class="n">32<em>항목</em></span><span class="d"><b><span class="code code--f">F</span>법정 필수</b><span class="x">1개라도 불충족이면 <span class="nw">접수 불가</span></span></span></li>
-        <li><span class="n">11<em>항목</em></span><span class="d"><b><span class="code code--c">C</span>인증 필수</b><span class="x">100점 환산, 85점 이상</span></span></li>
-        <li><span class="n">2<em>항목</em></span><span class="d"><b><span class="code">R</span>권장</b><span class="x">가점 반영</span></span></li>
+        <li><span class="n">32<em>항목</em></span><span class="d"><b>법정 필수</b><span class="x">1개라도 불충족이면 <span class="nw">접수 불가</span></span></span></li>
+        <li><span class="n">11<em>항목</em></span><span class="d"><b>인증 필수</b><span class="x">100점 환산, 85점 이상</span></span></li>
+        <li><span class="n">2<em>항목</em></span><span class="d"><b>권장 사항</b><span class="x">가점 반영</span></span></li>
         <li><span class="n">10<em>점</em></span><span class="d"><b>가점</b><span class="x">다국어·사후관리·<span class="nw">지역사회 활동</span></span></span></li>
       </ul>
       <div class="box mt-s verdictbox">
         <ul class="verdict">
-          <li><span class="vlabel vlabel--in">인증</span><span class="vtext">F 전항목 + C 환산 85점 이상</span></li>
+          <li><span class="vlabel vlabel--in">인증</span><span class="vtext">법정 필수 전항목 + 인증 필수 환산 85점 이상</span></li>
           <li><span class="vlabel vlabel--cond">조건부</span><span class="vtext">75점 이상 85점 미만, 6개월 내 시정</span></li>
           <li><span class="vlabel vlabel--out">불인증</span><span class="vtext">75점 미만</span></li>
         </ul>
@@ -922,7 +931,7 @@ a.ladder__st:hover{background:var(--tint)}
           <tbody>
             <tr><td data-l="#" class="num">0</td><td data-l="단계" class="name">사전 자율진단</td><td data-l="내용">자가진단 45항목으로 예상 점수와 미비 항목 확인</td><td data-l="소요" class="num">즉시</td></tr>
             <tr><td data-l="#" class="num">1</td><td data-l="단계" class="name">신청 접수</td><td data-l="내용">온라인 폼 + 구비서류. 접수 단계에서 결제 없음</td><td data-l="소요" class="num">3일</td></tr>
-            <tr><td data-l="#" class="num">2</td><td data-l="단계" class="name">서류심사</td><td data-l="내용">F항목 사전 확인, 미비 시 1회 보완 요청</td><td data-l="소요" class="num">10일</td></tr>
+            <tr><td data-l="#" class="num">2</td><td data-l="단계" class="name">서류심사</td><td data-l="내용">법정 필수 항목 사전 확인, 미비 시 1회 보완 요청</td><td data-l="소요" class="num">10일</td></tr>
             <tr><td data-l="#" class="num">3</td><td data-l="단계" class="name">1차 화상심사</td><td data-l="내용">60~90분, 시설 전 구역 실시간 확인 · 서류 원본 대조</td><td data-l="소요" class="num">14일 내</td></tr>
             <tr><td data-l="#" class="num">4</td><td data-l="단계" class="name">2차 현장심사(표본)</td><td data-l="내용">신규의 50% 무작위, 예고 없이 방문. 1인샵은 사전 협의 가능</td><td data-l="소요" class="num">방문 1일</td></tr>
             <tr><td data-l="#" class="num">5</td><td data-l="단계" class="name">심의·결정</td><td data-l="내용">인증심의위원회 5인(외부 2인 포함) 서면 심의</td><td data-l="소요" class="num">7일</td></tr>
@@ -984,7 +993,7 @@ a.ladder__st:hover{background:var(--tint)}
       <div>
         <p class="eyebrow">Self-check</p>
         <h2 class="h2" style="margin-top:14px">신청 전에, 지금 점수를 확인하십시오.</h2>
-        <p class="lead">45항목에 예/아니오로 답하면 F 미충족과 C 환산 점수를 바로 계산합니다. 결과는 저장하지 않습니다.</p>
+        <p class="lead">45항목에 예/아니오로 답하면 법정 필수 미충족과 인증 필수 환산 점수를 바로 계산합니다. 결과는 저장하지 않습니다.</p>
       </div>
       <div class="btn-row">
         <a class="btn btn--primary" href="#/cert/self-check">자가진단 시작</a>
@@ -1002,7 +1011,7 @@ a.ladder__st:hover{background:var(--tint)}
     <div class="wrap">
       <p class="crumb"><a href="#/">홈</a><span>/</span><a href="#/cert">인증</a><span>/</span><span>자가진단</span></p>
       <h1 class="h1">45항목 자가진단</h1>
-      <p class="lead">F 32개는 하나라도 비면 신청할 수 없습니다. C 11개는 100점으로 환산해 85점 이상이어야 합니다. 결과는 이 브라우저 안에서만 계산되며 저장·전송하지 않습니다.</p>
+      <p class="lead">법정 필수 32개는 하나라도 비면 신청할 수 없습니다. 인증 필수 11개는 100점으로 환산해 85점 이상이어야 합니다. 결과는 이 브라우저 안에서만 계산되며 저장·전송하지 않습니다.</p>
     </div>
   </section>
 
@@ -1011,10 +1020,10 @@ a.ladder__st:hover{background:var(--tint)}
       <div class="sc">
         <div>
           <div class="box box--dash" style="margin-bottom:16px">
-            <ul class="small" style="display:grid;gap:5px">
-              <li><span class="q__grade q__grade--f mono">F</span> 법정 필수 32 — 하나라도 불충족이면 접수할 수 없습니다</li>
-              <li><span class="q__grade q__grade--c mono">C</span> 인증 필수 11 — 100점으로 환산해 85점 이상</li>
-              <li><span class="q__grade mono">R</span> 권장 2 — 점수에 반영되지 않습니다</li>
+            <ul class="small gloss" style="display:grid;gap:5px">
+              <li><span class="q__grade q__grade--f">법정 필수</span> 32 — 하나라도 불충족이면 접수할 수 없습니다</li>
+              <li><span class="q__grade q__grade--c">인증 필수</span> 11 — 100점으로 환산해 85점 이상</li>
+              <li><span class="q__grade">권장 사항</span> 2 — 점수에 반영되지 않습니다</li>
             </ul>
             <p class="tiny mt-s">모르는 항목은 <b>해당없음</b>으로 두십시오. 미충족으로 계산해 보수적으로 판정합니다.</p>
           </div>
@@ -1028,16 +1037,16 @@ a.ladder__st:hover{background:var(--tint)}
         <aside>
           <div class="sc__panel" id="scPanel">
             <div class="sc__panelTop">
-              <p class="l">C 환산 점수</p>
+              <p class="l">인증 필수 환산 점수</p>
               <p class="sc__score"><span id="scScore" class="mono">0</span><span>점</span></p>
               <div class="sc__bar"><i id="scBar"></i></div>
             </div>
             <div class="sc__panelBody">
-              <div class="sc__stat"><span>F 충족</span><b><span id="scFok">0</span> / 32</b></div>
-              <div class="sc__stat"><span>F 미충족</span><b><span id="scFno">0</span> 개</b></div>
-              <div class="sc__stat"><span>C 충족</span><b><span id="scCok">0</span> / 11</b></div>
+              <div class="sc__stat"><span>법정 필수 충족</span><b><span id="scFok">0</span> / 32</b></div>
+              <div class="sc__stat"><span>법정 필수 미충족</span><b><span id="scFno">0</span> 개</b></div>
+              <div class="sc__stat"><span>인증 필수 충족</span><b><span id="scCok">0</span> / 11</b></div>
               <div class="sc__stat"><span>답한 항목</span><b><span id="scAns">0</span> / 45</b></div>
-              <div class="sc__verdict sc__verdict--no" id="scVerdict" aria-live="polite">답변을 시작하십시오<small>F 전항목 충족 + C 85점 이상이면 인증 신청이 가능합니다.</small></div>
+              <div class="sc__verdict sc__verdict--no" id="scVerdict" aria-live="polite">답변을 시작하십시오<small>법정 필수 전항목 충족 + 인증 필수 85점 이상이면 인증 신청이 가능합니다.</small></div>
               <div class="sc__act">
                 <a class="btn btn--xs btn--ghost" href="./member.html#edu">교육 신청</a>
                 <a class="btn btn--xs btn--ghost" href="#/news">인증 상담</a>
@@ -1050,13 +1059,13 @@ a.ladder__st:hover{background:var(--tint)}
       <div class="sc__mobile" id="scMobile">
         <div class="row">
           <span class="n mono" id="scScoreM">0</span>
-          <span class="t"><b>C 환산</b> · F 미충족 <span id="scFnoM">0</span> · <span id="scVerdictM">답변 전</span></span>
+          <span class="t"><b>인증 필수 환산</b><span>법정 필수 미충족 <span id="scFnoM">0</span> · <span id="scVerdictM">답변 전</span></span></span>
           <a class="btn btn--xs btn--accent" href="#/cert/self-check" id="scTop">위로</a>
         </div>
         <span class="bar"><i id="scBarM"></i></span>
       </div>
 
-      <p class="tiny mt-m">판정 기준 — F 전항목 충족 + 총점 100점 상한에서 85점 이상 <b>인증</b> / 75점 이상 85점 미만 <b>조건부(6개월 내 시정, 상태 공개)</b> / 75점 미만 <b>불인증</b>. 이 자가진단 점수는 C 11항목 환산이며, 실제 심사에서는 R 가점(최대 10점)이 더해져 총점 100점 상한으로 판정합니다. 이 자가진단은 신청 전 참고용이며 심사 결과를 보장하지 않습니다.</p>
+      <p class="tiny mt-m">판정 기준 — 법정 필수 전항목 충족 + 총점 100점 상한에서 85점 이상 <b>인증</b> / 75점 이상 85점 미만 <b>조건부(6개월 내 시정, 상태 공개)</b> / 75점 미만 <b>불인증</b>. 이 자가진단 점수는 인증 필수 11항목 환산이며, 실제 심사에서는 권장 사항 가점(최대 10점)이 더해져 총점 100점 상한으로 판정합니다. 이 자가진단은 신청 전 참고용이며 심사 결과를 보장하지 않습니다.</p>
     </div>
   </section>
 </div>
@@ -1363,7 +1372,7 @@ const REGISTRY = [
    status:'유효', issued:'2026.12.09', expires:'2029.12.09', method:'서류+화상', member:true, note:'', sample:true},
   {no:'TCA-261204S-4', kind:'S', name:'잉크앤본 스튜디오', region:'서울특별시 강남구', scope:'서화·미용',
    status:'조건부', issued:'2026.12.04', expires:'2029.12.04', method:'서류+화상+현장(표본)', member:true,
-   note:'시정 기한 2027.06.30 — C항목 2건(스포어 테스트 기록, 소독 기록) 보완 중', sample:true},
+   note:'시정 기한 2027.06.30 — 인증 필수 항목 2건(스포어 테스트 기록, 소독 기록) 보완 중', sample:true},
   {no:'TCA-261128S-5', kind:'S', name:'블랙라인 타투', region:'경기도 성남시', scope:'서화',
    status:'유효', issued:'2026.11.28', expires:'2029.11.28', method:'서류+화상', member:false, note:'', sample:true},
   {no:'TCA-261125S-6', kind:'S', name:'오후의 침', region:'대구광역시 중구', scope:'미용',
@@ -1403,7 +1412,7 @@ const REGISTRY = [
 /* ============================================================
    ITEMS — 인증기준 45항목 (한 곳에서만 정의)
    구성표·자가진단이 같은 배열을 읽는다.
-   판정: F 법정 필수 / C 인증 필수 / R 권장
+   판정: 법정 필수 / 인증 필수 / 권장 사항
    ============================================================ */
 const AREAS = [
   {code:'A', name:'시설·구역', note:'표준지침 Ⅱ-1 p.6~14'},
@@ -1461,7 +1470,7 @@ const ITEMS = [
   {code:'G1', area:'G', g:'F', t:'면허 또는 임시개설등록을 확인한다', ref:'법 §4·§11'},
   {code:'G2', area:'G', g:'F', t:'연 1회 위생교육을 이수한다', ref:'법 §16'},
   {code:'G3', area:'G', g:'F', t:'연 1회 건강진단을 받는다', ref:'법 §17'},
-  {code:'G4', area:'G', g:'R', t:'응급처치·감염사고 대응 교육을 받는다', ref:'권장'},
+  {code:'G4', area:'G', g:'R', t:'응급처치·감염사고 대응 교육을 받는다', ref:''},
 
   {code:'H1', area:'H', g:'F', t:'등록증·면허증·안내문 4요소를 게시한다', ref:'표준지침 p.24'},
   {code:'H2', area:'H', g:'F', t:'책임보험·공제에 가입했다', ref:'법 Ⅳ장'},
@@ -1470,15 +1479,15 @@ const ITEMS = [
 
   {code:'I1', area:'I', g:'C', t:'연 1회 자체점검을 제출한다', ref:'사후관리'},
   {code:'I2', area:'I', g:'C', t:'지적사항을 기한 내 시정 보고한다', ref:'사후관리'},
-  {code:'I3', area:'I', g:'R', t:'고객 만족·불만 데이터를 관리한다', ref:'권장'}
+  {code:'I3', area:'I', g:'R', t:'고객 만족·불만 데이터를 관리한다', ref:''}
 ];
 
-const GRADE_KO = {F:'법정 필수', C:'인증 필수', R:'권장'};
+const GRADE_KO = {F:'법정 필수', C:'인증 필수', R:'권장 사항'};
 const STATUS_CLS = {'유효':'st--ok','조건부':'st--cond','정지':'st--hold','취소':'st--cancel','만료':'st--exp'};
 
 
 const NEWS = [
-  {tab:'공지', d:'12.15', t:'인증기준 45항목 v0.9 공개 — 자가진단을 먼저 써 보십시오', sub:'무엇이 바뀌었나 — 항목별 판정 구분(F/C/R)과 근거 조항을 표기했습니다. 어디서 보나 — 인증 · 자가진단 > 인증기준 45항목', s:'공지'},
+  {tab:'공지', d:'12.15', t:'인증기준 45항목 v0.9 공개 — 자가진단을 먼저 써 보십시오', sub:'무엇이 바뀌었나 — 항목별 판정 구분(법정 필수·인증 필수·권장 사항)과 근거 조항을 표기했습니다. 어디서 보나 — 인증 · 자가진단 > 인증기준 45항목', s:'공지'},
   {tab:'행사', d:'12.16', t:'「문신사법」 하위법령(안)·표준지침 설명회', sub:'보건복지부·KHEPI 주최 · ST센터 지하 1층 국제회의실 · 14:00~17:00 · 사전 신청 없이 13:00부터 현장 명부', s:'정부 일정'},
   {tab:'공지', d:'12.11', t:'조합원 모집 페이지 공개 — 신청 단계에서 결제하지 않습니다', sub:'무엇이 바뀌었나 — 가입 절차 3단계와 유형별 연회비를 게시했습니다. 어디서 보나 — 조합원 > 가입 신청', s:'공지'},
   {tab:'보도', d:'12.09', t:'1인샵 92.4% — 기준은 낮추는 것이 아니라 지킬 수 있게 설계해야 합니다', sub:'2026.12.9 국회 정책토론회 발표 자료 요지', s:'보도'},
@@ -1574,9 +1583,10 @@ function renderInstructors(){
 function itemLine(it){
   return '<div class="q"><div class="q__in"><div class="q__txt">' +
     '<span class="q__code mono">' + esc(it.code) + '</span>' +
-    '<span><span class="q__grade q__grade--' + it.g.toLowerCase() + '">' + it.g + '</span> ' + esc(it.t) +
-      '<span class="q__ref">' + esc(it.ref || '') + '</span></span>' +
-  '</div><span class="q__g q__g--' + it.g.toLowerCase() + '">' + GRADE_KO[it.g] + '</span></div></div>';
+    '<span class="q__grade q__grade--' + it.g.toLowerCase() + '">' + GRADE_KO[it.g] + '</span>' +
+    '<span class="q__body">' + esc(it.t) +
+      (it.ref ? '<span class="q__ref">' + esc(it.ref) + '</span>' : '') + '</span>' +
+  '</div></div></div>';
 }
 
 function renderStandardAreas(){
@@ -1589,7 +1599,7 @@ function renderStandardAreas(){
       '<button class="area__head" type="button" data-acc aria-expanded="' + (idx === 0) + '">' +
         '<span class="area__code">' + a.code + '</span>' +
         '<span class="area__name">' + esc(a.name) + '</span>' +
-        '<span class="area__meta">' + its.length + '항목 · F ' + f + (c ? ' / C ' + c : '') + (r ? ' / R ' + r : '') + '</span>' +
+        '<span class="area__meta">' + its.length + '항목 · 법정 필수 ' + f + (c ? ' / 인증 필수 ' + c : '') + (r ? ' / 권장 사항 ' + r : '') + '</span>' +
       '</button>' +
       '<div class="area__body">' + its.map(itemLine).join('') + '</div>' +
     '</div>';
@@ -1616,8 +1626,9 @@ function renderScAreas(){
         '<div class="q" data-code="' + it.code + '" data-state="' + (sc[it.code] || '') + '">' +
           '<div class="q__in">' +
             '<div class="q__txt"><span class="q__code mono">' + esc(it.code) + '</span>' +
-              '<span><span class="q__grade q__grade--' + it.g.toLowerCase() + '">' + it.g + '</span> ' + esc(it.t) +
-              '<span class="q__ref">' + GRADE_KO[it.g] + (it.ref ? ' · ' + esc(it.ref) : '') + '</span></span>' +
+              '<span class="q__grade q__grade--' + it.g.toLowerCase() + '">' + GRADE_KO[it.g] + '</span>' +
+              '<span class="q__body">' + esc(it.t) +
+              (it.ref ? '<span class="q__ref">' + esc(it.ref) + '</span>' : '') + '</span>' +
             '</div>' +
             '<div class="seg" role="group" aria-label="' + esc(it.code) + ' 판정">' +
               '<button type="button" data-code="' + it.code + '" data-v="y" aria-pressed="' + (sc[it.code] === 'y') + '">예</button>' +
@@ -1642,12 +1653,12 @@ function scStats(){
 }
 
 function scVerdict(s){
-  if (s.ans === 0) return {cls: 'sc__verdict--no', t: '답변 전', d: 'F 전항목 충족 + C 85점 이상이면 인증 신청이 가능합니다.'};
-  if (s.fNo > 0) return {cls: 'sc__verdict--no', t: '필수 항목 미충족 ' + s.fNo + '개', d: 'F 항목은 하나라도 비면 접수할 수 없습니다. 미충족 항목부터 보완하십시오.'};
-  if (s.score >= 85) return {cls: 'sc__verdict--ok', t: '인증 신청 가능', d: 'F 전항목 충족 · C 환산 ' + s.score + '점. 조회 결과가 아니라 참고용입니다.'};
-  if (s.score >= 75) return {cls: 'sc__verdict--cond', t: '조건부 예상', d: 'C 환산 ' + s.score + '점. 6개월 내 시정하면 조건부 인증이 가능합니다.'};
-  if (s.ans < 12) return {cls: 'sc__verdict--no', t: '답변이 더 필요합니다', d: 'C 항목 11개를 모두 답해야 점수가 확정됩니다.'};
-  return {cls: 'sc__verdict--no', t: '교육부터 시작하십시오', d: 'C 환산 ' + s.score + '점. 표준 6시간 교육과 자가진단 실습을 권합니다.'};
+  if (s.ans === 0) return {cls: 'sc__verdict--no', t: '답변 전', d: '법정 필수 전항목 충족 + 인증 필수 85점 이상이면 인증 신청이 가능합니다.'};
+  if (s.fNo > 0) return {cls: 'sc__verdict--no', t: '법정 필수 미충족 ' + s.fNo + '개', d: '법정 필수 항목은 하나라도 비면 접수할 수 없습니다. 미충족 항목부터 보완하십시오.'};
+  if (s.score >= 85) return {cls: 'sc__verdict--ok', t: '인증 신청 가능', d: '법정 필수 전항목 충족 · 인증 필수 환산 ' + s.score + '점. 조회 결과가 아니라 참고용입니다.'};
+  if (s.score >= 75) return {cls: 'sc__verdict--cond', t: '조건부 예상', d: '인증 필수 환산 ' + s.score + '점. 6개월 내 시정하면 조건부 인증이 가능합니다.'};
+  if (s.ans < 12) return {cls: 'sc__verdict--no', t: '답변이 더 필요합니다', d: '인증 필수 항목 11개를 모두 답해야 점수가 확정됩니다.'};
+  return {cls: 'sc__verdict--no', t: '교육부터 시작하십시오', d: '인증 필수 환산 ' + s.score + '점. 표준 6시간 교육과 자가진단 실습을 권합니다.'};
 }
 
 function updateScoreboard(){
