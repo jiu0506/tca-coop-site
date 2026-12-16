@@ -700,15 +700,14 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#/" data-nav="home">홈</a>
-      <a href="#/about" data-nav="about">조합 소개</a>
-      <a href="#/edu" data-nav="edu"><span class="nw">위생·안전</span> 교육</a>
-      <a href="#/cert" data-nav="cert">인증 · 자가진단</a>
-      <a href="#/member" data-nav="member">조합원</a>
-      <a href="#/resources" data-nav="resources">자료실</a>
+      <a href="#/cert" data-nav="cert">인증 안내</a>
+      <a href="#/cert/self-check" data-nav="selfcheck">자가진단</a>
+      <a href="#/verify/studio" data-nav="studio">스튜디오 조회</a>
+      <a href="#/verify" data-nav="verify">인증 확인</a>
       <a href="#/news" data-nav="news">소식 · 문의</a>
     </nav>
     <div class="hdr__actions">
-      <a class="btn btn--accent btn--verify" href="#/verify">인증 확인</a>
+      <a class="btn btn--accent btn--verify" href="./member.html">조합원 모집</a>
       <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
     </div>
   </div>
@@ -717,23 +716,19 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
 <div class="mnav" id="mnav">
   <nav aria-label="모바일 메뉴">
     <a href="#/">홈</a>
-    <a href="#/about">조합 소개</a>
-    <a href="#/edu"><span class="nw">위생·안전</span> 교육</a>
-    <a href="#/cert">인증 · 자가진단</a>
+    <a href="#/cert">인증 안내</a>
     <a href="#/cert/self-check">45항목 자가진단</a>
     <a href="#/verify">인증 확인</a>
     <a href="#/verify/studio">인증 스튜디오 조회</a>
-    <a href="#/member">조합원</a>
-    <a href="#/resources">자료실</a>
-    <a href="./chart.html">전자차트 시안</a>
     <a href="#/news">소식 · 문의</a>
+    <a href="./member.html">조합원 모집</a>
   </nav>
-  <a class="btn btn--primary btn--block" href="#/member/join">조합원 가입</a>
+  <a class="btn btn--primary btn--block" href="./member.html#apply">조합원 가입</a>
 </div>
 
 <div class="mobilebar">
   <a class="btn btn--accent" href="#/verify">인증 확인</a>
-  <a class="btn btn--primary" href="#/member/join">조합원 가입</a>
+  <a class="btn btn--primary" href="./member.html#apply">조합원 가입</a>
 </div>
 
 <main id="main">
@@ -756,7 +751,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
           </p>
           <div class="btn-row hero__cta">
             <a class="btn btn--light" href="#/verify/studio">인증 스튜디오 확인</a>
-            <a class="btn btn--ghost-light" href="#/edu">교육 과정 보기</a>
+            <a class="btn btn--ghost-light" href="./member.html#edu">교육 과정 보기</a>
           </div>
           <div class="hero__meta">
             <span class="dday"><b id="dday">D—</b> 「문신사법」 시행까지</span>
@@ -803,7 +798,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
           <p>45항목 기준, 45일 절차, 수수료와 감면. 인증을 받으려면 무엇부터 갖춰야 하는지.</p>
           <span class="route__go">인증 안내 <span class="arrow">→</span></span>
         </a>
-        <a class="card route" href="#/edu" data-num="02">
+        <a class="card route" href="./member.html#edu" data-num="02">
           <p class="route__who">For Learners</p>
           <h3>교육생 · 지망생</h3>
           <p>기본 4시간에서 표준 6시간까지. <span class="nw">위생·안전</span> 교육은 인증의 입구입니다.</p>
@@ -815,7 +810,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
           <p>현판의 QR을 찍거나 인증번호를 넣으면 지금 유효한 인증인지 확인할 수 있습니다.</p>
           <span class="route__go">인증 확인 <span class="arrow">→</span></span>
         </a>
-        <a class="card route" href="#/resources" data-num="04">
+        <a class="card route" href="./member.html#resources" data-num="04">
           <p class="route__who">For Authorities</p>
           <h3>지자체 · 기관</h3>
           <p>기준 요약, 인증 스튜디오 명단, 교육 협조 요청 서식. 보건소에 보내는 자료.</p>
@@ -918,7 +913,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
           <p class="eyebrow">Schedule</p>
           <h2 class="h2">이번 달 일정</h2>
         </div>
-        <a class="btn btn--ghost btn--sm" href="#/edu">교육 일정 전체</a>
+        <a class="btn btn--ghost btn--sm" href="./member.html#edu">교육 일정 전체</a>
       </div>
       <ul class="agenda mt-m">
         <li>
@@ -957,26 +952,6 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
     </div>
   </section>
 
-  <!-- 8. 자료실 최신 -->
-  <section class="sec">
-    <div class="wrap">
-      <div class="shead__row">
-        <div class="shead">
-          <p class="eyebrow">Resources</p>
-          <h2 class="h2">자료실 최신</h2>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="#/resources">자료실 전체</a>
-      </div>
-      <ul class="reslist mt-m">
-        <li><span class="cat">웹앱</span><a class="t" href="./chart.html">전자차트 시안 — 고객 정보 1회 입력 → 동의서·기록지 4종, 애플펜슬 서명 (아이패드)</a><span class="d">12.15</span></li>
-        <li><span class="cat">법령</span><a class="t" href="#/resources">「문신사법」(법률 제21070호) 주요 조문 — §11 등록 · §16 교육 · §18 위생 · §24 광고 금지</a><span class="d">12.15</span></li>
-        <li><span class="cat">지침</span><a class="t" href="#/resources">「문신 시술 표준 지침」(2026. 7. · 47쪽) 요약과 서식 제1~4호</a><span class="d">12.15</span></li>
-        <li><span class="cat">카드뉴스</span><a class="t" href="#/resources">SOCIAL GUIDE 02 · 소독과 멸균 (7장)</a><span class="d">12.14</span></li>
-        <li><span class="cat">공시</span><a class="t" href="#/resources">경영공시 4항목 — 정관·규약 / 사업결산보고서 / 총회·이사회 활동 / 사업결과보고서</a><span class="d">12.11</span></li>
-      </ul>
-    </div>
-  </section>
-
   <!-- 9. 가입 CTA -->
   <section class="sec cta">
     <div class="wrap cta__in">
@@ -986,271 +961,12 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
         <p class="lead">교육을 듣는 것으로 시작해도 됩니다. 조합원이 되면 인증 수수료가 달라지고, 심사 일정에서 우선합니다.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn--primary" href="#/member">조합원 가입</a>
-        <a class="btn btn--ghost" href="#/edu">교육 신청</a>
+        <a class="btn btn--primary" href="./member.html#apply">조합원 가입</a>
+        <a class="btn btn--ghost" href="./member.html#edu">교육 신청</a>
       </div>
     </div>
     <div class="wrap">
       <p class="cta__notice">고지 — ① 조합 인증은 자율 인증이며 「문신사법」에 따른 면허·개설등록과 별개이고 정부·지방자치단체의 인증·공인이 아닙니다. ② 사회적협동조합으로 비영리·무배당이며 출자금은 원금을 보장하지 않습니다. ③ 발급물은 수료증·이수증·임명장·인증서이며 국가 자격증이 아닙니다. ④ 특정 스튜디오를 추천하거나 시술을 알선하지 않습니다.</p>
-    </div>
-  </section>
-</div>
-
-<!-- ============================================================
-     PAGE · 조합 소개
-     ============================================================ -->
-<div class="page" id="page-about" data-page="about">
-  <section class="pageband">
-    <div class="wrap">
-      <p class="crumb"><a href="#/">홈</a><span>/</span><span>조합 소개</span></p>
-      <h1 class="h1">조합 소개</h1>
-      <p class="lead">스튜디오를 등록해 주는 곳이 아니라, 스튜디오가 스스로 기준을 지킬 수 있도록 가르치고 확인하는 곳입니다.</p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="grid grid--aside">
-        <div>
-          <p class="eyebrow">Who We Are</p>
-          <h2 class="h2 mt-s">무엇을 하는 단체인가</h2>
-          <div class="body measure mt-s">
-            <p>타투문화예술 사회적협동조합은 「협동조합 기본법」에 따른 <b>사회적협동조합</b>입니다. 비영리법인이며, 잉여금을 조합원에게 배당하지 않습니다. 노동조합이 아닙니다.</p>
-            <p>2027년 10월 29일 「문신사법」이 시행되면 모든 스튜디오에 시설·위생·기록 기준이 요구됩니다. 조합은 그 기준을 <b>먼저 가르치고</b>, 기준을 충족한 스튜디오를 <b>확인해 공개</b>하는 일을 합니다.</p>
-            <p>인증은 법정 등록을 대신하지 않습니다. 조합은 법이 요구하는 최소선 위에 한 겹을 더 얹은 자율 기준을 운영하고, 그 사실을 누구나 조회할 수 있게 합니다.</p>
-          </div>
-
-          <h3 class="h3 mt-l">세 겹의 규율, 그중 맨 위 한 겹</h3>
-          <div class="tblwrap mt-s">
-            <table class="tbl">
-              <thead><tr><th>층</th><th>무엇을 정하나</th><th>누가 하나</th><th>조합의 태도</th></tr></thead>
-              <tbody>
-                <tr><td data-l="층" class="num">1층</td><td data-l="무엇을" class="name">법정 개설등록</td><td data-l="누가">시·군·구청장</td><td data-l="태도">대체하지 않음 — 확인만</td></tr>
-                <tr><td data-l="층" class="num">2층</td><td data-l="무엇을" class="name">법정 위생교육·건강진단</td><td data-l="누가">지정 교육기관</td><td data-l="태도">지정을 목표로 준비</td></tr>
-                <tr><td data-l="층" class="num">3층</td><td data-l="무엇을" class="name">조합 자율 인증</td><td data-l="누가">조합</td><td data-l="태도"><b>여기가 우리 자리</b></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="tiny mt-s">조합은 1층을 대신하지 않습니다. 인증 신청 시 개설등록증은 <b>확인</b>만 합니다.</p>
-
-          <h3 class="h3 mt-l">사업 개요</h3>
-          <div class="grid grid--2 mt-s">
-            <a class="card" href="#/edu"><h3><span class="nw">위생·안전</span> 교육</h3><p>기본 4시간 · 표준 6시간 · 강사 양성 16시간. 교육이 사업의 입구입니다.</p><span class="card__link">교육 과정 <span class="arrow">→</span></span></a>
-            <a class="card" href="#/cert"><h3>인증</h3><p>45항목 · 45일 · 3년. 기준을 충족한 스튜디오를 확인해 공개합니다.</p><span class="card__link">인증 안내 <span class="arrow">→</span></span></a>
-          </div>
-        </div>
-
-        <aside class="stack">
-          <div class="box box--dash">
-            <p class="box__t"><span class="tag">NOT</span> 하지 않는 일</p>
-            <ul class="dontlist small">
-              <li>등록·면허 대행</li>
-              <li>시술 품질·가격 보증</li>
-              <li>시술 알선·광고</li>
-              <li>수수료에 따른 심사 조정</li>
-            </ul>
-          </div>
-          <div class="box">
-            <p class="box__t">법인 정보</p>
-            <dl class="kv" style="grid-template-columns:1fr;border-top:0;margin-top:0">
-              <div><dt>법인명</dt><dd>타투문화예술 사회적협동조합</dd></div>
-              <div><dt>법인등록번호</dt><dd><span class="flag flag--todo">확인 필요</span></dd></div>
-              <div><dt>대표자</dt><dd><span class="flag flag--todo">확인 필요</span></dd></div>
-              <div><dt>소재지</dt><dd><span class="flag flag--todo">확인 필요</span></dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 임원 · 정관 · 공시 -->
-  <section class="sec sec--white">
-    <div class="wrap">
-      <div class="shead">
-        <p class="eyebrow">Disclosure</p>
-        <h2 class="h2">임원 · 정관 · 경영공시</h2>
-        <p class="lead">법인으로서의 실체는 문서로 확인됩니다. 세 문서는 같은 파일을 가리킵니다.</p>
-      </div>
-      <div class="grid grid--3 mt-m">
-        <div class="doc">
-          <p class="doc__n">01 / 임원 · 조직</p>
-          <h3>누가 책임지는가</h3>
-          <p>이사장·이사·감사의 성명, 역할, 임기를 게재합니다. 임기 기본값 2026.12.11–2029.12.10.</p>
-          <p class="tiny mt-s"><span class="flag flag--todo">개인정보 게재 동의 후 공개</span></p>
-          <div class="doc__ft"><a class="btn btn--xs btn--ghost" href="#/news">문의</a></div>
-        </div>
-        <div class="doc">
-          <p class="doc__n">02 / 정관</p>
-          <h3>사업 범위가 적힌 문서</h3>
-          <p>정관에 “타투 스튜디오 <span class="nw">위생·안전</span> 교육 및 인증”이 명시되어 있어야 합니다. 없으면 총회 안건으로 올립니다.</p>
-          <p class="tiny mt-s"><span class="flag flag--todo">최신 인가본 PDF 확인 필요</span></p>
-          <div class="doc__ft"><button class="btn btn--xs btn--primary" type="button" data-doc-open="charter">정관 요약 보기</button><a class="btn btn--xs btn--ghost" href="#/resources">자료실에서 보기</a></div>
-        </div>
-        <div class="doc">
-          <p class="doc__n">03 / 경영공시</p>
-          <h3>법정 4항목</h3>
-          <p>정관·규약 / 사업결산보고서 / 총회·이사회 활동상황 / 사업결과보고서. 회계연도 종료 후 4개월 이내, 총회 의결을 거쳐 coop.go.kr에 게재합니다.</p>
-          <div class="doc__ft"><a class="btn btn--xs btn--ghost" href="#/resources">공시 안내</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 인증 강사 명부 -->
-  <section class="sec">
-    <div class="wrap">
-      <div class="shead">
-        <p class="eyebrow">Instructors</p>
-        <h2 class="h2">인증 강사 명부</h2>
-        <p class="lead">조합 인증 강사는 조합이 위촉한 강사이며, 국가 자격이 아닙니다. 증서 번호로 진위를 확인할 수 있습니다.</p>
-      </div>
-      <div class="tabs mt-m" role="tablist" aria-label="강사 트랙">
-        <button role="tab" aria-selected="true" data-itrack="IH" id="tab-ih">위생·보건 강사 <span class="mono" id="cnt-ih"></span></button>
-        <button role="tab" aria-selected="false" data-itrack="IT" id="tab-it">기술 강사 <span class="mono" id="cnt-it"></span></button>
-      </div>
-      <div class="grid grid--3 mt-m" id="instructorList"><!-- REGISTRY에서 자동 생성 --></div>
-      <p class="tiny mt-s">표시된 명부는 <b>연동 시연용 예시 데이터</b>입니다. 실제 위촉 후 레지스트리에 한 줄씩 추가하면 이 화면이 자동으로 갱신됩니다.</p>
-    </div>
-  </section>
-</div>
-
-<!-- ============================================================
-     PAGE · 위생·안전 교육
-     ============================================================ -->
-<div class="page" id="page-edu" data-page="edu">
-  <section class="pageband">
-    <div class="wrap">
-      <p class="crumb"><a href="#/">홈</a><span>/</span><span><span class="nw">위생·안전</span> 교육</span></p>
-      <h1 class="h1"><span class="nw">위생·안전</span> 교육</h1>
-      <p class="lead">2027년 10월 이전에, 「문신 시술 표준 지침」을 근거로 설계한 위생·안전 교육을 먼저 가르칩니다. 지금은 조합 자율 교육이며 법정 위생교육이 아니고, 법정 기준이 확정되면 그에 맞춰 업데이트합니다.</p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="grid grid--3">
-        <div class="card">
-          <p class="card__label"><span class="k">BASIC</span><span class="ko">기본형</span></p>
-          <h3>기본 4시간</h3>
-          <p>체험·입문용. 시설·감염관리·이용자 안전을 축약하고 필기 10문항.</p>
-          <p class="mono mt-s" style="font-size:13px">조합원 5만 / 비조합원 10만 <span class="flag">예시안</span></p>
-          <span class="card__link">이런 분께 — 처음 준비하는 1인샵</span>
-        </div>
-        <div class="card" style="border-color:var(--ink)">
-          <p class="card__label"><span class="k">STANDARD</span><span class="ko">표준형 · 인증 요건</span></p>
-          <h3>표준 6시간</h3>
-          <p>M0~M7 전체. 수료증 발급, <span class="nw">위생·안전</span> 인증 신청의 공통 요건입니다.</p>
-          <p class="mono mt-s" style="font-size:13px">조합원 5만 / 비조합원 10만 <span class="flag">예시안</span></p>
-          <span class="card__link">이런 분께 — 인증을 신청하려는 스튜디오</span>
-        </div>
-        <div class="card">
-          <p class="card__label"><span class="k">EXTENDED</span><span class="ko">확장형</span></p>
-          <h3>확장 8시간</h3>
-          <p>표준 + 모의 심사. 인증 신청 직전에 자가진단을 함께 돌립니다.</p>
-          <p class="mono mt-s" style="font-size:13px">조합원 7만 / 비조합원 12만 <span class="flag">예시안</span></p>
-          <span class="card__link">이런 분께 — 심사 전 점검이 필요한 곳</span>
-        </div>
-      </div>
-      <p class="tiny mt-s">수강료는 총회 확정 전까지 <b>예시안</b>입니다. 신청 단계에서 결제하지 않습니다.</p>
-    </div>
-  </section>
-
-  <section class="sec sec--white">
-    <div class="wrap">
-      <div class="shead">
-        <p class="eyebrow">Curriculum</p>
-        <h2 class="h2">표준 6시간 — 모듈</h2>
-        <p class="lead">법정 위생교육이 확정되면 시간만 늘리는 구조로 설계했습니다. 모듈은 추가되고, 내용은 바뀌지 않습니다.</p>
-      </div>
-      <div class="tblwrap mt-m">
-        <table class="tbl">
-          <thead><tr><th>모듈</th><th>시간</th><th>내용</th><th>근거</th></tr></thead>
-          <tbody>
-            <tr><td data-l="모듈" class="name">M0 오리엔테이션</td><td data-l="시간" class="num">20분</td><td data-l="내용">문신사법 시행 일정, 법정 의무 10가지, 조합 인증 체계</td><td data-l="근거" class="tiny">법 §11·16~23</td></tr>
-            <tr><td data-l="모듈" class="name">M1 시설·구역</td><td data-l="시간" class="num">40분</td><td data-l="내용">구획, 파티션 허용 범위, 비흡수성 재질, 시술대 1.5m, 손세척대 분리</td><td data-l="근거" class="tiny">표준지침 Ⅱ</td></tr>
-            <tr><td data-l="모듈" class="name">M2 감염관리</td><td data-l="시간" class="num">70분</td><td data-l="내용">손위생 6단계, 장갑·가운, 분리보관, 1회용 바늘, 오토클레이브·스포어 테스트</td><td data-l="근거" class="tiny">법 §18①1·2</td></tr>
-            <tr><td data-l="모듈" class="name">M3 색소·약품</td><td data-l="시간" class="num">40분</td><td data-l="내용">인증 제품, 1회용 컵·잔여 폐기, 개봉일·6개월, 일반의약품 고시, 로트 기록</td><td data-l="근거" class="tiny">법 §18①3·5</td></tr>
-            <tr><td data-l="모듈" class="name">M4 폐기물</td><td data-l="시간" class="num">30분</td><td data-l="내용">날카로운 물건 전용 용기, 분류·배출, 위탁처리 증빙</td><td data-l="근거" class="tiny">법 §18①4</td></tr>
-            <tr><td data-l="모듈" class="name">M5 이용자 안전</td><td data-l="시간" class="num">60분</td><td data-l="내용">연령 확인(제3호), 건강상태 확인(제4호 13문진), 서면동의(제1호), 다국어 설명, 사후관리·응급 이송</td><td data-l="근거" class="tiny">표준지침 p.24~31</td></tr>
-            <tr><td data-l="모듈" class="name">M6 기록·개인정보</td><td data-l="시간" class="num">40분</td><td data-l="내용">기록지(제2호) 3블록 작성 실습, 5년 보존, 동의서 보관·파기, 시술자 관리기록 5항목</td><td data-l="근거" class="tiny">법 §18①7</td></tr>
-            <tr><td data-l="모듈" class="name">M7 실습·평가</td><td data-l="시간" class="num">60분</td><td data-l="내용">45항목 자가진단 실습, 필기 20문항(70점 합격)</td><td data-l="근거" class="tiny">조합</td></tr>
-          </tbody>
-          <tfoot>
-            <tr><td class="name">합계 — 8개 모듈</td><td data-l="시간" class="num"><b>360분 = 6시간 0분</b></td><td data-l="내용">20 + 40 + 70 + 40 + 30 + 60 + 40 + 60</td><td data-l="근거"></td></tr>
-          </tfoot>
-        </table>
-      </div>
-      <div class="box mt-m">
-        <p class="box__t">이수 판정과 발급물</p>
-        <ul class="dontlist small">
-          <li>판정 — 출석 100% + 필기 70점 이상. 미달 시 1회 무료 재시험.</li>
-          <li>발급물 — 수료증(A4) + 디지털 이수증(QR) + 이수 기록 등록.</li>
-          <li>수료증 번호 <span class="mono">TCA-YYMMDDC-n</span> · 유효 2년 · 갱신은 2시간 보수교육 <span class="flag">예시안</span>.</li>
-          <li>정원 20명(실습 15명) · 월 1회 정기 + 단체 요청 시 수시.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="shead">
-        <p class="eyebrow">Instructor Training</p>
-        <h2 class="h2">강사 양성 16시간 — 2트랙</h2>
-        <p class="lead">이론은 위생·보건 강사가, 실습은 기술 강사가 맡습니다. 한 사람이 두 트랙을 모두 갖추면 복수 인증이 가능합니다.</p>
-      </div>
-      <div class="grid grid--2 mt-m">
-        <div class="box">
-          <p class="box__t"><span class="tag">공통</span> 10시간</p>
-          <ul class="dontlist small">
-            <li>C1 기준의 이해 4h — 조문별 의무, 45항목 판정 기준</li>
-            <li>C2 교수법 4h — 표준 강의안, 판정 연습</li>
-            <li>C3 시범강의 2h — 20분 시연 + 동료 피드백</li>
-          </ul>
-        </div>
-        <div class="box">
-          <p class="box__t"><span class="tag">트랙</span> 6시간</p>
-          <ul class="dontlist small">
-            <li><b>위생·보건</b> A1 감염관리 심화 4h + A2 판정 자문 실습 2h</li>
-            <li><b>기술</b> B1 실습 지도 4h + B2 실기 평가 2h</li>
-            <li>수수료 조합원 20만 / 비조합원 40만 <span class="flag">예시안</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="box box--yellow mt-m">
-        <p class="box__t">명칭 주의</p>
-        <p class="small" style="color:rgba(40,39,34,.86)">강사 증서는 조합의 <b>위촉장</b>이며 자격증이 아닙니다. “자격증”, “자격 취득”, “민간자격”이라는 표현은 쓰지 않습니다. 개인이 가진 간호사 등 면허는 본인 이력으로만 병기합니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec--white">
-    <div class="wrap">
-      <div class="shead">
-        <p class="eyebrow">Certificate</p>
-        <h2 class="h2">수료증과 진위확인</h2>
-        <p class="lead">수료증은 국가 자격증이 아닙니다. 수료 사실을 확인해야 하는 기관은 번호로 조회하시면 됩니다.</p>
-      </div>
-      <div class="grid grid--2 mt-m">
-        <div class="box">
-          <p class="box__t">수료증에 적히는 것</p>
-          <ul class="dontlist small">
-            <li>과정명 · 이수 시간 · 수료일</li>
-            <li>번호 <span class="mono">TCA-YYMMDDC-n</span> · 유효 2년</li>
-            <li>QR — <span class="mono">/v/{번호}</span>로 연결</li>
-            <li>조회 화면에는 <b>이름을 마스킹</b>해 표시 (김○우)</li>
-          </ul>
-        </div>
-        <div class="box box--dash">
-          <p class="box__t">기관 담당자용 1줄</p>
-          <p class="small">“수료 사실을 확인해야 하는 기관은 <span class="mono">tca.kr/v/{번호}</span>로 조회하십시오. 표시된 상태만 확인됩니다.”</p>
-          <div class="btn-row mt-s">
-            <a class="btn btn--ghost btn--sm" href="#/v/TCA-261214C-1">수료증 예시 확인</a>
-            <a class="btn btn--ghost btn--sm" href="#/verify">번호 입력</a>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 </div>
@@ -1261,8 +977,8 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
 <div class="page" id="page-cert" data-page="cert">
   <section class="pageband">
     <div class="wrap">
-      <p class="crumb"><a href="#/">홈</a><span>/</span><span>인증 · 자가진단</span></p>
-      <h1 class="h1">인증 · 자가진단</h1>
+      <p class="crumb"><a href="#/">홈</a><span>/</span><span>인증 안내</span></p>
+      <h1 class="h1">인증 안내</h1>
       <p class="lead">정식 명칭은 ‘타투문화예술 사회적협동조합 <span class="nw">안심 스튜디오</span> 인증’입니다. 45개 항목을 확인받은 스튜디오를 뜻하며, 기준을 먼저 읽고 자가진단으로 현재 위치를 확인하십시오.</p>
     </div>
   </section>
@@ -1274,13 +990,13 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
         <p class="tiny">교육이 인증의 입구이고, 인증이 다시 교육의 근거가 됩니다.</p>
       </div>
       <div class="ladder mt-s">
-        <a class="ladder__st" href="#/edu">
+        <a class="ladder__st" href="./member.html#edu">
           <p class="ladder__n">STAGE 1</p>
           <p class="ladder__t">위생·안전 교육</p>
           <p class="ladder__s">4h / 6h · 수료증</p>
           <p class="ladder__d">인증 신청의 공통 요건입니다. 표준 6시간 수료증이 기준.</p>
         </a>
-        <a class="ladder__st" href="#/about">
+        <a class="ladder__st" href="./member.html#instructors">
           <p class="ladder__n">STAGE 2</p>
           <p class="ladder__t">조합 인증 강사</p>
           <p class="ladder__s">16h · 2트랙</p>
@@ -1512,7 +1228,7 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
               <div class="sc__stat"><span>답한 항목</span><b><span id="scAns">0</span> / 45</b></div>
               <div class="sc__verdict sc__verdict--no" id="scVerdict" aria-live="polite">답변을 시작하십시오<small>F 전항목 충족 + C 85점 이상이면 인증 신청이 가능합니다.</small></div>
               <div class="sc__act">
-                <a class="btn btn--xs btn--ghost" href="#/edu">교육 신청</a>
+                <a class="btn btn--xs btn--ghost" href="./member.html#edu">교육 신청</a>
                 <a class="btn btn--xs btn--ghost" href="#/news">인증 상담</a>
               </div>
             </div>
@@ -1709,246 +1425,6 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
 </div>
 
 <!-- ============================================================
-     PAGE · 조합원
-     ============================================================ -->
-<div class="page" id="page-member" data-page="member">
-  <section class="pageband">
-    <div class="wrap">
-      <p class="crumb"><a href="#/">홈</a><span>/</span><span>조합원</span></p>
-      <h1 class="h1">조합원</h1>
-      <p class="lead">기준을 함께 지킬 사람을 찾습니다. 교육을 듣는 것으로 시작해도 되고, 조합원이 되면 인증 수수료와 심사 일정에서 차이가 생깁니다.</p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="grid grid--aside">
-        <div>
-          <p class="eyebrow">Membership</p>
-          <h2 class="h2 mt-s">한눈에</h2>
-          <div class="tblwrap mt-m">
-            <table class="tbl">
-              <thead><tr><th>구분</th><th>출자</th><th>연회비</th><th>인증 수수료</th></tr></thead>
-              <tbody>
-                <tr><td data-l="구분" class="name">개인 조합원</td><td data-l="출자" class="num">1좌 10,000원</td><td data-l="연회비" class="num">50,000원</td><td data-l="인증 수수료" class="num">35만원</td></tr>
-                <tr><td data-l="구분" class="name">스튜디오 조합원</td><td data-l="출자" class="num">1좌 10,000원</td><td data-l="연회비" class="num">200,000원</td><td data-l="인증 수수료" class="num">35만원</td></tr>
-                <tr><td data-l="구분" class="name">예비 조합원</td><td data-l="출자" class="num">1좌 10,000원</td><td data-l="연회비" class="num">30,000원</td><td data-l="인증 수수료" class="num">—</td></tr>
-                <tr><td data-l="구분" class="name">후원 조합원</td><td data-l="출자" class="num">1좌 10,000원</td><td data-l="연회비" class="num">50,000원</td><td data-l="인증 수수료" class="num">—</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="tiny mt-s">출자 1좌 금액은 모든 유형에 같습니다(「협동조합 기본법」 §86②). 유형 간 차이는 <b>연회비와 후원금</b>으로만 둡니다. 금액은 총회 확정 전 <b>예시안</b>입니다. <span class="flag">예시안</span></p>
-
-          <div class="grid grid--2 mt-m">
-            <div class="box">
-              <p class="box__t">출자금은 돌려받고, 회비는 돌려받지 않습니다</p>
-              <p class="small">출자금은 탈퇴 시 정관이 정한 절차와 시기에 따라 환급됩니다. 연회비는 그 해의 운영비로 쓰이므로 반환되지 않습니다. 잉여금은 배당하지 않습니다.</p>
-            </div>
-            <div class="box">
-              <p class="box__t">1인 1표</p>
-              <p class="small">조합원의 의결권은 출자 좌수와 무관하게 1인 1표입니다. 총회 공고는 14일 전에 게시합니다.</p>
-            </div>
-          </div>
-        </div>
-
-        <aside class="stack">
-          <div class="box box--yellow">
-            <p class="box__t">지금 가입하면 달라지는 것</p>
-            <ul class="dontlist small" style="color:rgba(40,39,34,.86)">
-              <li>교육 수강료 조합원가</li>
-              <li>인증 수수료 35만 / 55만 차액</li>
-              <li>심사 일정 우선 배정</li>
-              <li>조회 명부에 조합원 표시</li>
-            </ul>
-          </div>
-          <div class="box">
-            <p class="box__t">가입 3단계</p>
-            <ul class="small">
-              <li>1. 신청서 작성 — 신청 단계에서 결제 없음</li>
-              <li>2. 확인 연락 — 사무국에서 영업일 3~5일 이내 연락 <span class="flag">예시안</span></li>
-              <li>3. 출자금·연회비 납부 → 조합원증 발급</li>
-            </ul>
-            <a class="btn btn--primary btn--block mt-s" href="#/member/join">가입 신청</a>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec--white">
-    <div class="wrap">
-      <div class="shead">
-        <p class="eyebrow">혜택</p>
-        <h2 class="h2">무엇이 달라지나</h2>
-        <p class="lead">할인보다 순서와 기록에서 차이를 만듭니다.</p>
-      </div>
-      <div class="grid grid--3 mt-m">
-        <div class="card">
-          <p class="card__label"><span class="k">01</span><span class="ko">교육</span></p>
-          <h3>수강료 조합원가</h3>
-          <p>표준 6시간 기준 10만원 → 5만원. 재수강·보수교육은 별도 감면.</p>
-        </div>
-        <div class="card">
-          <p class="card__label"><span class="k">02</span><span class="ko">인증</span></p>
-          <h3>심사 수수료 차액</h3>
-          <p>신규 55만원 → 35만원. 갱신도 조합원가가 적용됩니다.</p>
-        </div>
-        <div class="card">
-          <p class="card__label"><span class="k">03</span><span class="ko">기록</span></p>
-          <h3>명부에 조합원 표시</h3>
-          <p>조회 표에 조합원 여부가 표시됩니다. 조합원이라는 사실은 사실 정보입니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="box">
-        <p class="box__t">기존 회원모집 페이지와의 관계</p>
-        <p class="small measure">회원모집 페이지는 이미 별도 시안으로 제작되어 있습니다. 홈페이지에서는 그 본문을 <b>/member</b>로 그대로 옮기고, 헤더·푸터만 사이트 공통으로 교체하며, FAQ는 <a class="link-u" href="#/news">소식·문의</a>로 분리합니다. 지금 단계에서는 두 파일을 나란히 열어 비교할 수 있게 두었습니다.</p>
-        <div class="btn-row mt-s">
-          <a class="btn btn--ghost btn--sm" href="./member.html">회원모집 페이지 시안 열기</a>
-          <a class="btn btn--ghost btn--sm" href="#/member/join">가입 신청 화면</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ============================================================
-     PAGE · 가입 신청
-     ============================================================ -->
-<div class="page" id="page-join" data-page="member">
-  <section class="pageband">
-    <div class="wrap">
-      <p class="crumb"><a href="#/">홈</a><span>/</span><a href="#/member">조합원</a><span>/</span><span>가입 신청</span></p>
-      <h1 class="h1">가입 신청</h1>
-      <p class="lead">신청 단계에서 결제하지 않습니다. 접수 후 사무국이 영업일 3~5일 이내에 연락드립니다. <span class="flag">예시안</span></p>
-    </div>
-  </section>
-  <section class="sec sec--tight">
-    <div class="wrap" style="max-width:720px">
-      <form class="vform" id="joinForm" autocomplete="off">
-        <div class="grid grid--2" style="gap:14px">
-          <label class="stack" style="gap:6px"><span class="vform__label" style="margin:0">이름</span><input type="text" required placeholder="성명" style="height:48px;border:1px solid var(--line-2);border-radius:var(--r);padding:0 12px;background:var(--paper)"></label>
-          <label class="stack" style="gap:6px"><span class="vform__label" style="margin:0">연락처</span><input type="text" required placeholder="010-0000-0000" style="height:48px;border:1px solid var(--line-2);border-radius:var(--r);padding:0 12px;background:var(--paper)"></label>
-        </div>
-        <label class="stack mt-s" style="gap:6px"><span class="vform__label" style="margin:0">이메일</span><input type="text" placeholder="name@example.com" style="height:48px;border:1px solid var(--line-2);border-radius:var(--r);padding:0 12px;background:var(--paper)"></label>
-        <label class="stack mt-s" style="gap:6px"><span class="vform__label" style="margin:0">조합원 유형</span>
-          <select class="js-select"><option>개인 조합원</option><option>스튜디오 조합원</option><option>예비 조합원</option><option>후원 조합원</option></select>
-        </label>
-        <div class="box box--dash mt-m">
-          <label class="consent">
-            <input type="checkbox" id="joinAgree" required>
-            <span class="tiny"><b>개인정보 수집·이용에 동의합니다.</b> 수집 항목 — 이름, 연락처, 이메일. 목적 — 가입 확인과 안내. 보유 기간 — 가입 철회 시까지. 동의하지 않으면 신청할 수 없습니다. <span class="flag">예시안</span></span><span class="tiny" style="display:block;margin-top:5px"><button class="doclink" type="button" data-doc-open="privacy">개인정보처리방침 보기</button> · <button class="doclink" type="button" data-doc-open="charter">정관 요약 보기</button></span>
-          </label>
-        </div>
-        <button class="btn btn--primary btn--block mt-m" type="submit">신청하기 (결제 없음)</button>
-        <p class="tiny mt-s" id="joinResult" aria-live="polite"></p>
-      </form>
-      <p class="tiny mt-m"><div class="box box--dash mt-m">
-        <p class="box__t">승인과 납부 <span class="flag">예시안</span></p>
-        <ul class="dontlist small">
-          <li><b>승인 기준</b> — 정관의 목적과 사업에 동의 · 결격사유 없음 · 사무국 서류 확인 후 이사장 승인</li>
-          <li><b>심사 기간</b> — 영업일 3~5일 이내에 결과를 문자로 알려 드립니다.</li>
-          <li><b>납부</b> — 승인 안내를 받은 뒤 조합 법인 계좌로 계좌이체합니다. 신청 단계에서는 결제가 없습니다.</li>
-          <li>계좌·납입 기한은 승인 안내 문자에 함께 적어 보냅니다. <span class="flag flag--todo">계좌·기한 확인</span></li>
-        </ul>
-      </div>
-      <p class="tiny mt-m">이 화면은 시안입니다. 실제 접수는 폼 백엔드와 개인정보처리방침 확정 후 열립니다.</p></p>
-    </div>
-  </section>
-</div>
-
-<!-- ============================================================
-     PAGE · 자료실
-     ============================================================ -->
-<div class="page" id="page-resources" data-page="resources">
-  <section class="pageband">
-    <div class="wrap">
-      <p class="crumb"><a href="#/">홈</a><span>/</span><span>자료실</span></p>
-      <h1 class="h1">자료실</h1>
-      <p class="lead">법령·지침·서식·카드뉴스·정관·경영공시를 한곳에 모읍니다. 각 항목은 상세보기와 내려받기를 따로 둡니다.</p>
-    </div>
-  </section>
-
-  <section class="sec sec--tight">
-    <div class="wrap">
-      <div class="pillrow" id="resFilter">
-        <button class="pill is-on" data-cat="all" type="button">전체</button>
-        <button class="pill" data-cat="법령" type="button">법령·고시</button>
-        <button class="pill" data-cat="지침" type="button">표준지침</button>
-        <button class="pill" data-cat="서식" type="button">서식</button>
-        <button class="pill" data-cat="카드뉴스" type="button">카드뉴스</button>
-        <button class="pill" data-cat="규정" type="button">정관·규정</button>
-        <button class="pill" data-cat="공시" type="button">경영공시</button>
-      </div>
-      <ul class="reslist mt-m" id="resList"><!-- DOCS에서 자동 생성 --></ul>
-      <p class="tiny mt-s" id="resCount"></p>
-    </div>
-  </section>
-
-  <section class="sec sec--white">
-    <div class="wrap">
-      <div class="shead">
-        <p class="eyebrow">Cardnews</p>
-        <h2 class="h2">카드뉴스 5종 42장</h2>
-        <p class="lead">인스타그램에 올린 것과 같은 이미지를 보관합니다. 각 편에는 근거 조항과 지침 쪽수를 붙입니다.</p>
-      </div>
-      <div class="grid grid--3 mt-m">
-        <div class="doc"><p class="doc__n">SOCIAL CHECK 01</p><h3>타투잉크</h3><p>7장 · 염료 성분·인증 제품·개봉일 관리</p><div class="doc__ft"><span class="tag">7장</span></div></div>
-        <div class="doc"><p class="doc__n">SOCIAL CHECK 02</p><h3>타투와 MRI</h3><p>7장 · 시술 후 MRI 촬영 시 알아야 할 것</p><div class="doc__ft"><span class="tag">7장</span></div></div>
-        <div class="doc"><p class="doc__n">SOCIAL GUIDE 01</p><h3>기본 기록 관리</h3><p>7장 · 동의서·기록지·보존 5년</p><div class="doc__ft"><span class="tag">7장</span></div></div>
-        <div class="doc"><p class="doc__n">SOCIAL GUIDE 02</p><h3>소독과 멸균</h3><p>7장 · 소독/멸균/미처리 분리보관</p><div class="doc__ft"><span class="tag">7장</span></div></div>
-        <div class="doc"><p class="doc__n">SOCIAL UPDATE 01</p><h3>문신사법 확정사항</h3><p>9장 · 시행일·등록·교육·건강진단</p><div class="doc__ft"><span class="tag">9장</span></div></div>
-        <div class="doc" style="background:var(--tint)"><p class="doc__n">고지</p><h3>카드뉴스 공통 고지</h3><p>“이 카드뉴스는 일반 안내이며 법률 자문이 아닙니다. 최종 기준은 법령·고시 원문을 확인하십시오.”</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="grid grid--2">
-        <div>
-          <p class="eyebrow">Legal Forms</p>
-          <h2 class="h2 mt-s" style="font-size:clamp(1.3rem,2.4vw,1.8rem)">표준지침 법정 서식 제1~4호</h2>
-          <p class="small mt-s">법정 서식이므로 조합이 새로 만들지 않고 그대로 출력·배포합니다. 조합이 얹는 것은 다국어판, 전자서명 웹폼, 자가진단 연결 세 가지입니다.</p>
-          <div class="tblwrap mt-m">
-            <table class="tbl">
-              <thead><tr><th>서식</th><th>명칭</th><th>쪽</th></tr></thead>
-              <tbody>
-                <tr><td data-l="서식" class="name">제1호</td><td data-l="명칭">문신행위 동의서</td><td data-l="쪽" class="num">p.26</td></tr>
-                <tr><td data-l="서식" class="name">제2호</td><td data-l="명칭">문신행위 기록지</td><td data-l="쪽" class="num">p.27</td></tr>
-                <tr><td data-l="서식" class="name">제3호</td><td data-l="명칭">미성년자 문신행위 동의서</td><td data-l="쪽" class="num">p.29</td></tr>
-                <tr><td data-l="서식" class="name">제4호</td><td data-l="명칭">이용자 건강상태 확인서</td><td data-l="쪽" class="num">p.31</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div>
-          <p class="eyebrow">Disclosure</p>
-          <h2 class="h2 mt-s" style="font-size:clamp(1.3rem,2.4vw,1.8rem)">경영공시 4항목</h2>
-          <p class="small mt-s">모든 사회적협동조합이 대상입니다. 회계연도 종료 후 4개월 이내, 총회 의결을 거쳐 coop.go.kr에 게재합니다. 홈페이지와 공시 자료는 <b>같은 파일</b>을 가리킵니다.</p>
-          <div class="tblwrap mt-m">
-            <table class="tbl">
-              <thead><tr><th>#</th><th>항목</th><th>제출</th></tr></thead>
-              <tbody>
-                <tr><td data-l="#" class="num">①</td><td data-l="항목" class="name">정관·규약</td><td data-l="제출" class="tiny">확인 필요</td></tr>
-                <tr><td data-l="#" class="num">②</td><td data-l="항목" class="name">사업결산보고서</td><td data-l="제출" class="tiny">확인 필요</td></tr>
-                <tr><td data-l="#" class="num">③</td><td data-l="항목" class="name">총회·이사회 활동상황</td><td data-l="제출" class="tiny">확인 필요</td></tr>
-                <tr><td data-l="#" class="num">④</td><td data-l="항목" class="name">사업결과보고서</td><td data-l="제출" class="tiny">확인 필요</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="tiny mt-s">게재 위치 — 협동조합 홈페이지(coop.go.kr). <span class="flag flag--todo">법인 등록 후 링크</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ============================================================
      PAGE · 소식 · 문의
      ============================================================ -->
 <div class="page" id="page-news" data-page="news">
@@ -2013,12 +1489,11 @@ body.flag-focus .flagtoggle .sw::after{transform:translateX(9px);background:#fff
       <div class="foot__col">
         <h2>바로가기</h2>
         <ul>
-          <li><a href="#/about">조합 소개 · 정관</a></li>
+          <li><a href="./member.html#about">조합 소개 · 정관</a></li>
           <li><a href="#/cert">인증기준 45항목</a></li>
           <li><a href="#/cert/self-check">자가진단</a></li>
-          <li><a href="#/edu"><span class="nw">위생·안전</span> 교육</a></li>
-          <li><a href="#/resources">자료실 · 경영공시</a></li>
-          <li><a href="./chart.html">전자차트 시안 (웹앱)</a></li>
+          <li><a href="./member.html#edu"><span class="nw">위생·안전</span> 교육</a></li>
+          <li><a href="./member.html#resources">자료실 · 경영공시</a></li>
         </ul>
       </div>
       <div class="foot__col">
@@ -2197,33 +1672,6 @@ const ITEMS = [
 const GRADE_KO = {F:'법정 필수', C:'인증 필수', R:'권장'};
 const STATUS_CLS = {'유효':'st--ok','조건부':'st--cond','정지':'st--hold','취소':'st--cancel','만료':'st--exp'};
 
-/* 자료실 */
-const DOCS = [
-  {cat:'법령', t:'「문신사법」(법률 제21070호) 주요 조문 — §11 등록 · §16 교육 · §17 건강진단 · §18 위생 · §24 광고 금지', d:'2026.12.15'},
-  {cat:'법령', t:'「자격기본법」 §17·§39 요지 — 민간자격 등록 의무와 생명·건강·안전 분야 제한', d:'2026.12.15'},
-  {cat:'법령', t:'「협동조합 기본법」 §86②·§93 요지 — 출자 1좌 균일, 주 사업 40%', d:'2026.12.15'},
-  {cat:'지침', t:'「문신 시술 표준 지침」(보건복지부, 2026. 7. · 47쪽) 원문 PDF', d:'2026.12.15'},
-  {cat:'지침', t:'표준지침 요약 1장 — 4부 구성 · 서식 4종 · 기록 5년', d:'2026.12.15'},
-  {cat:'지침', t:'12.16 하위법령(안)·표준지침 설명회 자료 (배포 후 링크)', d:'2026.12.16'},
-  {cat:'서식', t:'제1호 문신행위 동의서 (p.26)', d:'2026.07.31'},
-  {cat:'서식', t:'제2호 문신행위 기록지 (p.27)', d:'2026.07.31'},
-  {cat:'서식', t:'제3호 미성년자 문신행위 동의서 + 첨부 3종 (p.29)', d:'2026.07.31'},
-  {cat:'서식', t:'제4호 이용자 건강상태 확인서 13문진 (p.31)', d:'2026.07.31'},
-  {cat:'서식', t:'조합 서식 12종 — 신청서·평가표·심사보고서·이의신청서 등', d:'2026.12.15'},
-  {cat:'카드뉴스', t:'SOCIAL CHECK 01 · 타투잉크 (7장)', d:'2026.12.13'},
-  {cat:'카드뉴스', t:'SOCIAL CHECK 02 · 타투와 MRI (7장)', d:'2026.12.13'},
-  {cat:'카드뉴스', t:'SOCIAL GUIDE 01 · 기본 기록 관리 (7장)', d:'2026.12.14'},
-  {cat:'카드뉴스', t:'SOCIAL GUIDE 02 · 소독과 멸균 (7장)', d:'2026.12.14'},
-  {cat:'카드뉴스', t:'SOCIAL UPDATE 01 · 문신사법 확정사항 (9장)', d:'2026.12.13'},
-  {cat:'규정', t:'인증 운영규정 v0.9 — 심사·사후관리·이의 절차', d:'2026.12.15'},
-  {cat:'규정', t:'마크 사용 규정 — 인증 사실 안내에만 사용, 도안 변경 금지', d:'2026.12.15'},
-  {cat:'규정', t:'정관 요약 — 명칭·목적·사업·자격·출자·총회 (전문 PDF 연결 예정)', d:'2026.12.15', open:'charter'},
-  {cat:'규정', t:'개인정보처리방침 — 수집 항목·보유 기간·제3자 제공', d:'2026.12.15', open:'privacy'},
-  {cat:'공시', t:'① 정관·규약', d:'2026.12.11'},
-  {cat:'공시', t:'② 사업결산보고서 (회계연도 종료 후 4개월 내)', d:'2026.12.11'},
-  {cat:'공시', t:'③ 총회·이사회 활동상황', d:'2026.12.11'},
-  {cat:'공시', t:'④ 사업결과보고서', d:'2026.12.11'}
-];
 
 const NEWS = [
   {tab:'공지', d:'12.15', t:'인증기준 45항목 v0.9 공개 — 자가진단을 먼저 써 보십시오', sub:'무엇이 바뀌었나 — 항목별 판정 구분(F/C/R)과 근거 조항을 표기했습니다. 어디서 보나 — 인증 · 자가진단 > 인증기준 45항목', s:'공지'},
@@ -2556,27 +2004,8 @@ function findEntry(input){
 }
 
 /* ============================================================
-   자료실 · 소식 · FAQ
+   소식 · FAQ
    ============================================================ */
-let resCat = 'all';
-function renderRes(){
-  const el = $('#resList');
-  if (!el) return;
-  const rows = DOCS.filter(d => resCat === 'all' || d.cat === resCat);
-  el.innerHTML = rows.map(d =>
-    '<li><span class="cat">' + esc(d.cat) + '</span>' +
-      (d.open ? '<button class="t doclink" type="button" data-doc-open="' + d.open + '">' + esc(d.t) + '</button>'
-              : '<a class="t" href="#/resources">' + esc(d.t) + '</a>') +
-      '<span class="acts">' +
-      (d.open ? '<button type="button" class="btn btn--xs btn--primary" data-doc-open="' + d.open + '">열람</button>' : '') +
-      '<button type="button" class="btn btn--xs btn--ghost" data-doc="상세보기">상세</button>' +
-      '<button type="button" class="btn btn--xs btn--ghost" data-doc="내려받기">받기</button></span>' +
-      '<span class="d">' + esc(d.d) + '</span></li>'
-  ).join('') || '<li><span class="t small">해당 분류의 자료가 없습니다.</span></li>';
-  const c = $('#resCount');
-  if (c) c.textContent = '총 ' + rows.length + '건 · 분류 ' + (resCat === 'all' ? '전체' : resCat);
-}
-
 let newsTab = '공지';
 function renderNews(){
   const el = $('#newsList');
@@ -2605,17 +2034,21 @@ function renderFaq(){
    ============================================================ */
 const TITLES = {
   home: '타투문화예술 사회적협동조합',
-  about: '조합 소개 · 타투문화예술 사회적협동조합',
-  edu: '위생·안전 교육 · 타투문화예술 사회적협동조합',
-  cert: '인증 · 자가진단 · 타투문화예술 사회적협동조합',
+  cert: '인증 안내 · 타투문화예술 사회적협동조합',
   selfcheck: '45항목 자가진단 · 타투문화예술 사회적협동조합',
   verify: '인증 확인 · 타투문화예술 사회적협동조합',
   studio: '인증 스튜디오 조회 · 타투문화예술 사회적협동조합',
   vresult: '인증 확인 결과 · 타투문화예술 사회적협동조합',
-  member: '조합원 · 타투문화예술 사회적협동조합',
-  join: '가입 신청 · 타투문화예술 사회적협동조합',
-  resources: '자료실 · 타투문화예술 사회적협동조합',
   news: '소식 · 문의 · 타투문화예술 사회적협동조합'
+};
+
+/* 조합 소개·위생·안전 교육·조합원·자료실은 member.html로 옮겼습니다. 예전 주소는 그곳으로 보냅니다. */
+const MEMBER_REDIRECT = {
+  '/about': '#about',
+  '/edu': '#edu',
+  '/member': '',
+  '/member/join': '#apply',
+  '/resources': '#resources'
 };
 
 function showPage(id, nav){
@@ -2637,12 +2070,14 @@ function route(){
   path = path.replace(/\/+$/, '') || '/';
 
   if (path === '/' || path === '') { showPage('home', 'home'); return; }
-  if (path === '/about') { showPage('about', 'about'); return; }
-  if (path === '/edu') { showPage('edu', 'edu'); return; }
+  if (Object.prototype.hasOwnProperty.call(MEMBER_REDIRECT, path)) {
+    location.replace('./member.html' + MEMBER_REDIRECT[path]);
+    return;
+  }
   if (path === '/cert') { showPage('cert', 'cert'); return; }
-  if (path === '/cert/self-check') { showPage('selfcheck', 'cert'); return; }
+  if (path === '/cert/self-check') { showPage('selfcheck', 'selfcheck'); return; }
   if (path === '/verify') { showPage('verify', 'verify'); return; }
-  if (path === '/verify/studio') { showPage('studio', 'verify'); return; }
+  if (path === '/verify/studio') { showPage('studio', 'studio'); return; }
   if (path.indexOf('/v/') === 0) {
     const no = decodeURIComponent(path.slice(3));
     const entry = findEntry(no);
@@ -2650,9 +2085,6 @@ function route(){
     showPage('vresult', 'verify');
     return;
   }
-  if (path === '/member') { showPage('member', 'member'); return; }
-  if (path === '/member/join') { showPage('join', 'member'); return; }
-  if (path === '/resources') { showPage('resources', 'resources'); return; }
   if (path === '/news') { showPage('news', 'news'); return; }
   showPage('home', 'home');
 }
@@ -2692,7 +2124,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHero(); renderLatest(); renderInstructors();
   renderStandardAreas(); renderScAreas(); updateScoreboard();
   fillSido(); renderStudioTable();
-  renderRes(); renderNews(); renderFaq();
+  renderNews(); renderFaq();
   route();
   updateHeader();
 
@@ -2810,31 +2242,14 @@ document.addEventListener('DOMContentLoaded', () => {
     toast('시연 항목을 지웠습니다');
   });
 
-  /* 자료실 · 소식 */
-  $('#resList').addEventListener('click', e => {
-    const b = e.target.closest('[data-doc]');
-    if (!b) return;
-    e.preventDefault();
-    toast(b.dataset.doc + ' — 시안입니다. 실제 파일은 자료실 오픈 후 연결됩니다.');
-  });
-  $$('#resFilter .pill').forEach(p => p.addEventListener('click', () => {
-    resCat = p.dataset.cat;
-    $$('#resFilter .pill').forEach(x => x.classList.toggle('is-on', x === p));
-    renderRes();
-  }));
+  /* 소식 */
   $$('[data-newstab]').forEach(b => b.addEventListener('click', () => {
     newsTab = b.dataset.newstab;
     $$('[data-newstab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
     renderNews();
   }));
 
-  /* 가입 · 문의 폼 (시안) */
-  $('#joinForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const no = 'TCA-JOIN-' + String(Date.now()).slice(-5);
-    $('#joinResult').innerHTML = '접수되었습니다. 접수번호 <b class="mono">' + no + '</b> · 사무국이 영업일 3~5일 이내에 연락드립니다. (시안 — 실제 접수 아님)';
-    toast('가입 신청 접수 (시안)');
-  });
+  /* 문의 폼 (시안) */
   $('#askForm').addEventListener('submit', e => {
     e.preventDefault();
     const no = 'TCA-Q-' + String(Date.now()).slice(-5);
@@ -2868,7 +2283,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <li>위생·안전 교육 — 기본 4시간 · 표준 6시간 · 조합 인증 강사 양성 16시간</li>
         <li>안심 스튜디오 인증 — 45항목 자율 인증과 사후관리</li>
         <li>조사·연구와 간행물 발간, 기준서·표준지침 보급</li>
-        <li>자가진단·전자차트 등 기록 도구의 보급</li>
+        <li>자가진단 등 기록 도구의 보급</li>
         <li>협동조합 간 협력과 공공기관·지방자치단체 협력사업</li>
       </ul>
 
