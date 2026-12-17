@@ -226,6 +226,9 @@ main{padding:24px 18px 140px}
 .rec-sec>.rhead h3{font-size:13px;font-weight:700}
 .rec-sec>.rhead .cnt{margin-left:auto;font-size:10px;color:var(--muted);letter-spacing:.04em}
 .rgnote{font-size:10.5px;color:var(--muted);padding:5px 0 0 13px}
+.mednone{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mednone__k{font-weight:700;color:var(--ink);letter-spacing:.02em}
+.mednone .medtoggle{margin-left:auto;padding:3px 8px;font-size:10.5px}
 .items{display:grid;gap:7px;margin-top:8px}
 .item{border:1px solid var(--line);border-left:2px solid var(--ink);padding:8px 12px 9px;background:#fff}
 .item-h{display:flex;align-items:center;gap:8px;margin-bottom:3px}
@@ -536,14 +539,55 @@ main{padding:24px 18px 140px}
   html[lang="en"] #doc-health .f{padding:.95mm 0 .8mm}
 
   /* 3쪽 사후관리 — 읽기 편하게 */
-  #doc-aftercare .body{font-size:7.5pt;line-height:1.5}
-  #doc-aftercare .sub{font-size:8.4pt;margin:2.2mm 0 .7mm}
+  #doc-aftercare .body{font-size:7.5pt;line-height:1.45}
+  #doc-aftercare .sub{font-size:8.4pt;margin:1.9mm 0 .6mm}
+  html[lang="en"] #doc-aftercare .body{font-size:7.4pt;line-height:1.42}
+  html[lang="en"] #doc-aftercare .sub{margin:1.6mm 0 .5mm}
+  html[lang="en"] #doc-record .mednone{padding:.3mm 0 0 3mm;font-size:5.9pt}
+  html[lang="en"] #doc-record .f>label{font-size:5.1pt}
+  html[lang="en"] #doc-record .f input{font-size:6.9pt}
+  html[lang="en"] #doc-record .rhead--med h3{font-size:7.4pt}
+  html[lang="en"] #doc-consent .minorlist li{line-height:1.22}
   #doc-aftercare .sec{margin:2.9mm 0 .9mm}
   #doc-aftercare .sec h3{font-size:10pt}
   #doc-aftercare .note{font-size:7.6pt;line-height:1.55;padding:2.4mm 2.8mm;margin:2.4mm 0 3mm}
   #doc-aftercare .dh h2{font-size:17pt}
   #doc-aftercare .note{font-size:7.4pt}
   #doc-aftercare .pfoot{margin-top:3mm}
+
+  /* 2쪽 동의서 — 미성년자 안내와 보호자 서명이 한 장에 들어오도록 */
+  #doc-consent .sec{margin-top:1.5mm!important}
+  #doc-consent .sec--minor{margin-top:1.5mm!important}
+  #doc-consent .minorlist li{margin:0;line-height:1.26}
+  #doc-consent .sigslot{width:33mm}
+  #doc-consent .ck{padding:.36mm 0}
+  #doc-consent .note{padding:1.6mm 2.2mm;margin:1.6mm 0 2mm}
+
+  /* 4쪽 기록지 — 바늘·잉크 칸이 늘어도 한 장에 */
+  #doc-record .dh{padding-bottom:1.2mm}
+  #doc-record .dh h2{font-size:14.5pt;margin:.7mm 0 .6mm}
+  #doc-record .dh img{height:6mm}
+  #doc-record .items{gap:.6mm}
+  #doc-record .f>label{font-size:5.2pt}
+  #doc-record .item-g .f input{font-size:7.2pt}
+  #doc-record .rhead--med h3{font-size:7.6pt}
+  #doc-record .sigblock{margin-top:1.6mm;padding-top:1.2mm}
+  #doc-record .body{margin-top:1.5mm!important;font-size:6.6pt}
+  #doc-record .rec-sec>.rhead{padding-bottom:.4mm;margin-bottom:.1mm}
+  #doc-record .item-g--needle{grid-template-columns:repeat(6,1fr)}
+  #doc-record .item{padding:.3mm 2mm .25mm}
+  #doc-record .item-h{margin-bottom:.1mm}
+  #doc-record .item-g .f{padding:.34mm 0 .24mm}
+  #doc-record .meditem .item-h{display:none}
+  #doc-record .meditem{padding:.25mm 2mm .2mm}
+  #doc-record .rec-sec{margin-top:1.2mm}
+  #doc-record .rh-head{padding:.2mm 0 0}
+  #doc-record .rec-health textarea{min-height:4.5mm}
+  #doc-record .rhead--med{margin-top:1.2mm!important}
+  #doc-record .medtoggle{display:none}
+  #doc-record .mednone{padding:.7mm 0 .2mm 3mm}
+  #doc-record .roundnote{display:none}
+  #doc-record .pfoot{margin-top:.4mm;padding-top:.4mm}
 }
 </style>
 </head>
@@ -792,6 +836,7 @@ const UI = {
   signArtist:{ko:'시술자',en:'Artist',zh:'施术者'},
   signDirector:{ko:'대표자',en:'Representative',zh:'代表者'},
   signUserChk:{ko:'이용자 확인',en:'Client check',zh:'使用者确认'},
+  signGuardian:{ko:'보호자',en:'Guardian',zh:'监护人'},
   signSeal:{ko:'(서명 또는 인)',en:'(signature or seal)',zh:'（签名或盖章）'},
   stat:{ko:'문진 {a}/13 · 동의 {b}/6 · 서명 {c}/7',en:'Form {a}/13 · Consent {b}/6 · Sign {c}/7',zh:'问卷 {a}/13 · 同意 {b}/6 · 签名 {c}/7'},
   penScroll:{ko:'스크롤',en:'Scroll',zh:'滚动'},
@@ -1040,7 +1085,7 @@ const DOC2 = {
      b:[{ko:'필수항목: 성명, 생년월일, 연락처, 건강 관련 정보, 서명',en:'Required: name, date of birth, contact number, health information, signature',zh:'必填项目：姓名、出生日期、联系电话、健康相关信息、签名'},
         {ko:'선택항목: 주소, 인스타그램 계정, 이메일',en:'Optional: address, Instagram handle, email',zh:'可选项目：地址、Instagram 账号、电子邮箱'}]},
     {h:{ko:'3. 개인정보의 보유 및 이용 기간',en:'3. Retention period',zh:'3. 个人信息的保存及使用期限'},
-     b:[{ko:'보유기간: 관련 법령(「문신사법」 등)에서 정한 시술기록 및 동의서 보관기간 동안 안전하게 보관됩니다.',en:'Retention: kept safely for the period set by related laws (the Tattoo Artist Act etc.) for procedure records and consents.',zh:'保存期限：在相关法令（《纹身师法》等）规定的施术记录及同意书保存期间内安全保管。'},
+     b:[{ko:'보유기간: 시술기록지와 동의서는 5년간 보관합니다(리터치 포함, 회차별 시술일부터 기산). 기간이 지나면 파기합니다.',en:'Retention: procedure records and consents are kept for five years (retouches included; counted from each session date) and destroyed afterwards.',zh:'保存期限：施术记录表与同意书保存五年（含补色，按每次施术日起算），期满后销毁。'},
         {ko:'파기절차: 보유기간이 경과하거나 수집·이용 목적이 달성된 후에는 복구할 수 없는 방법으로 즉시 파기합니다.',en:'Disposal: once the period ends or the purpose is met, the information is destroyed immediately in a way that cannot be recovered.',zh:'销毁程序：保存期限届满或收集·使用目的达成后，以无法恢复的方法立即销毁。'}]},
     {h:{ko:'4. 동의 거부 권리 및 불이익 안내',en:'4. Right to refuse and its consequences',zh:'4. 拒绝同意的权利及不利后果'},
      b:[{ko:'귀하는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있습니다. 단, 필수항목 수집에 동의하지 않으실 경우 본인 확인 및 안전한 시술 진행이 어려워 서비스 이용이 제한될 수 있습니다.',en:'You may refuse consent. However, without consent to the required items, identity verification and a safe procedure become difficult and use of the service may be limited.',zh:'您有权拒绝个人信息收集·使用的同意。但若不同意必填项目的收集，将难以进行本人确认及安全施术，服务使用可能受到限制。'}]}
@@ -1068,9 +1113,13 @@ const DOC2 = {
     {ko:'타투시술 전후 이용자가 준수하여야 할 유의사항에 대하여 시술자로부터 충분한 설명을 들었습니다.',en:'I received a sufficient explanation about the precautions the client must follow before and after the tattoo.',zh:'施术者已就纹身施术前后的使用者注意事项进行充分说明。'},
     {ko:'타투시술은 이용자의 자발적 의사에 따릅니다.',en:'The tattoo is given according to the client\u2019s own voluntary will.',zh:'纹身施术依照使用者的自愿意思进行。'},
     {ko:'본인은 제공받은 사후관리 수칙을 준수할 것을 약속하며, 개인 체질이나 주의사항 미준수로 인한 경과에 대해서는 시술자에게 책임이 없음을 이해하고 동의합니다.',en:'I undertake to follow the aftercare instructions given, and I understand and agree that the artist is not responsible for the outcome where my own constitution or a failure to follow the precautions is the cause.',zh:'本人承诺遵守所提供的术后护理守则，并理解同意：因个人体质或未遵守注意事项而产生的后果，施术者不承担责任。'},
-    {ko:'성명, 연락처 등 개인정보를 수집·이용하는 것에 동의하며, 해당 정보를 관련 법령에 따라 일정 기간 보관함을 설명 들었습니다.',en:'I consent to the collection and use of my personal information (name, contact number etc.) and have been told that it is kept for a set period under related laws.',zh:'本人同意收集·使用姓名、联系电话等个人信息，并已获知该信息将依据相关法令保存一定期间。'}
+    {ko:'성명, 연락처 등 개인정보를 수집·이용하는 것에 동의하며, 해당 정보를 5년간 보관함을 설명 들었습니다.',en:'I consent to the collection and use of my personal information (name, contact number etc.) and have been told that it is kept for five years.',zh:'本人同意收集·使用姓名、联系电话等个人信息，并已获知该信息将保存五年。'}
   ],
-  copyNote:{ko:'타투시술 동의서 사본은 관련 법령에 따른 관공서의 공식 제출 요청이 있는 경우에 한하여 발급 가능합니다.',en:'A copy of this consent may be issued only where a government office officially requests it under related laws.',zh:'纹身施术同意书副本仅在相关法令规定的政府机关正式要求提交时方可出具。'},
+  copyNote:{ko:'동의서 사본은 이용자 요청 시 제공합니다. 관공서 제출용으로도 쓸 수 있습니다.',en:'A copy of this consent is provided whenever the client asks for one, and may be submitted to a government office.',zh:'同意书副本在使用者要求时随时提供，也可用于向政府机关提交。'},
+  minorTitle:{ko:'미성년자 시술 시 (보호자 동의)',en:'For a minor client (guardian consent)',zh:'未成年人施术时（监护人同意）'},
+  minor:[{ko:'보호자가 동행해 현장에서 서명해야 합니다 (비대면 동의 불가).',en:'The guardian must attend and sign on site (remote consent is not accepted).',zh:'监护人须到场并现场签名（不接受远程同意）。'},
+         {ko:'이용자·보호자·시술자가 모두 서명합니다.',en:'Client, guardian and artist all sign.',zh:'使用者、监护人、施术者三方均需签名。'},
+         {ko:'증표로 나이·보호자 신분·관계를 확인하고, 증표 사본은 보관하지 않습니다.',en:'IDs are checked for age, guardian identity and relationship; no copy is kept.',zh:'以证件确认年龄、监护人身份及关系，证件副本不留存。'}],
   conclusion:{ko:'본인은 「문신사법」 제19조 및 같은 법 시행규칙 제18조에 따라 타투의 부작용, 후유증, 사후관리, 유의사항 등에 대하여 충분한 설명을 들어 이해하였으므로 위와 같이 타투시술을 받는 것에 자발적인 의사로 동의합니다.',
     en:'In accordance with Article 19 of the Tattoo Artist Act and Article 18 of its Enforcement Rules, I have received and understood a sufficient explanation of the side effects, after-effects, aftercare and precautions of tattooing, and I consent of my own free will to receive the tattoo procedure set out above.',
     zh:'本人依据《纹身师法》第19条及同法施行规则第18条，已就纹身的副作用、后遗症、术后护理及注意事项等接受充分说明并理解，特此以自愿意思同意接受上述纹身施术。'}
@@ -1079,9 +1128,9 @@ const DOC2 = {
 const DOC3 = {
   title:{ko:'타투시술 후 관리 안내',en:'Tattoo Aftercare Instructions',zh:'纹身施术后护理指南'},
   intro:[
-    {ko:'본 안내는 시술 후 피부의 빠른 회복을 돕고, 발생할 수 있는 이상반응 및 부작용을 예방하기 위해 작성되었습니다. 타투 작업은 시술 후 이용자의 위생적이고 세심한 관리가 결과와 안전에 큰 영향을 미칩니다. 제공해 드리는 관리 방법과 주의사항을 반드시 숙지하여 이행해 주시기 바라며, 이상반응 발생 시 즉시 시술자에게 알린 후 안내된 절차에 따라 조치해 주시기 바랍니다.',
-     en:'These instructions are written to help the skin recover quickly and to prevent adverse reactions and side effects after the procedure. With a tattoo, careful and hygienic care by the client after the session has a large effect on the result and on safety. Please read and follow every point below, and if a reaction occurs tell the artist at once and act as instructed.',
-     zh:'本指南旨在帮助施术后皮肤快速恢复，并预防可能出现的不良反应及副作用。纹身施术后使用者卫生、细致的护理对结果与安全影响很大。请务必熟记并遵循所提供的方法与注意事项；若出现不良反应，请立即告知施术者并按其说明处置。'}
+    {ko:'본 안내는 시술 후 피부의 빠른 회복을 돕고, 발생할 수 있는 이상반응 및 부작용을 예방하기 위해 작성되었습니다. 타투 작업은 시술 후 이용자의 위생적이고 세심한 관리가 결과와 안전에 큰 영향을 미칩니다. 제공해 드리는 관리 방법과 주의사항을 반드시 숙지하여 이행해 주시기 바랍니다. 이상반응이 생기면 정도와 관계없이 의료기관에서 진료를 받으시고, 필요하면 시술자에게도 알려 주시기 바랍니다.',
+     en:'These instructions are written to help the skin recover quickly and to prevent adverse reactions and side effects after the procedure. With a tattoo, careful and hygienic care by the client after the session has a large effect on the result and on safety. Please read and follow every point below. If a reaction appears, see a medical institution whatever its severity, and tell the artist as well when needed.',
+     zh:'本指南旨在帮助施术后皮肤快速恢复，并预防可能出现的不良反应及副作用。纹身施术后使用者卫生、细致的护理对结果与安全影响很大。请务必熟记并遵循以下各项；若出现不良反应，无论轻重都请到医院就诊，必要时也告知施术者。'}
   ],
   g1:{h:{ko:'시술 후 관리 사항',en:'Aftercare',zh:'施术后护理事项'},
     lead:[{ko:'타투 시술 후 관리는 감염 예방, 잉크 유지, 피부 회복을 위해 매우 중요합니다.',en:'Care after a tattoo is essential to prevent infection, keep the ink and help the skin recover.',zh:'纹身施术后的护理对预防感染、保持墨水及皮肤恢复非常重要。'},
@@ -1109,7 +1158,7 @@ const DOC3 = {
     ]},
   g2:{h:{ko:'잠재적 부작용 및 이상반응',en:'Potential side effects and adverse reactions',zh:'潜在副作用及不良反应'},
     lead:[{ko:'타투 시술 후에 개인의 피부 상태, 면역 반응, 체질에 따라 다양한 반응이 발생할 수 있습니다.',en:'After a tattoo, various reactions may occur depending on your skin condition, immune response and constitution.',zh:'纹身施术后可能因个人皮肤状态、免疫反应及体质出现各种反应。'},
-          {ko:'증상이 지속(24시간~48시간)되거나 악화될 경우 즉시 시술자에게 알려 주세요.',en:'If symptoms persist (24–48 hours) or worsen, tell the artist immediately.',zh:'若症状持续（24~48小时）或加重，请立即告知施术者。'}],
+          {ko:'이상반응은 정도와 관계없이 의료기관에서 진료를 받으십시오. 38도 이상 발열, 고름·심한 발적, 점점 심해지는 통증은 바로 진료 대상입니다.',en:'Whatever its severity, an adverse reaction should be seen at a medical institution. A fever of 38°C or more, pus, marked redness or pain that keeps worsening needs immediate medical attention.',zh:'不良反应无论轻重都应就医。38度以上发热、脓液、严重发红、逐渐加重的疼痛请立即就诊。'}],
     items:[
       {h:{ko:'1. 감염: 열감·고름·심한 통증',en:'1. Infection: heat, pus, severe pain',zh:'1. 感染：发热感·脓液·剧烈疼痛'},
        b:[{ko:'시술 부위가 뜨겁고 붉게 달아오름, 통증 지속 또는 악화 (만일 보호필름 외곽으로 가려움이 느껴지거나 붓게 올라오거나 가렵다면 바로 제거해 주세요.)',en:'The site feels hot and red, with pain that persists or worsens. (If it itches, rises or swells around the edge of the film, remove it at once.)',zh:'施术部位发热发红、疼痛持续或加重。（若保护膜边缘感到瘙痒、肿胀隆起或发痒，请立即取下。）'},
@@ -1127,7 +1176,9 @@ const DOC3 = {
        b:[{ko:'출혈이나 진물이 멈추지 않으면 감염 또는 시술 부위 자극 신호일 수 있습니다.',en:'If bleeding or oozing does not stop, it may signal infection or irritation of the site.',zh:'若出血或渗液不止，可能是感染或施术部位受刺激的信号。'}]},
       {h:{ko:'6. 신생물(암)',en:'6. Neoplasm (cancer)',zh:'6. 新生肿物（癌）'},
        b:[{ko:'매우 드물게 일부 연구에서, 특정 타투 잉크가 장기간 자외선 노출 시 만성 염증 반응을 일으킬 가능성이 보고된 사례가 있습니다.',en:'Very rarely, some studies have reported that certain tattoo inks may cause a chronic inflammatory reaction with long-term sun exposure.',zh:'极少数研究中报告，特定纹身墨水在长期紫外线照射下可能引起慢性炎症反应。'},
-          {ko:'현재까지 타투와 암의 인과관계가 명확히 규명된 것은 아닙니다. 그러나 시술 부위에 잉크 변색·경결·비정상적 변화가 나타나면 의료 상담이 필요합니다.',en:'A causal link between tattoos and cancer has not been clearly established. However, if the colour, firmness or appearance of the site changes abnormally, medical advice is needed.',zh:'目前尚未明确证实纹身与癌症的因果关系。但若施术部位出现墨水变色·硬结·异常变化，需要就医咨询。'}]}
+          {ko:'현재까지 타투와 암의 인과관계가 명확히 규명된 것은 아닙니다. 그러나 시술 부위에 잉크 변색·경결·비정상적 변화가 나타나면 의료 상담이 필요합니다.',en:'A causal link between tattoos and cancer has not been clearly established. However, if the colour, firmness or appearance of the site changes abnormally, medical advice is needed.',zh:'目前尚未明确证实纹身与癌症的因果关系。但若施术部位出现墨水变色·硬结·异常变化，需要就医咨询。'}]},
+      {h:{ko:'7. MRI 검사 시 열감',en:'7. Heat during an MRI scan',zh:'7. MRI 检查时的发热感'},
+       b:[{ko:'산화철 성분 색소는 MRI 검사 중 열감이나 화상을 일으킬 수 있습니다. 검사 전에 문신 시술 사실을 방사선사에게 알리십시오.',en:'Iron-oxide pigments can cause heat or burns during an MRI scan. Tell the radiographer about the tattoo before the scan.',zh:'含氧化铁成分的色素在 MRI 检查中可能引起发热或灼伤。检查前请将纹身情况告知放射技师。'}]}
     ]},
   drawNote:{ko:'설명용 문서 · 이 화면의 필기는 인쇄 시 문서 위에 합쳐집니다',en:'Explanation sheet · pen marks are composited when printed',zh:'说明用文件 · 手写标记在打印时会合成到文件上'},
   backNote:{ko:'본 안내문은 시술 전 설명 자료로 제공되었으며, 서명 없이 교부됩니다.',en:'This sheet is provided for explanation before the session and is handed over without signature.',zh:'本指南作为施术前说明资料提供，无需签名即可交付。'}
@@ -1153,6 +1204,16 @@ const DOC4 = {
   color:{ko:'색상',en:'Colour',zh:'颜色'},
   lot:{ko:'제조번호',en:'Lot no.',zh:'生产批号'},
   vol:{ko:'사용량',en:'Amount',zh:'使用量'},
+  expN:{ko:'유효기간',en:'Expiry',zh:'有效期'},
+  expI:{ko:'사용기한',en:'Use by',zh:'使用期限'},
+  med:{ko:'의약품',en:'Medicines',zh:'药品'},
+  medOn:{ko:'사용 시 기재',en:'Record if used',zh:'使用时填写'},
+  medOff:{ko:'사용 안 함',en:'Not used',zh:'未使用'},
+  medNone:{ko:'고시 일반의약품 — 사용하지 않음. 사용한 경우에만 적습니다.',en:'Listed OTC medicines — none used. Record only if used.',zh:'告示非处方药 —— 未使用。仅在使用时填写。'},
+  addMed:{ko:'+ 의약품 추가',en:'+ Add medicine',zh:'+ 添加药品'},
+  round:{ko:'회차 · 리터치도 매번 새로 작성',en:'Session no. · a touch-up needs a new record',zh:'次数 · 补色也需重新填写'},
+  roundPh:{ko:'신규 / 리터치 1',en:'New / touch-up 1',zh:'首次 / 补色 1'},
+  roundNote:{ko:'리터치도 매번 건강상태 확인서·동의서를 다시 작성하고, 기록지는 회차마다 작성합니다. 5년 보관은 회차별 시술일부터 기산합니다.',en:'A touch-up also needs a fresh health declaration and consent, and a record for each session. The five-year retention runs from each session date.',zh:'补色也需每次重新填写健康状况确认书与同意书，记录表按每次施术分别填写。五年保存自每次施术日起算。'},
   addNeedle:{ko:'+ 바늘 추가',en:'+ Add needle',zh:'+ 添加针'},
   addInk:{ko:'+ 잉크 추가',en:'+ Add ink',zh:'+ 添加墨水'},
   of:{ko:'최대',en:'max',zh:'最多'},
@@ -1163,8 +1224,9 @@ const DOC4 = {
    3. 상태
    ══════════════════════════════════════════════════════════════ */
 const LS_STUDIO='tca.chart.studio.v1', LS_LIB='tca.chart.library.v1', LS_DRAFT='tca.chart.draft.v1';
-const blankNeedle = () => ({type:'',maker:'',product:'',kind:''});
-const blankInk = () => ({type:'',color:'',maker:'',product:'',lot:'',vol:''});
+const blankNeedle = () => ({type:'',maker:'',product:'',kind:'',lot:'',exp:''});
+const blankInk = () => ({type:'',color:'',maker:'',product:'',lot:'',exp:'',vol:''});
+const blankMed = () => ({maker:'',product:'',lot:'',exp:''});
 const blankAnswers = () => { const o={}; HEALTH_Q.forEach(q=>{o[q.n]={yn:'',note:''}}); return o; };
 
 const App = { lang:'ko', tab:'health', currentId:null, penMode:'scroll' };
@@ -1178,7 +1240,9 @@ let state = {
   marketing:false,
   needles:[blankNeedle(),blankNeedle()],
   inks:[blankInk(),blankInk(),blankInk()],
-  record:{health:'',w:'',h:''},
+  meds:[blankMed(),blankMed()],
+  medOn:false,
+  record:{health:'',w:'',h:'',round:''},
   sigs:{},
   marks:[]
 };
@@ -1343,6 +1407,9 @@ function renderConsent(){
     ${c.p?`<p class="body" style="margin-bottom:3px">${esc(T(c.p))}</p>`:''}
     <ul class="body">${c.b.map(x=>`<li>${x.k?`<span class="em">${esc(T(x.k))}: </span>`:''}${esc(T(x.t))}</li>`).join('')}</ul>`).join('')}
 
+  <div class="sec sec--minor"><h3>${esc(T(DOC2.minorTitle))}</h3></div>
+  <ul class="body minorlist">${DOC2.minor.map(x=>`<li>${esc(T(x))}</li>`).join('')}</ul>
+
   <p class="body" style="margin-top:16px;color:#4A4740;font-size:12px">※ ${esc(T(DOC2.checksLead))}</p>
   <div style="margin-top:2px">
     ${DOC2.checks.map((c,i)=>`<button class="ck" data-consent="${i}" aria-checked="${!!state.consents[i]}"><span class="bx"></span><span>${esc(T(c))}</span></button>`).join('')}
@@ -1354,6 +1421,7 @@ function renderConsent(){
   <div class="sigblock">
     <div class="sigdate"><span>${esc(T(UI.date))}</span><b>${dateHTML()}</b></div>
     ${signRow(UI.signUser,'consent.user',true)}
+    ${signRow(UI.signGuardian,'consent.guardian',true)}
     ${signRow(UI.signArtist,'consent.artist',true)}
   </div>
   ${pfoot('consent',2)}`;
@@ -1378,24 +1446,38 @@ function renderRecord(){
     <div class="item">
       <div class="item-h"><span class="tag">${esc(T(DOC4.needle))} ${i+1}</span><span class="cnt2">#${i+1}</span>
         ${state.needles.length>1?`<button class="rm" data-rmneedle="${i}" aria-label="remove">×</button>`:''}</div>
-      <div class="item-g">
+      <div class="item-g item-g--needle">
         ${fld(DOC4.nType,`needles.${i}.type`)}
         ${fld(DOC4.maker,`needles.${i}.maker`)}
         ${fld(DOC4.product,`needles.${i}.product`)}
         ${fld(DOC4.kind,`needles.${i}.kind`)}
+        ${fld(DOC4.lot,`needles.${i}.lot`)}
+        ${fld(DOC4.expN,`needles.${i}.exp`)}
       </div>
     </div>`).join('');
   const inks = state.inks.map((n,i)=>`
     <div class="item">
       <div class="item-h"><span class="tag">${esc(T(DOC4.ink))} ${i+1}</span><span class="cnt2">#${i+1}</span>
         ${state.inks.length>1?`<button class="rm" data-rminks="${i}" aria-label="remove">×</button>`:''}</div>
-      <div class="item-g g3">
+      <div class="item-g">
         ${fld(DOC4.nType,`inks.${i}.type`)}
         ${fld(DOC4.color,`inks.${i}.color`)}
         ${fld(DOC4.maker,`inks.${i}.maker`)}
         ${fld(DOC4.product,`inks.${i}.product`)}
         ${fld(DOC4.lot,`inks.${i}.lot`)}
+        ${fld(DOC4.expI,`inks.${i}.exp`)}
         ${fld(DOC4.vol,`inks.${i}.vol`,{im:'decimal'})}
+      </div>
+    </div>`).join('');
+  const meds = state.meds.map((n,i)=>`
+    <div class="item meditem">
+      <div class="item-h"><span class="tag">${esc(T(DOC4.med))} ${i+1}</span><span class="cnt2">#${i+1}</span>
+        ${state.meds.length>1?`<button class="rm" data-rmmed="${i}" aria-label="remove">×</button>`:''}</div>
+      <div class="item-g">
+        ${fld(DOC4.maker,`meds.${i}.maker`)}
+        ${fld(DOC4.product,`meds.${i}.product`)}
+        ${fld(DOC4.lot,`meds.${i}.lot`)}
+        ${fld(DOC4.expN,`meds.${i}.exp`)}
       </div>
     </div>`).join('');
 
@@ -1434,6 +1516,7 @@ function renderRecord(){
       ${fld(UI.site,'patient.site')}
     </div>
     <div class="grid2" style="margin-top:2px">
+      ${fld(DOC4.round,'record.round',{ph:DOC4.roundPh})}
       <div class="f"><label>${esc(T(DOC4.extent))}</label>
         <div style="display:flex;align-items:baseline;gap:4px;font-size:14px">
           <input data-bind="record.w" value="${esc(state.record.w)}" inputmode="decimal" placeholder="${esc(T(DOC4.w))}" style="width:100%;border:0;border-bottom:1px dashed var(--line2);background:transparent;font-size:13.5px;padding:1px 0">
@@ -1443,6 +1526,7 @@ function renderRecord(){
         </div>
       </div>
     </div>
+    <div class="rgnote roundnote">${esc(T(DOC4.roundNote))}</div>
 
     <div class="rhead" style="margin-top:14px"><h3>${esc(T(DOC4.needle))} 1–7</h3>
       <span class="cnt">${state.needles.length} / 7</span></div>
@@ -1457,6 +1541,13 @@ function renderRecord(){
     <div class="addrow">
       <button class="add" data-add="ink" ${state.inks.length>=14?'disabled':''}>${esc(T(DOC4.addInk))} (${esc(T(DOC4.of))} 14)</button>
     </div>
+
+    ${state.medOn
+      ? `<div class="rhead rhead--med"><h3>${esc(T(DOC4.med))}</h3>
+           <button class="chip medtoggle" type="button" data-medtoggle aria-pressed="true" style="margin-left:auto">${esc(T(DOC4.medOff))}</button></div>
+         <div class="items">${meds}</div>
+         <div class="addrow"><button class="add" data-add="med" ${state.meds.length>=5?'disabled':''}>${esc(T(DOC4.addMed))} (${esc(T(DOC4.of))} 5)</button></div>`
+      : `<div class="rgnote mednone"><span class="mednone__k">${esc(T(DOC4.med))}</span> ${esc(T(DOC4.medNone))}<button class="chip medtoggle" type="button" data-medtoggle aria-pressed="false">${esc(T(DOC4.medOn))}</button></div>`}
   </div>
 
   <p class="body" style="margin-top:16px;font-size:12px">${esc(T(DOC4.recordNote))}</p>
@@ -1526,7 +1617,7 @@ function applyTab(){
 function updateStats(){
   const a = HEALTH_Q.filter(q=>state.answers[q.n] && state.answers[q.n].yn).length;
   const b = state.consents.filter(Boolean).length;
-  const c = Object.values(state.sigs).filter(Boolean).length;
+  const c = ['health.user','health.artist','consent.user','consent.artist','record.director','record.artist','record.user'].filter(k=>state.sigs[k]).length;
   $('#pbarStat').textContent = T(UI.stat).replace('{a}',a).replace('{b}',b).replace('{c}',c);
   const sum=[state.patient.name, state.patient.date?state.patient.date.replace(/-/g,'. '):'', state.patient.site].filter(Boolean).join(' · ');
   const el=$('#pbarSum'); if(el) el.textContent = sum;
@@ -1610,12 +1701,17 @@ document.addEventListener('click', e=>{
   if(add){
     if(add.dataset.add==='needle' && state.needles.length<7) state.needles.push(blankNeedle());
     if(add.dataset.add==='ink' && state.inks.length<14) state.inks.push(blankInk());
+    if(add.dataset.add==='med' && state.meds.length<5) state.meds.push(blankMed());
     $('#recordInner').innerHTML=renderRecord(); scheduleDraft(); return;
   }
   const rn=t.closest('[data-rmneedle]');
   if(rn){ state.needles.splice(Number(rn.dataset.rmneedle),1); $('#recordInner').innerHTML=renderRecord(); scheduleDraft(); return; }
   const ri=t.closest('[data-rminks]');
   if(ri){ state.inks.splice(Number(ri.dataset.rminks),1); $('#recordInner').innerHTML=renderRecord(); scheduleDraft(); return; }
+  const rm=t.closest('[data-rmmed]');
+  if(rm){ state.meds.splice(Number(rm.dataset.rmmed),1); $('#recordInner').innerHTML=renderRecord(); scheduleDraft(); return; }
+  const mt=t.closest('[data-medtoggle]');
+  if(mt){ state.medOn=!state.medOn; $('#recordInner').innerHTML=renderRecord(); scheduleDraft(); return; }
   if(t.closest('#btnPull')){ pullHealth(); return; }
   if(t.closest('[data-pen]')){
     App.penMode = t.closest('[data-pen]').dataset.pen;
@@ -1872,6 +1968,8 @@ function saveChart(){
     marketing: !!state.marketing,
     needles: JSON.parse(JSON.stringify(state.needles)),
     inks: JSON.parse(JSON.stringify(state.inks)),
+    meds: JSON.parse(JSON.stringify(state.meds)),
+    medOn: !!state.medOn,
     record: JSON.parse(JSON.stringify(state.record)),
     sigs: JSON.parse(JSON.stringify(state.sigs)),
     marks: JSON.parse(JSON.stringify(state.marks))
@@ -1896,6 +1994,8 @@ function loadChart(id){
   state.marketing=!!rec.marketing;
   state.needles=rec.needles&&rec.needles.length?rec.needles:[blankNeedle(),blankNeedle()];
   state.inks=rec.inks&&rec.inks.length?rec.inks:[blankInk(),blankInk(),blankInk()];
+  state.meds=rec.meds&&rec.meds.length?rec.meds:[blankMed(),blankMed()];
+  state.medOn=!!rec.medOn;
   state.sigs=rec.sigs||{};
   state.marks=rec.marks||[];
   App.currentId=rec.id;
@@ -1914,7 +2014,9 @@ function newChart(){
   state.marketing=false;
   state.needles=[blankNeedle(),blankNeedle()];
   state.inks=[blankInk(),blankInk(),blankInk()];
-  state.record={health:'',w:'',h:''};
+  state.meds=[blankMed(),blankMed()];
+  state.medOn=false;
+  state.record={health:'',w:'',h:'',round:''};
   state.sigs={}; state.marks=[];
   App.currentId=null;
   $('#libModal').classList.remove('on');
